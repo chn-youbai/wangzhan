@@ -67,7 +67,7 @@ export default function FocusView({
               当前最值得优先拿下的是：
               <strong style={{ color: 'var(--text-primary)' }}> {topTarget.cat.title}</strong>
               {topTarget.errCount > 0 && `（已记录 ${topTarget.errCount} 次卡壳）`}
-              {topTarget.cat.isGapFill && topTarget.errCount === 0 && '（老师题库高频补漏项）'}
+              {topTarget.cat.isGapFill && topTarget.errCount === 0 && '（考纲高频补漏项）'}
             </p>
             <button
               className="btn btn-primary btn-sm"

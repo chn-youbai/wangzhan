@@ -12,7 +12,7 @@ export const TOPICS = [
     id: 'binomial',
     name: '二项式定理',
     badge: '选填必拿 · 8类全覆盖',
-    description: '已收录你提供的全部真题样本，并补齐老师题库高频盲区（系数最大项、整除余数）。',
+    description: '已收录你提供的全部真题样本，并补齐考法清单高频盲区（系数最大项、整除余数）。',
   },
   {
     id: 'vector',
@@ -442,7 +442,7 @@ export const INITIAL_CATEGORIES = [
     id: 'bin-7',
     topicId: 'binomial',
     isGapFill: true,
-    title: '7.【老师题库补漏】系数最大项 vs 二项式系数最大项',
+    title: '7.【高频补漏】系数最大项 vs 二项式系数最大项',
     triggerRule: '题干出现“展开式中系数最大的项”、“二项式系数最大的项”。',
     coreMethod: '① **二项式系数最大**：直接看 $n$ 奇偶（$n$ 偶取中间 1 项 $k=n/2$；$n$ 奇取中间 2 项）。\n② **项的系数最大**：设第 $k+1$ 项系数为 $c_k$，列不等式组 $\\begin{cases} |c_k| \\ge |c_{k-1}| \\\\ |c_k| \\ge |c_{k+1}| \\end{cases}$（若含负号需比较相邻正项！）。',
     redLines: [
@@ -452,7 +452,7 @@ export const INITIAL_CATEGORIES = [
     questions: [
       {
         id: 'q-bin-7-1',
-        source: '老师题库补漏 · 高频选填',
+        source: '高频补漏 · 高频选填',
         stem: '在 $(1 + 2x)^7$ 的展开式中，系数最大的项是第几项？',
         firstStepQuiz: {
           prompt: '求 $(1+2x)^7$ 的“系数最大项”，能直接说中间第 4、5 项吗？',
@@ -478,7 +478,7 @@ export const INITIAL_CATEGORIES = [
     id: 'bin-8',
     topicId: 'binomial',
     isGapFill: true,
-    title: '8.【老师题库补漏】整除、余数与近似估算',
+    title: '8.【高频补漏】整除、余数与近似估算',
     triggerRule: '看到大数次方求余数（如 $91^{92}$ 除以 $100$ 的余数）或问“$A^n$ 被 $B$ 整除”。',
     coreMethod: '把底数拆成**“$B$ 的倍数 $\\pm 1$”（或 $\\pm$ 小整数）**，展开后前面含 $B$ 的项全被整除，只算最后 $1\\sim 2$ 项！',
     redLines: [
@@ -487,7 +487,7 @@ export const INITIAL_CATEGORIES = [
     questions: [
       {
         id: 'q-bin-8-1',
-        source: '老师题库补漏 · 经典余数题',
+        source: '高频补漏 · 经典余数题',
         stem: '$91^{92}$ 除以 $100$ 的余数是 ______。',
         firstStepQuiz: {
           prompt: '要把 $91$ 拆成与 $100$（或 $10$）相关的二项式，怎么拆最省事？',
@@ -742,8 +742,8 @@ export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-bin-4', topicId: 'binomial', name: '两项乘积配凑 & 多式累加（含倒序下标）', defaultStatus: 'blindspot', note: '图2-33题倒序下标需特别警惕' },
   { id: 'chk-bin-5', topicId: 'binomial', name: '赋值法求系数和 & 交替缺项剥离', defaultStatus: 'blindspot', note: '图1-38题需要剥离a0、a1' },
   { id: 'chk-bin-6', topicId: 'binomial', name: '三项展开 & 换元平移展开', defaultStatus: 'mastered', note: '图1-32题、图1-题5已覆盖' },
-  { id: 'chk-bin-7', topicId: 'binomial', name: '系数最大项 vs 二项式系数最大项', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待做老师题库对照' },
-  { id: 'chk-bin-8', topicId: 'binomial', name: '整除、余数与近似估算', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待做老师题库对照' },
+  { id: 'chk-bin-7', topicId: 'binomial', name: '系数最大项 vs 二项式系数最大项', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },
+  { id: 'chk-bin-8', topicId: 'binomial', name: '整除、余数与近似估算', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },
 
   { id: 'chk-vec-1', topicId: 'vector', name: '线性表示、基底法与三点共线定理', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   { id: 'chk-vec-2', topicId: 'vector', name: '数量积四大求法（含极化恒等式）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },

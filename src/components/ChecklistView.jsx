@@ -29,9 +29,9 @@ export default function ChecklistView({ topicId, userState, onToggleStatus }) {
   return (
     <div>
       <div className="card" style={{ marginBottom: 12 }}>
-        <h2 className="section-title">老师题库对照 · 知识体系查漏</h2>
+        <h2 className="section-title">知识体系查漏 · 全量考法清单</h2>
         <p className="section-desc">
-          把你整理的题和老师题库逐项核对，点击右侧状态标签即可切换（待补漏 → 有盲区 → 已稳）。
+          把你整理的题和完整考法清单逐项核对，点击右侧状态标签即可切换（待补漏 → 有盲区 → 已稳）。
         </p>
 
         <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
