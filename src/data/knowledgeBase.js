@@ -1,3 +1,5 @@
+import { SOLID_CATEGORIES, SOLID_FLASHCARDS, SOLID_CHECKLIST } from './solidGeometry'
+
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
   '忘减头尾项/边界漏算',
@@ -5,6 +7,8 @@ export const ERROR_TAGS = [
   '符号/计算跳步出错',
   '没找准第一步切入点',
   '几何转化/建系犹豫',
+  '球心定位/模型选错',
+  '空间截面/轨迹画偏',
 ]
 
 export const TOPICS = [
@@ -13,6 +17,12 @@ export const TOPICS = [
     name: '二项式定理',
     badge: '选填必拿 · 8类全覆盖',
     description: '已收录你提供的全部真题样本，并补齐考法清单高频盲区（系数最大项、整除余数）。',
+  },
+  {
+    id: 'solid',
+    name: '立体几何',
+    badge: '选填重难点 · 8类精析',
+    description: '已从两份《立体几何选填》手写检测卷中提炼 8 大母题、16 道典型真题脚手架与 10 张核心反射卡。',
   },
   {
     id: 'vector',
@@ -642,6 +652,7 @@ export const INITIAL_CATEGORIES = [
     ],
     questions: [],
   },
+  ...SOLID_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -733,6 +744,7 @@ export const INITIAL_FLASHCARDS = [
     action: '把 $|\\vec{a}-\\vec{b}|$ **两边平方**，展开求出 $\\vec{a}\\cdot\\vec{b}$，再代 $\\cos\\theta$！',
     trap: '向量夹角范围 $[0, \\pi]$；题干说“锐角”时，还必须排除同向共线！',
   },
+  ...SOLID_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -751,4 +763,5 @@ export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-vec-4', topicId: 'vector', name: '建系大法（规则图形硬解）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   { id: 'chk-vec-5', topicId: 'vector', name: '等和线与三角形四心结论', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   { id: 'chk-vec-6', topicId: 'vector', name: '向量最值与范围（几何圆轨迹/函数）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
+  ...SOLID_CHECKLIST,
 ]
