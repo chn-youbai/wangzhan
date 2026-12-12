@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { RotateCw, Plus, CheckCircle2, AlertTriangle, Sparkles } from 'lucide-react'
-import MathText from './MathText'
+import MathText, { stripLatexToPlainText } from './MathText'
 import { ERROR_TAGS, INITIAL_CATEGORIES } from '../data/knowledgeBase'
 import { formatIntervalHint } from '../utils/storage'
 
@@ -81,7 +81,7 @@ export default function FlashcardView({
       topicId: pendingErrorCard.topicId,
       categoryId: pendingErrorCard.categoryId,
       tag: selectedErrorTag,
-      note: errorNote.trim() || pendingErrorCard.front.slice(0, 40),
+      note: errorNote.trim() || stripLatexToPlainText(pendingErrorCard.front).slice(0, 40),
     })
     setPendingErrorCard(null)
   }
@@ -128,8 +128,10 @@ export default function FlashcardView({
           />
         </div>
         {filterCategoryId && (
-          <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span className="badge badge-accent">正在集中攻克：{categories.find((c) => c.id === filterCategoryId)?.title}</span>
+          <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+            <span className="badge badge-accent">
+              正在集中攻克：<MathText text={categories.find((c) => c.id === filterCategoryId)?.title} />
+            </span>
             <button className="btn btn-secondary btn-sm" onClick={onClearFilter}>
               查看全部
             </button>
@@ -141,12 +143,14 @@ export default function FlashcardView({
       {currentCard ? (
         <div className="flashcard-stage">
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <span className="badge badge-neutral">{categoryTitle}</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span className="badge badge-neutral">
+                <MathText text={categoryTitle} />
+              </span>
               {currentCard.isCustom && <span className="badge badge-accent">自建卡</span>}
             </div>
 
-            <div className="flashcard-prompt">
+            <div className="flashcard-prompt" style={{ whiteSpace: 'pre-line' }}>
               <MathText text={currentCard.front} />
             </div>
           </div>
@@ -166,14 +170,14 @@ export default function FlashcardView({
             </div>
           ) : (
             <div>
-              <div className="callout-box callout-action" style={{ marginBottom: 10 }}>
+              <div className="callout-box callout-action" style={{ marginBottom: 10, whiteSpace: 'pre-line' }}>
                 <div style={{ fontWeight: 700, color: 'var(--accent)', marginBottom: 4, fontSize: '0.8rem' }}>
                   第一步切入动作
                 </div>
                 <MathText text={currentCard.action} />
               </div>
 
-              <div className="callout-box callout-trap" style={{ marginBottom: 10 }}>
+              <div className="callout-box callout-trap" style={{ marginBottom: 10, whiteSpace: 'pre-line' }}>
                 <div style={{ fontWeight: 700, color: 'var(--warning)', marginBottom: 4, fontSize: '0.8rem' }}>
                   避坑红线
                 </div>
@@ -289,7 +293,7 @@ export default function FlashcardView({
       {showAddModal && (
         <div className="modal-backdrop" onClick={() => setShowAddModal(false)}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem' }}>制作新抽认卡（支持 $LaTeX$ 公式）</h3>
+            <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem' }}>制作新抽认卡（支持 LaTeX 公式）</h3>
             <form onSubmit={handleCreateCard}>
               <label className="field-label">所属母题分类</label>
               <select
@@ -300,7 +304,7 @@ export default function FlashcardView({
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.title}
+                    {stripLatexToPlainText(c.title)}
                   </option>
                 ))}
               </select>

@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import { CheckCircle2, AlertTriangle, CircleDashed } from 'lucide-react'
+import MathText from './MathText'
 import { INITIAL_TEACHER_CHECKLIST } from '../data/knowledgeBase'
 
 const STATUS_META = {
@@ -58,9 +59,11 @@ export default function ChecklistView({ topicId, userState, onToggleStatus }) {
             }}
           >
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>{item.name}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>
+                <MathText text={item.name} />
+              </div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 3 }}>
-                {item.note}
+                <MathText text={item.note} />
               </div>
             </div>
             <button

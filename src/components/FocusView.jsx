@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import { Target, Flame, ArrowRight, Trash2 } from 'lucide-react'
+import MathText from './MathText'
 import { INITIAL_CATEGORIES, INITIAL_TEACHER_CHECKLIST } from '../data/knowledgeBase'
 
 export default function FocusView({
@@ -65,7 +66,10 @@ export default function FocusView({
           <div>
             <p style={{ margin: '6px 0 10px', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
               当前最值得优先拿下的是：
-              <strong style={{ color: 'var(--text-primary)' }}> {topTarget.cat.title}</strong>
+              <strong style={{ color: 'var(--text-primary)' }}>
+                {' '}
+                <MathText text={topTarget.cat.title} />
+              </strong>
               {topTarget.errCount > 0 && `（已记录 ${topTarget.errCount} 次卡壳）`}
               {topTarget.cat.isGapFill && topTarget.errCount === 0 && '（考纲高频补漏项）'}
             </p>
@@ -138,7 +142,13 @@ export default function FocusView({
           <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
             {checklistTodo.map((item) => (
               <li key={item.id} style={{ marginBottom: 6 }}>
-                <strong>{item.name}</strong> — <span style={{ color: 'var(--text-muted)' }}>{item.note}</span>
+                <strong>
+                  <MathText text={item.name} />
+                </strong>{' '}
+                —{' '}
+                <span style={{ color: 'var(--text-muted)' }}>
+                  <MathText text={item.note} />
+                </span>
               </li>
             ))}
           </ul>

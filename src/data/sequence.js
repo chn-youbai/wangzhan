@@ -1285,14 +1285,14 @@ export const SEQUENCE_FLASHCARDS = [
 
 export const SEQUENCE_CHECKLIST = [
   { id: 'chk-seq-1', topicId: 'sequence', name: '选填秒杀（试常用等比 / 常数列 / 片段和 / 特值）', defaultStatus: 'todo', note: '覆盖 2023 全国甲卷、新高考二卷、单条件特值与排选项' },
-  { id: 'chk-seq-2', topicId: 'sequence', name: '经典裂项相消 10 大公式与跨项剩余对称', defaultStatus: 'blindspot', note: '指数裂项、阶乘裂项、交错裂项及 2Sn=an^2+n 舍根必练' },
-  { id: 'chk-seq-3', topicId: 'sequence', name: '错位相减口算模板与“倒序卷积”除 $q^n$ 陷阱', defaultStatus: 'blindspot', note: '牢记 Sn=(An+B)q^n-B 验算；警惕 sum(ak*b_{n+1-k}) 伪错位' },
-  { id: 'chk-seq-4', topicId: 'sequence', name: '$a_n$ 与 $S_n$ 互化四大手段与首项分段检验', defaultStatus: 'todo', note: '含内部消化、除 SnS_{n+1}、平方作差舍根、类比和换元' },
+  { id: 'chk-seq-2', topicId: 'sequence', name: '经典裂项相消 10 大公式与跨项剩余对称', defaultStatus: 'blindspot', note: '指数裂项、阶乘裂项、交错裂项及 $2S_n=a_n^2+n$ 舍根必练' },
+  { id: 'chk-seq-3', topicId: 'sequence', name: '错位相减口算模板与“倒序卷积”除 $q^n$ 陷阱', defaultStatus: 'blindspot', note: '牢记 $S_n=(An+B)q^n-B$ 验算；警惕 $\\sum a_k b_{n+1-k}$ 伪错位' },
+  { id: 'chk-seq-4', topicId: 'sequence', name: '$a_n$ 与 $S_n$ 互化四大手段与首项分段检验', defaultStatus: 'todo', note: '含内部消化、除 $S_n S_{n+1}$、平方作差舍根、类比和换元' },
   { id: 'chk-seq-5', topicId: 'sequence', name: '递推求通项（累加 / 累乘 / 一次指数配凑 / 取倒）', defaultStatus: 'todo', note: '覆盖 2022 新高考一卷累乘与 2025 八省联考分式取倒' },
-  { id: 'chk-seq-6', topicId: 'sequence', name: '证明等差等比模板与同型构造（同除对称因子）', defaultStatus: 'todo', note: '非零首项写法与连续负项最小子段和 Sn-Sm' },
-  { id: 'chk-seq-7', topicId: 'sequence', name: '数列离散函数最值、充要条件与 $\\frac{A_n}{B_n}$ 中项法', defaultStatus: 'todo', note: '对勾代整比大小、A_{2n-1}/B_{2n-1} 秒杀与作商求最大项' },
-  { id: 'chk-seq-8', topicId: 'sequence', name: '前 $n$ 项积 $T_n$ 类比 $S_n$ 与双数列方程组相加减', defaultStatus: 'blindspot', note: '盯紧是谁的前 n 项积（2021 乙卷），以及负项奇偶定 Tn 最值' },
-  { id: 'chk-seq-9', topicId: 'sequence', name: '分奇偶递推混合（取对数）与绝对值求和 $-S_n+2S_k$', defaultStatus: 'todo', note: '奇偶段通项合并判断、S_{2n} 并项与绝对值分界点' },
-  { id: 'chk-seq-10', topicId: 'sequence', name: '周期模型（$T=6$）、三角并项与隔项作差 $c_n=b_n-a_n$', defaultStatus: 'todo', note: '覆盖 2024 辽宁周期模型与 2023 新高考二卷 Tn-Sn 大题' },
+  { id: 'chk-seq-6', topicId: 'sequence', name: '证明等差等比模板与同型构造（同除对称因子）', defaultStatus: 'todo', note: '非零首项写法与连续负项最小子段和 $S_n-S_m$' },
+  { id: 'chk-seq-7', topicId: 'sequence', name: '数列离散函数最值、充要条件与 $\\frac{A_n}{B_n}$ 中项法', defaultStatus: 'todo', note: '对勾代整比大小、$\\frac{A_{2n-1}}{B_{2n-1}}$ 秒杀与作商求最大项' },
+  { id: 'chk-seq-8', topicId: 'sequence', name: '前 $n$ 项积 $T_n$ 类比 $S_n$ 与双数列方程组相加减', defaultStatus: 'blindspot', note: '盯紧是谁的前 $n$ 项积（2021 乙卷），以及负项奇偶定 $T_n$ 最值' },
+  { id: 'chk-seq-9', topicId: 'sequence', name: '分奇偶递推混合（取对数）与绝对值求和 $-S_n+2S_k$', defaultStatus: 'todo', note: '奇偶段通项合并判断、$S_{2n}$ 并项与绝对值分界点' },
+  { id: 'chk-seq-10', topicId: 'sequence', name: '周期模型（$T=6$）、三角并项与隔项作差 $c_n=b_n-a_n$', defaultStatus: 'todo', note: '覆盖 2024 辽宁周期模型与 2023 新高考二卷 $T_n-S_n$ 大题' },
   { id: 'chk-seq-11', topicId: 'sequence', name: '实测卷新坑（乘积基本量 / 单调有界 / 公共项 / 嵌套与同构）', defaultStatus: 'blindspot', note: '已同步你 4 张卷子截图中的 5 类缺失高频题型，共 7 题' },
 ]

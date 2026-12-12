@@ -601,7 +601,7 @@ export const INITIAL_CATEGORIES = [
     triggerRule: '给 $|\\vec{a}|, |\\vec{b}|$ 和某组合模长，求 $\\vec{a}\\cdot\\vec{b}$ 或夹角 $\\theta$；或给 $\\vec{a}\\perp\\vec{b}$、$\\vec{a}\\parallel\\vec{b}$ 求参数。',
     coreMethod: '见到模长加减（如 $|\\vec{a}+2\\vec{b}|$），**两边平方**展开出 $\\vec{a}\\cdot\\vec{b}$；坐标下 $\\vec{a}\\perp\\vec{b} \\Leftrightarrow x_1x_2+y_1y_2=0$，$\\vec{a}\\parallel\\vec{b} \\Leftrightarrow x_1y_2 - x_2y_1 = 0$。',
     redLines: [
-      '若题目说“夹角为锐角”，除了 $\\vec{a}\\cdot\\vec{b} > 0$，**必须排除同向共线**（$\theta=0$）！',
+      '若题目说“夹角为锐角”，除了 $\\vec{a}\\cdot\\vec{b} > 0$，**必须排除同向共线**（$\\theta=0$）！',
     ],
     questions: [
       {
@@ -760,9 +760,9 @@ export const INITIAL_FLASHCARDS = [
 export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-bin-1', topicId: 'binomial', name: '单二项式通项求特定项/常数项', defaultStatus: 'mastered', note: '已通过图1、图2多题验证' },
   { id: 'chk-bin-2', topicId: 'binomial', name: '“二项式系数”与“项的系数”概念辨析', defaultStatus: 'blindspot', note: '图1-29题、图2-13多选高频坑' },
-  { id: 'chk-bin-3', topicId: 'binomial', name: '整除/有理项/整数系数项数（含k=0）', defaultStatus: 'mastered', note: '注意k=0不要漏数' },
+  { id: 'chk-bin-3', topicId: 'binomial', name: '整除/有理项/整数系数项数（含 $k=0$）', defaultStatus: 'mastered', note: '注意 $k=0$ 不要漏数' },
   { id: 'chk-bin-4', topicId: 'binomial', name: '两项乘积配凑 & 多式累加（含倒序下标）', defaultStatus: 'blindspot', note: '图2-33题倒序下标需特别警惕' },
-  { id: 'chk-bin-5', topicId: 'binomial', name: '赋值法求系数和 & 交替缺项剥离', defaultStatus: 'blindspot', note: '图1-38题需要剥离a0、a1' },
+  { id: 'chk-bin-5', topicId: 'binomial', name: '赋值法求系数和 & 交替缺项剥离', defaultStatus: 'blindspot', note: '图1-38题需要剥离 $a_0, a_1$' },
   { id: 'chk-bin-6', topicId: 'binomial', name: '三项展开 & 换元平移展开', defaultStatus: 'mastered', note: '图1-32题、图1-题5已覆盖' },
   { id: 'chk-bin-7', topicId: 'binomial', name: '系数最大项 vs 二项式系数最大项', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },
   { id: 'chk-bin-8', topicId: 'binomial', name: '整除、余数与近似估算', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },

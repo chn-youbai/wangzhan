@@ -485,6 +485,22 @@ button {
   font-size: 1.02em;
 }
 
+.math-inline-wrap {
+  display: inline;
+  overflow-wrap: break-word;
+}
+
+.callout-box,
+.flashcard-prompt,
+.quiz-option {
+  overflow-x: auto;
+  overflow-wrap: break-word;
+}
+
+.badge .katex {
+  font-size: 0.96em;
+}
+
 /* Progress bar */
 .progress-track {
   height: 7px;

@@ -27,8 +27,10 @@ function QuestionScaffold({ question, savedNote, onSaveNote }) {
         marginTop: 14,
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-        <span className="badge badge-neutral">{question.source}</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6, flexWrap: 'wrap' }}>
+        <span className="badge badge-neutral">
+          <MathText text={question.source} />
+        </span>
         <div style={{ display: 'flex', gap: 6 }}>
           <button
             className={`badge ${savedNote?.status === 'ok' ? 'badge-success' : 'badge-neutral'}`}
@@ -217,7 +219,9 @@ export default function ClassifyView({
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>{cat.title}</span>
+                  <span style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                    <MathText text={cat.title} />
+                  </span>
                   {cat.isGapFill && <span className="badge badge-warning">补漏盲区</span>}
                   <span className="badge badge-neutral">{allQs.length} 题</span>
                 </div>
@@ -330,12 +334,12 @@ export default function ClassifyView({
                 style={{ marginBottom: 10 }}
               />
 
-              <label className="field-label">题干内容（支持 $LaTeX$） *</label>
+              <label className="field-label">题干内容（支持 LaTeX 公式，用 $...$ 包裹） *</label>
               <textarea
                 className="textarea"
                 rows={3}
                 required
-                placeholder="例如：$(x - \\frac{1}{x})^6$ 展开式中常数项是 ______。"
+                placeholder="例如：$(x - \frac{1}{x})^6$ 展开式中常数项是 ______。"
                 value={newStem}
                 onChange={(e) => setNewStem(e.target.value)}
                 style={{ marginBottom: 10 }}

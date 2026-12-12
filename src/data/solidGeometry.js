@@ -4,7 +4,7 @@ export const SOLID_CATEGORIES = [
     topicId: 'solid',
     title: '1. 空间几何体的基本运算（棱台 / 圆台 / 圆锥 / 圆柱）',
     triggerRule: '给棱台上下底面积与高求体积，或给圆锥展开图比例、轴截面/过顶点最大截面、球内接圆台/圆柱求侧面积与体积。',
-    coreMethod: '① 棱台体积 $V = \\frac{1}{3}(S_上 + S_下 + \\sqrt{S_上 S_下})h$，台体必要时可**还原成锥体**；装水相似比 $V_1:V_2 = (h_1:h_2)^3$；\n② 圆台侧面积 $S_侧 = \\pi(r_1 + r_2)L$；球内接旋转体先画**轴截面**标出球心和半径 $R$；\n③ **高频秒杀结论**：圆锥侧面展开图是半圆 $\\Rightarrow L = 2r, S_表 = 3\\pi r^2$；圆柱内切球 $V_柱 : V_球 = 3 : 2$；圆锥过顶点 $\\triangle SAB$ 面积最大要**先判轴截面顶角是否 $> 90^\\circ$**（大于 $90^\\circ$ 时最大为 $\\frac{1}{2}L^2$）；比例题直接**设数法**！',
+    coreMethod: '① 棱台体积 $V = \\frac{1}{3}(S_{\\text{上}} + S_{\\text{下}} + \\sqrt{S_{\\text{上}} S_{\\text{下}}})h$，台体必要时可**还原成锥体**；装水相似比 $V_1:V_2 = (h_1:h_2)^3$；\n② 圆台侧面积 $S_{\\text{侧}} = \\pi(r_1 + r_2)L$；球内接旋转体先画**轴截面**标出球心和半径 $R$；\n③ **高频秒杀结论**：圆锥侧面展开图是半圆 $\\Rightarrow L = 2r, S_{\\text{表}} = 3\\pi r^2$；圆柱内切球 $V_{\\text{柱}} : V_{\\text{球}} = 3 : 2$；圆锥过顶点 $\\triangle SAB$ 面积最大要**先判轴截面顶角是否 $> 90^\\circ$**（大于 $90^\\circ$ 时最大为 $\\frac{1}{2}L^2$）；比例题直接**设数法**！',
     redLines: [
       '应用题务必盯紧单位换算！比如面积是 $\\text{km}^2$、高是 $\\text{m}$，相乘是 $(1000\\text{m})^2\\cdot\\text{m} = 10^6\\text{m}^3$！',
       '圆锥过顶点截面 $\\triangle SAB$ 求最大面积时，如果一上来直接算轴截面就中坑了！必须先检查轴截面顶角 $\\theta$ 是否超过 $90^\\circ$！',
@@ -51,7 +51,7 @@ export const SOLID_CATEGORIES = [
           '由 $4\\pi R^2 = 4\\pi \\Rightarrow R = 1$，下底过球心故 $r_2 = 1$',
           '轴截面为等腰梯形，底角 $60^\\circ$ 且顶点都在半径为 $1$ 的半圆上 $\\Rightarrow$ 三个边长为 $1$ 的正三角形',
           '故母线 $L = 1$，上底半径 $r_1 = \\frac{1}{2}$',
-          '$S_侧 = \\pi(r_1 + r_2)L = \\pi(\\frac{1}{2} + 1)\\times 1 = \\frac{3}{2}\\pi$',
+          '$S_{\\text{侧}} = \\pi(r_1 + r_2)L = \\pi(\\frac{1}{2} + 1)\\times 1 = \\frac{3}{2}\\pi$',
         ],
         trap: '旋转体与球结合，永远先画轴截面，把三维秒降成平面几何！',
         answer: 'B',
@@ -59,7 +59,7 @@ export const SOLID_CATEGORIES = [
       {
         id: 'q-sol-1-3',
         source: '手写笔记 · 2022全国甲卷（设数法）',
-        stem: '甲、乙两个圆锥的母线长相等，侧面展开图的圆心角之和为 $2\\pi$，侧面积分别为 $S_甲$ 和 $S_乙$，体积分别为 $V_甲$ 和 $V_乙$。若 $\\frac{S_甲}{S_乙} = 2$，则 $\\frac{V_甲}{V_乙} =$（  ）\nA. $\\sqrt{5}$  B. $2\\sqrt{2}$  C. $\\sqrt{10}$  D. $\\frac{5\\sqrt{10}}{4}$',
+        stem: '甲、乙两个圆锥的母线长相等，侧面展开图的圆心角之和为 $2\\pi$，侧面积分别为 $S_{\\text{甲}}$ 和 $S_{\\text{乙}}$，体积分别为 $V_{\\text{甲}}$ 和 $V_{\\text{乙}}$。若 $\\frac{S_{\\text{甲}}}{S_{\\text{乙}}} = 2$，则 $\\frac{V_{\\text{甲}}}{V_{\\text{乙}}} =$（  ）\nA. $\\sqrt{5}$  B. $2\\sqrt{2}$  C. $\\sqrt{10}$  D. $\\frac{5\\sqrt{10}}{4}$',
         firstStepQuiz: {
           prompt: '只给了比例关系，没有具体长度，怎样设数算起来最爽？',
           options: [
@@ -67,13 +67,13 @@ export const SOLID_CATEGORIES = [
             '设母线为未知数 $L$，全程带字母通分',
           ],
           correctIndex: 0,
-          explain: '两个展开扇形刚好拼成一个整圆，故两底面半径之和 $r_1 + r_2 = L$；又 $\\frac{r_1}{r_2} = \\frac{S_甲}{S_乙} = 2$，设 $L = 3$ 直接整数出炉！',
+          explain: '两个展开扇形刚好拼成一个整圆，故两底面半径之和 $r_1 + r_2 = L$；又 $\\frac{r_1}{r_2} = \\frac{S_{\\text{甲}}}{S_{\\text{乙}}} = 2$，设 $L = 3$ 直接整数出炉！',
         },
         steps: [
           '展开圆心角之和为 $2\\pi \\Rightarrow$ 弧长和 $2\\pi r_1 + 2\\pi r_2 = 2\\pi L \\Rightarrow r_1 + r_2 = L$',
-          '由 $\\frac{S_甲}{S_乙} = \\frac{\\pi r_1 L}{\\pi r_2 L} = \\frac{r_1}{r_2} = 2$，直接设 $L = 3$，则 $r_1 = 2, r_2 = 1$',
+          '由 $\\frac{S_{\\text{甲}}}{S_{\\text{乙}}} = \\frac{\\pi r_1 L}{\\pi r_2 L} = \\frac{r_1}{r_2} = 2$，直接设 $L = 3$，则 $r_1 = 2, r_2 = 1$',
           '求高：$h_1 = \\sqrt{3^2 - 2^2} = \\sqrt{5}$，$h_2 = \\sqrt{3^2 - 1^2} = 2\\sqrt{2}$',
-          '体积比：$\\frac{V_甲}{V_乙} = \\frac{r_1^2 h_1}{r_2^2 h_2} = \\frac{4\\sqrt{5}}{1\\cdot 2\\sqrt{2}} = \\sqrt{10}$',
+          '体积比：$\\frac{V_{\\text{甲}}}{V_{\\text{乙}}} = \\frac{r_1^2 h_1}{r_2^2 h_2} = \\frac{4\\sqrt{5}}{1\\cdot 2\\sqrt{2}} = \\sqrt{10}$',
         ],
         trap: '选填比例题不用客气，直接按比例设最简整数（这里 $2+1=3$ 所以设 $L=3$），零分数计算！',
         answer: 'C',
@@ -93,7 +93,7 @@ export const SOLID_CATEGORIES = [
         },
         steps: [
           '轴截面中 $PA = 2, \\angle APB = 120^\\circ \\Rightarrow$ 高 $PO = 1$，底面半径 $r = OA = \\sqrt{3}$',
-          'A：$V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi\\cdot 3\\cdot 1 = \\pi$（对）；B：$S_侧 = \\pi r L = 2\\sqrt{3}\\pi$（错）',
+          'A：$V = \\frac{1}{3}\\pi r^2 h = \\frac{1}{3}\\pi\\cdot 3\\cdot 1 = \\pi$（对）；B：$S_{\\text{侧}} = \\pi r L = 2\\sqrt{3}\\pi$（错）',
           'C：取 $AC$ 中点 $T$，$\\angle PTO = 45^\\circ \\Rightarrow OT = PO = 1$，故 $AT = \\sqrt{r^2 - OT^2} = \\sqrt{2} \\Rightarrow AC = 2\\sqrt{2}$（对）',
           'D：$PT = \\sqrt{PO^2 + OT^2} = \\sqrt{2}$，故 $S_{\\triangle PAC} = \\frac{1}{2} AC\\cdot PT = \\frac{1}{2}\\cdot 2\\sqrt{2}\\cdot\\sqrt{2} = 2$（错）',
         ],
@@ -129,7 +129,7 @@ export const SOLID_CATEGORIES = [
     topicId: 'solid',
     title: '2. 外接球五大模型 & 直线截球（含棱台负高技巧）',
     triggerRule: '求三棱锥、四面体、棱台、圆柱的外接球半径 $R$、表面积、体积，直线被球截得弦长，或球内接三棱锥体积最值。',
-    coreMethod: '按几何特征秒选模型：\n① **截面圆 / 直线截球**：面截球 $R^2 = r^2 + d^2$；线截球 $R^2 = (\\frac{1}{2}AB)^2 + h^2$（$h$ 为球心到直线距离）；\n② **侧棱垂直底面 / 圆柱**：$R^2 = r_底^2 + (\\frac{h}{2})^2$；\n③ **顶点在棍 / 正棱台**：设球心到下底距 $h$，联立 $R^2 = h^2 + r_1^2 = (H-h)^2 + r_2^2$（**解出 $h<0$ 没关系**，只说明球心在底面外侧！）；\n④ **公共斜边模型**：两直角三角形共斜边 $AB \\Rightarrow AB$ 就是直径，$R = \\frac{AB}{2}$；\n⑤ **两面两勾股**：一般翻折二面角，对底面和翻折面各列勾股消去 $R^2$！',
+    coreMethod: '按几何特征秒选模型：\n① **截面圆 / 直线截球**：面截球 $R^2 = r^2 + d^2$；线截球 $R^2 = (\\frac{1}{2}AB)^2 + h^2$（$h$ 为球心到直线距离）；\n② **侧棱垂直底面 / 圆柱**：$R^2 = r_{\\text{底}}^2 + (\\frac{h}{2})^2$；\n③ **顶点在棍 / 正棱台**：设球心到下底距 $h$，联立 $R^2 = h^2 + r_1^2 = (H-h)^2 + r_2^2$（**解出 $h<0$ 没关系**，只说明球心在底面外侧！）；\n④ **公共斜边模型**：两直角三角形共斜边 $AB \\Rightarrow AB$ 就是直径，$R = \\frac{AB}{2}$；\n⑤ **两面两勾股**：一般翻折二面角，对底面和翻折面各列勾股消去 $R^2$！',
     redLines: [
       '解出 $R^2$ 后别急着开根号！先看题目问的是表面积 $4\\pi R^2$ 还是体积 $\\frac{4}{3}\\pi R^3$！',
       '遇到两根号差方程（如 $\\sqrt{R^2-9}-\\sqrt{R^2-16}=1$），令 $A-B=1$ 配平方差 $A^2-B^2=7 \\Rightarrow A+B=7$ 秒解！',
@@ -282,9 +282,9 @@ export const SOLID_CATEGORIES = [
         },
         steps: [
           '由 $AD \\perp$ 面 $PCD \\Rightarrow AD \\perp PD, AD \\perp CD$；又面 $PAD \\perp$ 面 $ABCD$（交线 $AD$）$\\Rightarrow PD \\perp$ 底面 $ABCD$',
-          '底面中 $\\angle ABC = \\angle ADC = 90^\\circ \\Rightarrow$ 底面外接圆直径为 $AC$，故 $4r_底^2 = AB^2 + BC^2$',
+          '底面中 $\\angle ABC = \\angle ADC = 90^\\circ \\Rightarrow$ 底面外接圆直径为 $AC$，故 $4r_{\\text{底}}^2 = AB^2 + BC^2$',
           '设 $PA = x$，则 $AB = 2 - x$，在 $\\text{Rt}\\triangle ADP$ 中 $\\angle APD = 45^\\circ \\Rightarrow PD = \\frac{x}{\\sqrt{2}}$',
-          '套侧棱垂直模型：$4R^2 = 4r_底^2 + PD^2 = (2-x)^2 + 4 + \\frac{x^2}{2} = \\frac{3}{2}x^2 - 4x + 8$，对称轴 $x = \\frac{4}{3}$ 处 $S_{\\min} = 4\\pi R^2 = \\frac{16\\pi}{3}$',
+          '套侧棱垂直模型：$4R^2 = 4r_{\\text{底}}^2 + PD^2 = (2-x)^2 + 4 + \\frac{x^2}{2} = \\frac{3}{2}x^2 - 4x + 8$，对称轴 $x = \\frac{4}{3}$ 处 $S_{\\min} = 4\\pi R^2 = \\frac{16\\pi}{3}$',
         ],
         trap: '把看似吓人的四棱锥外接球最值，两步拆成“侧棱 $PD\\perp$ 底面 + 底面共斜边 $AC$”，然后一个二次函数直接出！',
         answer: 'D',
@@ -296,7 +296,7 @@ export const SOLID_CATEGORIES = [
     topicId: 'solid',
     title: '3. 内切球与容器放球（等体积 / 碰头vs碰壁 / 双球截面）',
     triggerRule: '求多面体/圆锥/圆台的内切球，或往直棱柱/圆柱/正方体容器里放球求最小高度、最大球半径。',
-    coreMethod: '① **多面体内切球**：等体积法 **$r = \\frac{3V}{S_表}$**；\n② **直棱柱最大球**（不一定存在内切球！）：球扩大时比较**碰头**（$r_1 = \\frac{h}{2}$）与**碰壁**（$r_2 = \\frac{2S_底}{\\text{周长}}$），**取较小者** $r_{\\max} = \\min(r_1, r_2)$！\n③ **圆锥/圆台内切球**：画轴截面，圆锥 $r = \\frac{2S_截}{\\text{周长}}$，圆台切线长 **$L = r_1 + r_2$**；\n④ **正四面体必背**：$H = \\frac{\\sqrt{6}}{3}a$，$R = \\frac{\\sqrt{6}}{4}a$，$r = \\frac{\\sqrt{6}}{12}a$（**$R = 3r$**）；正四面体内任意旋转正方体 $\\Leftrightarrow$ 正方体外接球 $=$ 正四面体内切球！\n⑤ **容器放双球**：画过两球心的竖直截面，连球心构造直角三角形列勾股！',
+    coreMethod: '① **多面体内切球**：等体积法 **$r = \\frac{3V}{S_{\\text{表}}}$**；\n② **直棱柱最大球**（不一定存在内切球！）：球扩大时比较**碰头**（$r_1 = \\frac{h}{2}$）与**碰壁**（$r_2 = \\frac{2S_{\\text{底}}}{\\text{周长}}$），**取较小者** $r_{\\max} = \\min(r_1, r_2)$！\n③ **圆锥/圆台内切球**：画轴截面，圆锥 $r = \\frac{2S_{\\text{截}}}{\\text{周长}}$，圆台切线长 **$L = r_1 + r_2$**；\n④ **正四面体必背**：$H = \\frac{\\sqrt{6}}{3}a$，$R = \\frac{\\sqrt{6}}{4}a$，$r = \\frac{\\sqrt{6}}{12}a$（**$R = 3r$**）；正四面体内任意旋转正方体 $\\Leftrightarrow$ 正方体外接球 $=$ 正四面体内切球！\n⑤ **容器放双球**：画过两球心的竖直截面，连球心构造直角三角形列勾股！',
     redLines: [
       '直棱柱内放球千万别盲目直接算底面内切圆，先瞄一眼高 $h$ 够不够 $2r_2$（防先碰头）！',
       '圆柱/正方体放双球，画轴截面把“球心距 $= r_1 + r_2$”作斜边，水平距和竖直距作直角边！',
@@ -342,7 +342,7 @@ export const SOLID_CATEGORIES = [
           '设上底半径 $r_1 = r$，下底 $r_2 = 4r$，则母线 $L = r + 4r = 5r$',
           '轴截面直角三角形：斜边 $5r$，水平差 $4r - r = 3r$，故高 $h = 4r$',
           '已知 $h = 4 \\Rightarrow r = 1$（上底 $1$，下底 $4$，母线 $5$）',
-          '$S_表 = \\pi(1^2 + 4^2) + \\pi(1+4)\\times 5 = 17\\pi + 25\\pi = 42\\pi$',
+          '$S_{\\text{表}} = \\pi(1^2 + 4^2) + \\pi(1+4)\\times 5 = 17\\pi + 25\\pi = 42\\pi$',
         ],
         trap: '算圆台**表面积**别漏掉上下两个底面积 $\\pi r_1^2 + \\pi r_2^2$！',
         answer: 'D',
@@ -383,10 +383,10 @@ export const SOLID_CATEGORIES = [
           explain: '补长方体后 $a^2+b^2=36, a^2+c^2=25, b^2+c^2=25$，秒解 $a=b=3\\sqrt{2}, c=\\sqrt{7}$，体积 $V=\\frac{1}{3}abc=6\\sqrt{7}$！',
         },
         steps: [
-          '求表面积：四个面都是 $5, 5, 6$ 的等腰三角形，单个面积 $\\frac{1}{2}\\times 6\\times 4 = 12$，故 $S_表 = 48$',
+          '求表面积：四个面都是 $5, 5, 6$ 的等腰三角形，单个面积 $\\frac{1}{2}\\times 6\\times 4 = 12$，故 $S_{\\text{表}} = 48$',
           '补长方体：$a^2+b^2=36, a^2+c^2=25, b^2+c^2=25 \\Rightarrow a=b=3\\sqrt{2}, c=\\sqrt{7}$',
           '长方体切掉 4 个角：$V = abc - 4\\cdot\\frac{1}{6}abc = \\frac{1}{3}abc = 6\\sqrt{7}$',
-          '等体积法：$r = \\frac{3V}{S_表} = \\frac{18\\sqrt{7}}{48} = \\frac{3\\sqrt{7}}{8}$',
+          '等体积法：$r = \\frac{3V}{S_{\\text{表}}} = \\frac{18\\sqrt{7}}{48} = \\frac{3\\sqrt{7}}{8}$',
         ],
         trap: '也可用“拆棱法”：取 $AB$ 中点 $S$，证 $AB\\perp$ 面 $SCD$，直接 $V=\\frac{1}{3}S_{\\triangle SCD}\\cdot AB$。',
         answer: '$\\frac{3\\sqrt{7}}{8}$',
@@ -789,9 +789,9 @@ export const SOLID_CATEGORIES = [
           '延长 $EF$ 交 $AB, AD$ 延长线于 $G, H$，则 $BG = DH = 1 \\Rightarrow AG = AH = 3$',
           '连 $A_1G, A_1H$ 交 $BB_1, DD_1$ 于三等分点 $M, N$，得等腰 $\\triangle A_1GH$：$A_1G = A_1H = \\sqrt{13}$，$GH = 3\\sqrt{2}$',
           '大三角形的高 $= \\sqrt{13 - (\\frac{3\\sqrt{2}}{2})^2} = \\sqrt{\\frac{17}{2}}$，面积 $S_{\\triangle A_1GH} = \\frac{1}{2}\\cdot 3\\sqrt{2}\\cdot\\sqrt{\\frac{17}{2}} = \\frac{3\\sqrt{17}}{2}$',
-          '挖去两个相似比为 $\\frac{1}{3}$ 的小三角形：$S_截 = \\frac{7}{9}\\times\\frac{3\\sqrt{17}}{2} = \\frac{7\\sqrt{17}}{6}$',
+          '挖去两个相似比为 $\\frac{1}{3}$ 的小三角形：$S_{\\text{截}} = \\frac{7}{9}\\times\\frac{3\\sqrt{17}}{2} = \\frac{7\\sqrt{17}}{6}$',
         ],
-        trap: '记住“中点延拓五边形占大三角形 $\\frac{7}{9}$”；也可用射影面积法 $S_截 = \\frac{S_影}{\\cos\\theta}$ 快速验算！',
+        trap: '记住“中点延拓五边形占大三角形 $\\frac{7}{9}$”；也可用射影面积法 $S_{\\text{截}} = \\frac{S_{\\text{影}}}{\\cos\\theta}$ 快速验算！',
         answer: '$\\frac{7\\sqrt{17}}{6}$',
       },
     ],
@@ -821,7 +821,7 @@ export const SOLID_CATEGORIES = [
           explain: '把 $x^2$ 塞进根号后 $f(x)=-x^6-10x^5+25x^4$，求导 $f\'(x)=2x^3(-3x+5)(x+10)$，唯一正零点 $x=\\frac{5}{3}$，直接代回老式子秒出！',
         },
         steps: [
-          '设底边 $2x$，则腰长 $5-x$，定义域 $0 < x < \\frac{5}{2}$；斜高 $h_斜=\\sqrt{(5-x)^2-x^2}$，棱锥高 $h = \\sqrt{(5-x)^2 - 2x^2} = \\sqrt{-x^2-10x+25}$',
+          '设底边 $2x$，则腰长 $5-x$，定义域 $0 < x < \\frac{5}{2}$；斜高 $h_{\\text{斜}}=\\sqrt{(5-x)^2-x^2}$，棱锥高 $h = \\sqrt{(5-x)^2 - 2x^2} = \\sqrt{-x^2-10x+25}$',
           '体积 $V = \\frac{1}{3}(2x)^2 h = \\frac{4}{3}\\sqrt{-x^6 - 10x^5 + 25x^4}$',
           '令 $f(x)=-x^6-10x^5+25x^4$，$f\'(x)=2x^3(-3x^2-25x+50)=2x^3(-3x+5)(x+10)=0 \\Rightarrow x=\\frac{5}{3}$',
           '代回老式子 $V = \\frac{4}{3}\\cdot\\frac{25}{9}\\sqrt{-\\frac{25}{9}-\\frac{50}{3}+25} = \\frac{500\\sqrt{2}}{81}$',
@@ -1005,8 +1005,8 @@ export const SOLID_FLASHCARDS = [
     topicId: 'solid',
     categoryId: 'sol-1',
     front: '棱台体积公式是什么？做水库/工程应用题时最容易踩的单位坑是什么？',
-    action: '$V = \\frac{1}{3}(S_上 + S_下 + \\sqrt{S_上 S_下})h$；注意 $\\text{km}^2 \\cdot \\text{m} = 10^6\\text{m}^3$！',
-    trap: '别漏掉根号里的 $\\sqrt{S_上 S_下}$，算完记得统一单位。',
+    action: '$V = \\frac{1}{3}(S_{\\text{上}} + S_{\\text{下}} + \\sqrt{S_{\\text{上}} S_{\\text{下}}})h$；注意 $\\text{km}^2 \\cdot \\text{m} = 10^6\\text{m}^3$！',
+    trap: '别漏掉根号里的 $\\sqrt{S_{\\text{上}} S_{\\text{下}}}$，算完记得统一单位。',
   },
   {
     id: 'fc-sol-2',
@@ -1037,7 +1037,7 @@ export const SOLID_FLASHCARDS = [
     topicId: 'solid',
     categoryId: 'sol-3',
     front: '“圆台存在内切球”在轴截面上等价于什么核心关系式？',
-    action: '母线长 **$L = r_1 + r_2$**（且高 $h = 2r_球$）！',
+    action: '母线长 **$L = r_1 + r_2$**（且高 $h = 2r_{\\text{球}}$）！',
     trap: '求圆台表面积时别漏加两个底面积 $\\pi r_1^2 + \\pi r_2^2$。',
   },
   {
@@ -1093,7 +1093,7 @@ export const SOLID_FLASHCARDS = [
     topicId: 'solid',
     categoryId: 'sol-1',
     front: '圆锥侧面展开图是半圆，母线 $L$ 与底面半径 $r$、表面积有什么秒杀结论？圆柱内切球体积比是多少？',
-    action: '半圆展开 $\\Rightarrow$ **$L = 2r$**，$S_表 = 3\\pi r^2$；圆柱内切球 **$V_柱 : V_球 = 3 : 2$**！',
+    action: '半圆展开 $\\Rightarrow$ **$L = 2r$**，$S_{\\text{表}} = 3\\pi r^2$；圆柱内切球 **$V_{\\text{柱}} : V_{\\text{球}} = 3 : 2$**！',
     trap: '选填比例题没有给具体边长时，直接用**设数法**按比例设整数。',
   },
   {
@@ -1109,7 +1109,7 @@ export const SOLID_FLASHCARDS = [
     topicId: 'solid',
     categoryId: 'sol-3',
     front: '直棱柱里放一个体积最大的球，如何秒判最大半径？',
-    action: '分别算**碰头** $r_1 = \\frac{h}{2}$ 与**碰壁** $r_2 = \\frac{2S_底}{\\text{周长}}$，**取较小者** $r_{\\max} = \\min(r_1, r_2)$！',
+    action: '分别算**碰头** $r_1 = \\frac{h}{2}$ 与**碰壁** $r_2 = \\frac{2S_{\\text{底}}}{\\text{周长}}$，**取较小者** $r_{\\max} = \\min(r_1, r_2)$！',
     trap: '直棱柱不一定存在内切球，只算底面内切圆极易忘记检查高 $h$！',
   },
   {
@@ -1163,13 +1163,13 @@ export const SOLID_FLASHCARDS = [
 ]
 
 export const SOLID_CHECKLIST = [
-  { id: 'chk-sol-1', topicId: 'solid', name: '空间几何体基本运算（棱台/圆锥展开半圆/最大截面顶角坑/设数法）', defaultStatus: 'blindspot', note: '注意 km²·m = 10⁶ m³ 单位坑与圆锥顶角>90°坑' },
+  { id: 'chk-sol-1', topicId: 'solid', name: '空间几何体基本运算（棱台/圆锥展开半圆/最大截面顶角坑/设数法）', defaultStatus: 'blindspot', note: '注意 $\\text{km}^2\\cdot\\text{m} = 10^6\\text{m}^3$ 单位坑与圆锥顶角 $>90^\\circ$ 坑' },
   { id: 'chk-sol-2', topicId: 'solid', name: '外接球五大模型 & 直线截球（含正棱台负高/基本不等式最值）', defaultStatus: 'blindspot', note: '选填最高频核心模块，覆盖 7 大经典变式' },
-  { id: 'chk-sol-3', topicId: 'solid', name: '内切球与容器放球（碰头vs碰壁/正四面体R=3r/双球截面）', defaultStatus: 'blindspot', note: '直棱柱取 min(h/2, r底)，双等球设 d=2r' },
+  { id: 'chk-sol-3', topicId: 'solid', name: '内切球与容器放球（碰头vs碰壁/正四面体 $R=3r$/双球截面）', defaultStatus: 'blindspot', note: '直棱柱取 $\\min(\\frac{h}{2}, r_{\\text{底}})$，双等球设 $d=2r$' },
   { id: 'chk-sol-4', topicId: 'solid', name: '异面直线夹角、三维基底法 & 三余弦定理（平行六面体）', defaultStatus: 'todo', note: '三维基底算模长垂直 + 爪子定理秒求高' },
   { id: 'chk-sol-5', topicId: 'solid', name: '翻折展开求折线最短距离（含根号套根号与正方体展开）', defaultStatus: 'todo', note: '展开算准顶角和，圆柱展开算弧长' },
   { id: 'chk-sol-6', topicId: 'solid', name: '正方体垂面 & 动点轨迹 / 阿氏球 / 点面距定值轨迹', defaultStatus: 'todo', note: '三等分垂面 + 正六边形垂面 + 阿氏球与双动点' },
-  { id: 'chk-sol-7', topicId: 'solid', name: '截面问题、顶点转化法 & 投影法判垂直（影子能垂一定垂）', defaultStatus: 'todo', note: '中点延拓五边形占大三角形 7/9，投影秒判垂直' },
-  { id: 'chk-sol-8', topicId: 'solid', name: '立体几何与函数最值（内接柱体三元均值）& 可弹全等拆棱法', defaultStatus: 'todo', note: '设高 h 去根号求导 + 拆棱三步走 + 三元均值秒杀' },
-  { id: 'chk-sol-9', topicId: 'solid', name: '空间点线面位置关系 & 充要条件判定（四大定理查漏/反例法）', defaultStatus: 'blindspot', note: '前 4 题必拿 5 分：查漏 m⊄α / 两线相交 + 正方体反例' },
+  { id: 'chk-sol-7', topicId: 'solid', name: '截面问题、顶点转化法 & 投影法判垂直（影子能垂一定垂）', defaultStatus: 'todo', note: '中点延拓五边形占大三角形 $\\frac{7}{9}$，投影秒判垂直' },
+  { id: 'chk-sol-8', topicId: 'solid', name: '立体几何与函数最值（内接柱体三元均值）& 可弹全等拆棱法', defaultStatus: 'todo', note: '设高 $h$ 去根号求导 + 拆棱三步走 + 三元均值秒杀' },
+  { id: 'chk-sol-9', topicId: 'solid', name: '空间点线面位置关系 & 充要条件判定（四大定理查漏/反例法）', defaultStatus: 'blindspot', note: '前 4 题必拿 5 分：查漏 $m\\not\\subset\\alpha$ / 两线相交 + 正方体反例' },
 ]
