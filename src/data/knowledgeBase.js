@@ -1,4 +1,5 @@
 import { SOLID_CATEGORIES, SOLID_FLASHCARDS, SOLID_CHECKLIST } from './solidGeometry'
+import { SEQUENCE_CATEGORIES, SEQUENCE_FLASHCARDS, SEQUENCE_CHECKLIST } from './sequence'
 
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
@@ -9,6 +10,7 @@ export const ERROR_TAGS = [
   '几何转化/建系犹豫',
   '球心定位/模型选错',
   '空间截面/轨迹画偏',
+  '首项a1漏验/递推越界',
 ]
 
 export const TOPICS = [
@@ -23,6 +25,12 @@ export const TOPICS = [
     name: '立体几何',
     badge: '选填重难点 · 9类40题全覆',
     description: '已融合全部手写笔记、检测卷与精选模拟卷，提炼 9 大母题（含位置关系判定）、40 道典型真题脚手架与 20 张核心反射卡。',
+  },
+  {
+    id: 'sequence',
+    name: '数列',
+    badge: '16类全覆盖 · 10大母题36题',
+    description: '已提炼全套手写笔记 16 大核心题型：含秒杀技巧、10类裂项、错位口算、递推互化、前n项积Tn、奇偶分段及周期隔项模型。',
   },
   {
     id: 'vector',
@@ -653,6 +661,7 @@ export const INITIAL_CATEGORIES = [
     questions: [],
   },
   ...SOLID_CATEGORIES,
+  ...SEQUENCE_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -745,6 +754,7 @@ export const INITIAL_FLASHCARDS = [
     trap: '向量夹角范围 $[0, \\pi]$；题干说“锐角”时，还必须排除同向共线！',
   },
   ...SOLID_FLASHCARDS,
+  ...SEQUENCE_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -764,4 +774,5 @@ export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-vec-5', topicId: 'vector', name: '等和线与三角形四心结论', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   { id: 'chk-vec-6', topicId: 'vector', name: '向量最值与范围（几何圆轨迹/函数）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   ...SOLID_CHECKLIST,
+  ...SEQUENCE_CHECKLIST,
 ]
