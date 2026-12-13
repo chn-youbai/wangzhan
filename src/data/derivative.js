@@ -1202,6 +1202,112 @@ export const DERIV_CATEGORIES = [
       },
     ],
   },
+  {
+    id: 'deriv-14',
+    topicId: 'deriv',
+    title: '14. 【实测补漏】三次切线交点/拐点切数、双变量 ∀/∃ 翻译陷阱与双曲新定义',
+    triggerRule: '三次函数过对称中心/曲线上一点作切线求另一交点或切线条数；出现“$\\forall x_1, \\exists x_2$ 使 $f(x_1)\\ge g(x_2)$”双变量量词陷阱；或双曲函数 $\\sinh x, \\cosh x, \\tanh x$ 与高阶导数新定义多选。',
+    coreMethod:
+      '① **三次函数切线两大绝招**：\n' +
+      '  • **斜切线另一交点秒杀**：无论切线是水平还是斜的，设切点横坐标为 $x_0$、另一交点为 $x_1$，联立方程必以 $x_0$ 为二重根，直接套三次韦达 **$2x_0 + x_1 = -\\frac{b}{a}$**（连 $c, d$ 和切线斜率都不用算！）；\n' +
+      '  • **过对称中心（拐点）切线条数**：过三次函数对称中心本身**恰能作 $1$ 条切线**；\n' +
+      '② **双变量 $\\forall/\\exists$ 四象限最值翻译表**（防把 $\\forall\\exists$ 错当 $\\forall\\forall$！）：\n' +
+      '  • $\\forall x_1, \\forall x_2,\\; f(x_1)\\ge g(x_2) \\iff f_{\\min} \\ge g_{\\max}$；\n' +
+      '  • **$\\forall x_1, \\exists x_2,\\; f(x_1)\\ge g(x_2) \\iff f_{\\min} \\ge g_{\\min}$**（$g$ 无下界趋于 $-\\infty$ 时对任意参数恒成立！）；\n' +
+      '  • $\\exists x_1, \\forall x_2,\\; f(x_1)\\ge g(x_2) \\iff f_{\\max} \\ge g_{\\max}$；\n' +
+      '  • $\\exists x_1, \\exists x_2,\\; f(x_1)\\ge g(x_2) \\iff f_{\\max} \\ge g_{\\min}$；\n' +
+      '③ **双曲函数核心性质速查**：$\\sinh x=\\frac{e^x-e^{-x}}{2}$（奇函数、全增）、$\\cosh x=\\frac{e^x+e^{-x}}{2}$（偶函数、$\\ge 1$）、$\\tanh x=\\frac{\\sinh x}{\\cosh x}$（奇函数、全增），恒等式 $\\cosh^2 x - \\sinh^2 x = 1$、$\\tanh(x+y)=\\frac{\\tanh x+\\tanh y}{1+\\tanh x\\tanh y}$。',
+    redLines: [
+      '判断“过点 $(0,0)$ 作严格下凸曲线 $y=f(x)$（$f\'\'(x)>0$）的切线条数”时，设切点 $t$ 构造函数 $h(t)=t f\'(t)-f(t)$，求导立得 $h\'(t)=t f\'\'(t)$，一秒确定极值点 $t=0$ 与零点个数！',
+      '双曲函数类比三角函数时注意**变号口诀**：“平方和变平方差（$\\cosh^2 x - \\sinh^2 x = 1$），正切和角分母减变加（$1+\\tanh x\\tanh y$）”！',
+    ],
+    questions: [
+      {
+        id: 'q-deriv-14-1',
+        source: '你的实测卷 · 图12 题10（三次函数不等式反推 + 过对称中心切线条数）',
+        stem: '（多选）已知 $f(x)=x^3+ax^2+bx-2$，不等式 $f(x)<2$ 的解集为 $\\{x \\mid x<1 \\text{ 且 } x\\neq -2\\}$，则下列说法中正确的是（  ）\nA. 函数 $f(x)$ 的极大值点为 $1$  B. 函数 $f(x)$ 图象的对称中心为 $(-1, 0)$  C. 过点 $(-1, 0)$ 可作唯一一条直线与曲线 $y=f(x)$ 相切  D. 当 $-2<x<-\\frac{1}{2}$ 时，$f(2x+1)>-2$',
+        firstStepQuiz: {
+          prompt: '看到三次不等式 $f(x)-2<0$ 的解集是 $(-\\infty,-2)\\cup(-2,1)$（在 $x=-2$ 处被挖掉一点），第一步怎么秒写 $f(x)$ 解析式？',
+          options: [
+            '穿针引线逆用：$x=-2$ 是偶次重根（切而不穿），$x=1$ 是单根，直接写出 $f(x)-2 = (x+2)^2(x-1)$！',
+            '分别把 $x=-2$ 和 $x=1$ 代入 $f(x)=2$ 列二元一次方程组解 $a, b$',
+          ],
+          correctIndex: 0,
+          explain: '“奇穿偶不穿”逆推因式分解只要 2 秒！直接得 $f(x)=x^3+3x^2-2$，还能顺手用常数项 $-2$ 双重验算！',
+        },
+        steps: [
+          '重根反推解析式：由 $f(x)-2<0$ 解集为 $(-\\infty,-2)\\cup(-2,1)$，知 $x=-2$ 为 $f(x)-2=0$ 的二重根、$x=1$ 为单根，故 $f(x)-2=(x+2)^2(x-1)=x^3+3x^2-4 \\Rightarrow f(x)=x^3+3x^2-2$',
+          '判极值点与对称中心（A、B）：$f\'(x)=3x^2+6x=3x(x+2)$，故极大值点为 $x=-2$、极小值点为 $x=0$（A 错）；由 $f\'\'(x)=6x+6=0$ 得对称中心横坐标 $x=-1$，$f(-1)=-1+3-2=0$，中心为 $(-1, 0)$（B 对）',
+          '验过中心切线条数（C）：设切点 $(t, t^3+3t^2-2)$，切线过 $(-1,0)$ 得 $-(t^3+3t^2-2)=(3t^2+6t)(-1-t) \\iff 2(t+1)^3=0$，仅有唯一解 $t=-1$，故恰有唯一切线（C 对）',
+          '换元判区间值域（D）：当 $-2<x<-\\frac{1}{2}$ 时，令 $u=2x+1\\in(-3, 0)$；因 $f(-3)=f(0)=-2$，且 $f(u)$ 在 $(-3,-2)$ 增至 $2$、$(-2,0)$ 减回 $-2$，故对所有 $u\\in(-3,0)$ 恒有 $f(u)>-2$（D 对）',
+        ],
+        trap: '三次函数结论必背：过对称中心（拐点）本身恰有 **1 条**切线；过拐点切线上其他点也是 1 条；在曲线与拐点切线夹出的两个区域里分别是 3 条或 1 条！',
+        answer: 'BCD',
+      },
+      {
+        id: 'q-deriv-14-2',
+        source: '你的实测卷 · 图9 题5（三次函数斜切线另一交点韦达秒杀）',
+        stem: '已知函数 $f(x)=2x^3+ax+b$，曲线 $y=f(x)$ 在点 $(1, f(1))$ 处的切线方程为 $y=2x+1$，则该切线与 $f(x)$ 的图象的另一个交点的横坐标为（  ）\nA. $-2$  B. $2$  C. $-1$  D. $0$',
+        firstStepQuiz: {
+          prompt: '求三次函数 $f(x)=2x^3+ax+b$ 在 $x=1$ 处切线与曲线的另一个交点横坐标，如何连 $a, b$ 都不用算 3 秒秒杀？',
+          options: [
+            '联立切线方程 $2x^3+0\\cdot x^2+(a-2)x+(b-1)=0$，切点 $x_0=1$ 是二重根，直接套三根和 $1+1+x_1 = -\\frac{0}{2} = 0 \\Rightarrow x_1=-2$！',
+            '先由 $f\'(1)=2$ 和 $f(1)=3$ 解出 $a, b$，再代入联立解三次方程',
+          ],
+          correctIndex: 0,
+          explain: '切线方程只是一次式，联立后根本不改变 $x^3$ 和 $x^2$ 的系数！三根和永远等于 $-\\frac{b_{\\text{二次}}}{a_{\\text{三次}}}$，3 秒直接出答案！',
+        },
+        steps: [
+          '识别重根与二次项系数：切线 $y=2x+1$ 与 $f(x)=2x^3+0\\cdot x^2+ax+b$ 相切于 $x_0=1$，联立得三次方程 $2x^3+0\\cdot x^2+(a-2)x+(b-1)=0$，其中 $x_0=1$ 必为二重根',
+          '韦达三根和秒杀：由三次方程韦达定理，$1+1+x_1 = -\\frac{0}{2} = 0 \\Rightarrow x_1 = -2$',
+          '常规法验算：由 $f\'(1)=6+a=2\\Rightarrow a=-4$，$f(1)=2-4+b=3\\Rightarrow b=5$，解 $2x^3-4x+5=2x+1 \\iff 2(x-1)^2(x+2)=0$，另一交点确为 $x_1=-2$',
+        ],
+        trap: '套公式 $2x_0+x_1=-\\frac{b}{a}$ 时，注意公式里的 $b$ 指的是**二次项 $x^2$ 的系数**（本题缺 $x^2$ 项故为 $0$），千万别把一次项系数 $a$ 错代进去！',
+        answer: 'A',
+      },
+      {
+        id: 'q-deriv-14-3',
+        source: '你的实测卷 · 图4 题8（双变量 ∀/∃ 量词巨坑 + 严格凸曲线切线条数）',
+        stem: '已知函数 $f(x)=e^x-\\ln(x+1)-1$，$g(x)=\\ln x-ax$，若 $\\forall x_1\\in(-1,+\\infty)$，$\\exists x_2\\in(0,+\\infty)$，使得 $f(x_1)\\ge g(x_2)$ 成立，则下列结论正确的是（  ）\nA. $\\exists x_0\\in(0, 2)$，使得 $f\'(x_0)=0$  B. 函数 $y=f(x)$ 的最大值为 $0$  C. $a$ 的取值范围为 $\\left[\\frac{1}{e}, +\\infty\\right)$  D. 过点 $(0, 0)$ 作曲线 $y=f(x)$ 的切线有且只有一条',
+        firstStepQuiz: {
+          prompt: '这道单选压轴最阴险的陷阱是选项 C！为什么“$\\forall x_1, \\exists x_2$ 使 $f(x_1)\\ge g(x_2)$”推出的 $a$ 范围**不是** $\\left[\\frac{1}{e},+\\infty\\right)$？',
+          options: [
+            '$\\forall x_1, \\exists x_2$ 等价于 $f_{\\min}\\ge g_{\\inf}$，而 $x_2\\to 0^+$ 时 $g(x_2)=\\ln x_2-ax_2\\to -\\infty$，对**任意 $a\\in\\mathbb{R}$** 均成立！$\\left[\\frac{1}{e},+\\infty\\right)$ 是误写成 $\\forall x_1, \\forall x_2$ 才会算出的假答案！',
+            '因为 $g(x)$ 的最大值是 $\\frac{1}{e}$ 而不是 $0$',
+          ],
+          correctIndex: 0,
+          explain: '看清量词 $\\exists x_2$！只需存在一个足够接近 $0^+$ 的 $x_2$ 让 $g(x_2)$ 跌成负无穷就能满足 $\\le f(x_1)$，对一切 $a\\in\\mathbb{R}$ 都成立，C 直接毙掉！',
+        },
+        steps: [
+          '求导分析 $f(x)$ 排 A、B：$f\'(x)=e^x-\\frac{1}{x+1}$ 在 $(-1,+\\infty)$ 上严格递增，且 $f\'(0)=0$；故 $f(x)$ 在 $(-1,0)$ 减、$(0,+\\infty)$ 增，唯一极小值（也是最小值）为 $f(0)=0$；由此 A 错（唯一零点 $0\\notin(0,2)$），B 错（$0$ 是最小值非最大值）',
+          '识破双变量量词陷阱排 C：“$\\forall x_1\\in(-1,+\\infty), \\exists x_2\\in(0,+\\infty)$ 使 $f(x_1)\\ge g(x_2)$”等价于 $\\exists x_2>0$ 使 $g(x_2)\\le f_{\\min}=0$；因 $x_2\\to 0^+$ 时 $\\ln x_2-ax_2\\to -\\infty$，对**任意 $a\\in\\mathbb{R}$** 均存在满足条件的 $x_2$，故 $a\\in\\mathbb{R}$，C 错误',
+          '二阶导定切线条数证 D：设过 $(0,0)$ 的切线切点为 $(t, f(t))$（$t>-1$），则切线过原点等价于 $h(t)=t f\'(t)-f(t)=0$；求导得 $h\'(t)=t f\'\'(t)=t\\left[e^t+\\frac{1}{(t+1)^2}\\right]$；因括号恒正，故 $h(t)$ 在 $(-1,0)$ 减、$(0,+\\infty)$ 增，唯一最小值 $h(0)=0$，因此 $h(t)=0$ 仅有唯一根 $t=0$，切线有且只有一条（D 正确）',
+        ],
+        trap: '本题把“$\\forall x_1, \\exists x_2$ 混淆成 $\\forall x_1, \\forall x_2$”做成头号干扰项 C，且用“$h(t)=t f\'(t)-f(t) \\Rightarrow h\'(t)=t f\'\'(t)$”一步秒证严格凸函数过曲线上一点只有唯一切线，堪称导数选填教科书级好题！',
+        answer: 'D',
+      },
+      {
+        id: 'q-deriv-14-4',
+        source: '你的实测卷 · 图5 题10（双曲函数新定义类比三角多选）',
+        stem: '（多选）在人工神经网络中，定义双曲正弦函数 $\\sinh x=\\frac{e^x-e^{-x}}{2}$，双曲余弦函数 $\\cosh x=\\frac{e^x+e^{-x}}{2}$，双曲正切函数 $\\tanh x=\\frac{\\sinh x}{\\cosh x}$，则（  ）\nA. 双曲正弦函数是增函数  B. 双曲余弦函数是增函数  C. 双曲正切函数是增函数  D. $\\tanh(x+y)=\\frac{\\tanh x+\\tanh y}{1+\\tanh x\\tanh y}$',
+        firstStepQuiz: {
+          prompt: '遇到双曲函数新定义多选，最快验证单调性与和角公式的组合拳是？',
+          options: [
+            '直接求导验证 $(\\sinh x)\'=\\cosh x>0$、$(\\cosh x)\'=\\sinh x$（变号）与 $\\tanh x=1-\\frac{2}{e^{2x}+1}$ 单调增，再用指数定义直接通分验 D！',
+            '完全照搬普通三角函数公式，认为 $\\tan(x+y)$ 分母是减号所以 D 一定错',
+          ],
+          correctIndex: 0,
+          explain: '双曲函数和普通三角函数最大的陷阱就在符号！$\\cosh^2 x - \\sinh^2 x = 1$ 且 $\\tanh(x+y)$ 分母是**加号**！直接用指数式代换验证最可靠！',
+        },
+        steps: [
+          '求导秒判单调性（A、B、C）：$(\\sinh x)\'=\\frac{e^x+e^{-x}}{2}=\\cosh x > 0$，故 $\\sinh x$ 在 $\\mathbb{R}$ 上单调递增（A 正确）；$(\\cosh x)\'=\\sinh x$ 在 $(-\\infty,0)$ 负、$(0,+\\infty)$ 正，先减后增（B 错误）；$\\tanh x=\\frac{e^x-e^{-x}}{e^x+e^{-x}}=1-\\frac{2}{e^{2x}+1}$ 在 $\\mathbb{R}$ 上严格递增（C 正确）',
+          '指数展开证和角公式（D）：计算 $\\frac{\\tanh x+\\tanh y}{1+\\tanh x\\tanh y} = \\frac{\\sinh x\\cosh y + \\cosh x\\sinh y}{\\cosh x\\cosh y + \\sinh x\\sinh y}$；将指数式代入得分子 $=\\frac{e^{x+y}-e^{-(x+y)}}{2}=\\sinh(x+y)$，分母 $=\\frac{e^{x+y}+e^{-(x+y)}}{2}=\\cosh(x+y)$，商恰为 $\\tanh(x+y)$（D 正确）',
+        ],
+        trap: '切忌无脑套普通三角正切和角公式 $\\frac{\\tan x+\\tan y}{1-\\tan x\\tan y}$ 而错排 D！顺带记住另一常考新定义——**莱布尼茨高阶导数公式**（图 5 题 6）：$[g(x)h(x)]^{(n)}=\\sum_{k=0}^n C_n^k g^{(k)}(x)h^{(n-k)}(x)$，与二项式定理完全同构！',
+        answer: 'ACD',
+      },
+    ],
+  },
 ]
 
 export const DERIV_FLASHCARDS = [
@@ -1397,6 +1503,38 @@ export const DERIV_FLASHCARDS = [
     action: '不妨设 $x_1<x_2$ 根据单调性脱去绝对值，**把 $x_2$ 全移左边、$x_1$ 全移右边**，化为辅助函数 $H(x)=f(x)\\pm kg(x)$ 单调 $\\Leftrightarrow H\'(x)\\le 0$（或 $\\ge 0$）恒成立！',
     trap: '脱 $|g(x_1)-g(x_2)|$ 绝对值前必须先看清 $g(x)$ 的增减性（如 $g(x)=\\frac{1}{x}$ 递减，$x_1<x_2$ 时去绝对值是 $\\frac{1}{x_1}-\\frac{1}{x_2}$）！',
   },
+  {
+    id: 'fc-deriv-25',
+    topicId: 'deriv',
+    categoryId: 'deriv-14',
+    front: '三次函数 $f(x)=ax^3+bx^2+cx+d$ 在 $x_0$ 处的斜切线与曲线另交于 $x_1$，如何 3 秒求 $x_1$？过对称中心有几条切线？',
+    action: '斜切线不改 $x^3, x^2$ 系数，切点 $x_0$ 为二重根，直接套 **$2x_0 + x_1 = -\\frac{b}{a}$**；过对称中心（拐点）本身**恰有 $1$ 条切线**！',
+    trap: '公式中的 $b$ 是 $x^2$ 项系数（若缺二次项则 $b=0$），别错代一次项系数！',
+  },
+  {
+    id: 'fc-deriv-26',
+    topicId: 'deriv',
+    categoryId: 'deriv-14',
+    front: '双变量量词翻译防坑：$\\forall x_1, \\exists x_2$ 使 $f(x_1)\\ge g(x_2)$ 与 $\\forall x_1, \\forall x_2$ 使 $f(x_1)\\ge g(x_2)$ 区别在哪？',
+    action: '• $\\forall x_1, \\forall x_2 \\iff f_{\\min} \\ge g_{\\max}$；\n• **$\\forall x_1, \\exists x_2 \\iff f_{\\min} \\ge g_{\\min}$**（若 $g(x_2)$ 能趋于 $-\\infty$，则对一切参数恒成立！）。',
+    trap: '把 $\\forall x_1, \\exists x_2$ 错看成 $\\forall x_1, \\forall x_2$ 是高考单选压轴头号量词巨坑！',
+  },
+  {
+    id: 'fc-deriv-27',
+    topicId: 'deriv',
+    categoryId: 'deriv-14',
+    front: '如何秒证过原点 $(0,0)$ 作严格下凸曲线 $y=f(x)$（$f(0)=0, f\'\'(x)>0$）的切线有且只有一条？',
+    action: '设切点 $t$，切线过原点 $\\iff h(t)=t f\'(t)-f(t)=0$；求导得 **$h\'(t)=t f\'\'(t)$**，故 $t=0$ 为唯一最小值点且 $h(0)=0$，仅有唯一根 $t=0$！',
+    trap: '牢记 $h\'(t)=t f\'\'(t)$ 这一手化简，遇到证明“过定点切线唯一性”直接降维打击！',
+  },
+  {
+    id: 'fc-deriv-28',
+    topicId: 'deriv',
+    categoryId: 'deriv-14',
+    front: '双曲函数 $\\sinh x, \\cosh x, \\tanh x$ 类比三角函数时，哪两个公式符号必须反转？',
+    action: '① 平方和变平方差：**$\\cosh^2 x - \\sinh^2 x = 1$**；② 正切和角分母减变加：**$\\tanh(x+y)=\\frac{\\tanh x+\\tanh y}{1+\\tanh x\\tanh y}$**（且 $\\sinh, \\tanh$ 全增，$\\cosh$ 偶函数先减后增）！',
+    trap: '别照搬普通 $\\tan(x+y)$ 分母的减号而误判！',
+  },
 ]
 
 export const DERIV_CHECKLIST = [
@@ -1413,4 +1551,5 @@ export const DERIV_CHECKLIST = [
   { id: 'chk-deriv-11', topicId: 'deriv', name: '双切线放缩隔离指对、连乘取对数与泰勒三阶展开比大小', defaultStatus: 'todo', note: '错开取等点得严格不等号；覆盖 2022 新高考一卷 $0.1e^{0.1}, \\frac{1}{9}, -\\ln 0.9$' },
   { id: 'chk-deriv-12', topicId: 'deriv', name: '导数与数列求和不等式综合（$S_n-S_{n-1}$ 拆通项与取临界参数裂项）', defaultStatus: 'todo', note: '取第(1)问临界 $a=\\frac{1}{2}$ 证调和级数高精度不等式' },
   { id: 'chk-deriv-13', topicId: 'deriv', name: '双变量三大压轴模型（极值点偏移对称消参 / 韦达换元 / 任意双变量造单调）', defaultStatus: 'blindspot', note: '对数均值不等式大题先证再用；同下标移同侧构造辅助函数单调性' },
+  { id: 'chk-deriv-14', topicId: 'deriv', name: '【实测补漏】三次斜切线另交点/拐点切数、双变量 ∀/∃ 量词巨坑与双曲新定义', defaultStatus: 'blindspot', note: '已融入实测卷 4 题：$2x_0+x_1=-\\frac{b}{a}$、$\\forall\\exists$ 防混 $\\forall\\forall$、$h\'(t)=tf\'\'(t)$ 与双曲变号口诀' },
 ]

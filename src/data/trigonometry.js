@@ -896,6 +896,88 @@ export const TRIG_CATEGORIES = [
         answer: '$\\frac{7\\pi}{18}$'
       }
     ]
+  },
+  {
+    id: 'trig-11',
+    topicId: 'trig',
+    title: '11. 【实测补漏】三角图像几何构型（直角/钝角三角形）与倒数绝对值三角',
+    triggerRule: '三角曲线的峰谷点或相邻交点构成直角/钝角/等腰三角形求 $\\omega$，或遇到 $f(x)=\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$ 型倒数绝对值三角求最值与多根之和。',
+    coreMethod:
+      '① **峰谷/交点构型三步秒杀**：写出三个相邻特征点坐标（横向间距常为 $\\frac{T}{2}=\\frac{\\pi}{\\omega}$，纵向落差为 $h$）$\\to$ 识别等腰三角形（直角/钝角必在顶角！）$\\to$ 直接套几何比或向量点积：\n' +
+      '  • 等腰直角三角形 $\\iff h = \\frac{1}{2}$ 底边 $= \\frac{\\pi}{\\omega}$；\n' +
+      '  • 等腰钝角三角形 $\\iff h < \\frac{1}{2}$ 底边 $= \\frac{\\pi}{\\omega}$（即两腰向量点积 $<0$）；\n' +
+      '② **倒数绝对值三角 $f(x)=\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$（$a,b>0$）**：\n' +
+      '  • 求导或用权方和/赫尔德结论秒得最小值 **$(a^{2/3}+b^{2/3})^{3/2}$**（在 $\\tan x = \\sqrt[3]{\\frac{a}{b}}$ 处取到！）；\n' +
+      '  • 求 $f(x)=m$ 在 $(0,2\\pi)$ 上所有根之和，先判每个象限对称与根数，再用整体对称轴 $x=\\pi$ 两两配对秒算总和！',
+    redLines: [
+      '两曲线 $y=\\cos\\omega x$ 与 $y=\\cos(\\omega x-\\varphi)$ 的交点由 $\\omega x + (\\omega x - \\varphi) = 2k\\pi$ 解出（同余弦异角只能相加得 $2k\\pi$），相邻两交点横坐标差恰为 $\\frac{\\pi}{\\omega}$！',
+      '遇到 $\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$ 且 $a\\neq b$ 时，图象**不再关于 $x=\\frac{\\pi}{4}$ 对称**，但仍关于 $x=\\frac{\\pi}{2}$ 和 $x=\\pi$ 轴对称！'
+    ],
+    questions: [
+      {
+        id: 'q-trig-11-1',
+        source: '你的实测卷 · 图6 题7（相邻三交点构成直角三角形）',
+        stem: '已知 $\\omega > 0$，曲线 $y = \\cos\\omega x$ 与 $y = \\cos\\left(\\omega x - \\frac{\\pi}{3}\\right)$ 相邻的三个交点构成一个直角三角形，则 $\\omega =$（  ）\nA. $\\frac{\\sqrt{3}}{3}\\pi$  B. $\\frac{\\sqrt{2}}{2}\\pi$  C. $\\sqrt{2}\\pi$  D. $\\sqrt{3}\\pi$',
+        firstStepQuiz: {
+          prompt: '求 $y=\\cos\\omega x$ 与 $y=\\cos\\left(\\omega x-\\frac{\\pi}{3}\\right)$ 的交点横坐标，第一步怎么解方程最精准？',
+          options: [
+            '利用余弦相等必有两角之和为 $2k\\pi$，即 $\\omega x + \\left(\\omega x - \\frac{\\pi}{3}\\right) = 2k\\pi \\Rightarrow \\omega x = k\\pi + \\frac{\\pi}{6}$',
+            '把 $\\cos\\left(\\omega x - \\frac{\\pi}{3}\\right)$ 展开成 $\\frac{1}{2}\\cos\\omega x + \\frac{\\sqrt{3}}{2}\\sin\\omega x$ 再平方消元'
+          ],
+          correctIndex: 0,
+          explain: '$\\cos\\alpha = \\cos\\beta$ 且 $\\alpha\\neq\\beta+2k\\pi$ 时，必有 $\\alpha+\\beta=2k\\pi$，一秒写出全部交点通式！'
+        },
+        steps: [
+          '**秒解相邻三交点坐标**：由 $\\cos\\omega x = \\cos\\left(\\omega x - \\frac{\\pi}{3}\\right)$ 得 $2\\omega x - \\frac{\\pi}{3} = 2k\\pi \\Rightarrow \\omega x = k\\pi + \\frac{\\pi}{6}$（$k\\in\\mathbb{Z}$）；取 $k=0, 1, 2$ 得相邻三点：$A\\left(\\frac{\\pi}{6\\omega}, \\frac{\\sqrt{3}}{2}\\right)$、$B\\left(\\frac{7\\pi}{6\\omega}, -\\frac{\\sqrt{3}}{2}\\right)$、$C\\left(\\frac{13\\pi}{6\\omega}, \\frac{\\sqrt{3}}{2}\\right)$。',
+          '**等腰直角定高与底**：由对称性知 $|BA|=|BC|$，直角只能在顶角 $B$；底边 $|AC| = \\frac{13\\pi}{6\\omega} - \\frac{\\pi}{6\\omega} = \\frac{2\\pi}{\\omega}$，高 $h = \\frac{\\sqrt{3}}{2} - \\left(-\\frac{\\sqrt{3}}{2}\\right) = \\sqrt{3}$。',
+          '**列式秒出 $\\omega$**：等腰直角三角形斜边上的高等于斜边的一半，即 $\\sqrt{3} = \\frac{1}{2}\\cdot\\frac{2\\pi}{\\omega} = \\frac{\\pi}{\\omega} \\Rightarrow \\omega = \\frac{\\sqrt{3}}{3}\\pi$（亦可用向量 $\\vec{BA}\\cdot\\vec{BC} = -\\frac{\\pi^2}{\\omega^2} + 3 = 0$ 验证）。'
+        ],
+        trap: '算出 $y$ 坐标 $\\pm\\frac{\\sqrt{3}}{2}$ 时，注意三角形的高是纵坐标之差 $\\frac{\\sqrt{3}}{2} - \\left(-\\frac{\\sqrt{3}}{2}\\right) = \\sqrt{3}$，切勿漏乘 $2$ 误把高当成 $\\frac{\\sqrt{3}}{2}$！',
+        answer: 'A'
+      },
+      {
+        id: 'q-trig-11-2',
+        source: '你的实测卷 · 图10 题5（峰谷三点构成钝角三角形卡 ω）',
+        stem: '已知函数 $f(x) = \\frac{1}{2}\\sin\\omega x$（$\\omega > 0$）的图象在 $[0, \\pi]$ 上恰好有 $2$ 个最高点、$1$ 个最低点，且这 $3$ 个点可以组成一个钝角三角形，则实数 $\\omega$ 的取值范围是（  ）\nA. $\\left(\\pi, \\frac{7}{2}\\right)$  B. $\\left[\\frac{5}{2}, \\frac{7}{2}\\right)$  C. $\\left[\\frac{5}{2}, \\pi\\right)$  D. $\\left[\\pi, \\frac{9}{2}\\right)$',
+        firstStepQuiz: {
+          prompt: '本题同时卡了“峰谷个数”与“钝角三角形”两个条件，转化“钝角三角形”最快且不出错的式子是？',
+          options: [
+            '三点为等腰三角形，顶角（最低点 $Q$）为钝角 $\\iff$ 两腰向量点积 $\\vec{QP_1}\\cdot\\vec{QP_2} = -\\frac{\\pi^2}{\\omega^2} + 1 < 0 \\iff \\omega < \\pi$',
+            '直接令底边长小于高，即 $\\frac{2\\pi}{\\omega} < 1 \\Rightarrow \\omega > 2\\pi$'
+          ],
+          correctIndex: 0,
+          explain: '三角形越“矮胖”顶角越钝！高 $h=1$ 必须小于底边的一半 $\\frac{\\pi}{\\omega}$，即 $\\omega < \\pi$！'
+        },
+        steps: [
+          '**左定右动卡峰谷个数**：令 $t = \\omega x \\in [0, \\omega\\pi]$，$\\sin t$ 最高点在 $\\frac{\\pi}{2}, \\frac{5\\pi}{2}, \\dots$，最低点在 $\\frac{3\\pi}{2}, \\frac{7\\pi}{2}, \\dots$；恰有 $2$ 个最高点和 $1$ 个最低点 $\\iff \\frac{5\\pi}{2} \\le \\omega\\pi < \\frac{7\\pi}{2} \\iff \\frac{5}{2} \\le \\omega < \\frac{7}{2}$。',
+          '**向量点积卡钝角**：三个峰谷点依次为 $P_1\\left(\\frac{\\pi}{2\\omega}, \\frac{1}{2}\\right)$、$Q\\left(\\frac{3\\pi}{2\\omega}, -\\frac{1}{2}\\right)$、$P_2\\left(\\frac{5\\pi}{2\\omega}, \\frac{1}{2}\\right)$；由对称性钝角必在顶角 $Q$，故 $\\vec{QP_1}\\cdot\\vec{QP_2} = \\left(-\\frac{\\pi}{\\omega}, 1\\right)\\cdot\\left(\\frac{\\pi}{\\omega}, 1\\right) = 1 - \\frac{\\pi^2}{\\omega^2} < 0 \\iff \\omega < \\pi$。',
+          '**取交集定范围**：因 $\\frac{5}{2} < \\pi \\approx 3.14 < \\frac{7}{2}$，两条件取交集得 $\\omega \\in \\left[\\frac{5}{2}, \\pi\\right)$。'
+        ],
+        trap: '千万别忘检验左端点 $\\frac{5}{2}$ 可取等号（闭区间 $[0,\\pi]$ 右端点恰能取到第二个最高点 $\\frac{5\\pi}{2}$），而右端点 $\\pi$ 处恰为直角三角形必须开区间！',
+        answer: 'C'
+      },
+      {
+        id: 'q-trig-11-3',
+        source: '你的实测卷 · 图1 题11（倒数绝对值三角最值与多根之和）',
+        stem: '（多选）设函数 $f(x) = \\frac{1}{|\\sin x|} + \\frac{8}{|\\cos x|}$，则（  ）\nA. $f(x)$ 的定义域为 $\\left\\{x \\middle| x \\neq \\frac{k\\pi}{2}, k \\in \\mathbb{Z}\\right\\}$\nB. $f(x)$ 的图象关于直线 $x = \\frac{\\pi}{4}$ 对称\nC. $f(x)$ 的最小值为 $5\\sqrt{5}$\nD. 方程 $f(x) = 12$ 在 $(0, 2\\pi)$ 上所有根的和为 $8\\pi$',
+        firstStepQuiz: {
+          prompt: '求 $f(x) = \\frac{1}{|\\sin x|} + \\frac{8}{|\\cos x|}$ 的最小值（选项 C），最快且最稳的做法是？',
+          options: [
+            '只需研究 $x\\in\\left(0,\\frac{\\pi}{2}\\right)$，求导令 $f\'(x)=0$ 得 $\\tan^3 x = \\frac{1}{8} \\Rightarrow \\tan x = \\frac{1}{2}$，配合五角星配对表秒出 $5\\sqrt{5}$',
+            '直接对两项套均值不等式 $\\frac{1}{|\\sin x|} + \\frac{8}{|\\cos x|} \\ge 2\\sqrt{\\frac{8}{|\\sin x\\cos x|}} = 8$'
+          ],
+          correctIndex: 0,
+          explain: '均值不等式取等需要 $|\\cos x| = 8|\\sin x|$ 且 $|\\sin x\\cos x|$ 同时取最大，两个取等条件冲突！求导得出 $\\tan x = \\frac{1}{2}$ 再用配对表秒杀才是王道！'
+        },
+        steps: [
+          '**判定义域与对称轴（A、B）**：分母不为 $0 \\iff \\sin 2x \\neq 0 \\iff x \\neq \\frac{k\\pi}{2}, k\\in\\mathbb{Z}$（A 正确）；验证 $f\\left(\\frac{\\pi}{2}-x\\right) = \\frac{1}{|\\cos x|} + \\frac{8}{|\\sin x|} \\neq f(x)$（分子 $1\\neq 8$），故不关于 $x=\\frac{\\pi}{4}$ 对称（B 错误），但满足 $f(\\pi-x)=f(x)$ 与 $f(2\\pi-x)=f(x)$。',
+          '**求导 + 配对表秒杀最小值（C）**：在 $\\left(0,\\frac{\\pi}{2}\\right)$ 上 $f\'(x) = -\\frac{\\cos x}{\\sin^2 x} + \\frac{8\\sin x}{\\cos^2 x} = \\frac{8\\sin^3 x - \\cos^3 x}{\\sin^2 x\\cos^2 x}$，令 $f\'(x)=0$ 得 $\\tan x = \\frac{1}{2}$；由五角星配对 $\\sin x = \\frac{\\sqrt{5}}{5}, \\cos x = \\frac{2\\sqrt{5}}{5}$，得 $f_{\\min} = \\sqrt{5} + 4\\sqrt{5} = 5\\sqrt{5}$（亦可记住通式 $(a^{2/3}+b^{2/3})^{3/2} = (1+4)^{3/2} = 5\\sqrt{5}$，C 正确）。',
+          '**象限计数 + 对称配对求和（D）**：因 $5\\sqrt{5} = \\sqrt{125} < 12$，且 $f(x)$ 在 $\\left(0,\\frac{\\pi}{2}\\right)$ 上先减后增（两端趋于 $+\\infty$），故方程 $f(x)=12$ 在每个象限各有 $2$ 个根，在 $(0, 2\\pi)$ 内共 $8$ 个根；由 $f(2\\pi - x) = f(x)$ 知这 $8$ 个根两两关于 $x=\\pi$ 对称，总和 $= 4 \\times 2\\pi = 8\\pi$（D 正确）。'
+        ],
+        trap: '求 $\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$ 最小值时，**绝对不能直接用两项均值不等式**（取等条件与 $\\sin 2x\\le 1$ 矛盾）！牢记通式 $\\left(a^{2/3}+b^{2/3}\\right)^{3/2}$ 或直接求导得 $\\tan^3 x = \\frac{a}{b}$！',
+        answer: 'ACD'
+      }
+    ]
   }
 ]
 
@@ -1043,6 +1125,22 @@ export const TRIG_FLASHCARDS = [
     front: '遇到异角乘积 $2\\sin A\\sin B$ 或同名差 $\\cos u - \\cos v$ 而记不住积化和差/和差化积公式',
     action: '考场 $3$ 秒现推：乘积直接用 $2\\sin x\\sin y = \\cos(x - y) - \\cos(x + y)$；同名加减找**中点角 $M = \\frac{u + v}{2}$ 与半差角 $\\Delta = \\frac{u - v}{2}$** 拆成 $(M \\pm \\Delta)$ 展开抵消！',
     trap: '$2\\sin x\\sin y$ 等于 $\\cos(x - y)$ **减** $\\cos(x + y)$，差角余弦在前、和角余弦在后！'
+  },
+  {
+    id: 'fc-trig-19',
+    topicId: 'trig',
+    categoryId: 'trig-11',
+    front: '三角曲线相邻三个峰谷点或相邻三个交点构成等腰**直角 / 钝角**三角形，怎么 3 秒列关于 $\\omega$ 的方程？',
+    action: '底边长恰为一个周期 $\\frac{2\\pi}{\\omega}$（半底为 $\\frac{\\pi}{\\omega}$），纵坐标落差为 $h$：直角 $\\iff h = \\frac{\\pi}{\\omega}$；钝角 $\\iff h < \\frac{\\pi}{\\omega}$（矮胖为钝）！',
+    trap: '高 $h$ 是最高点与最低点纵坐标之差（如 $\\frac{\\sqrt{3}}{2}-(-\\frac{\\sqrt{3}}{2})=\\sqrt{3}$），别忘了乘 $2$！'
+  },
+  {
+    id: 'fc-trig-20',
+    topicId: 'trig',
+    categoryId: 'trig-11',
+    front: '遇到 $f(x)=\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$（$a,b>0$），为什么不能直接用均值不等式？真实最小值是多少？',
+    action: '均值不等式取等条件冲突！求导得 $\\tan x = \\sqrt[3]{\\frac{a}{b}}$，直接背通式：最小值 $= \\left(a^{2/3}+b^{2/3}\\right)^{3/2}$（如 $a=1,b=8 \\Rightarrow 5\\sqrt{5}$）！',
+    trap: '当 $a\\neq b$ 时图象**不再关于 $x=\\frac{\\pi}{4}$ 对称**，但仍关于 $x=\\frac{\\pi}{2}$ 和 $x=\\pi$ 轴对称！'
   }
 ]
 
@@ -1116,5 +1214,12 @@ export const TRIG_CHECKLIST = [
     name: '10. “左定右动”卡 $\\omega$ 临界等号与积化和差考场现推',
     defaultStatus: 'blindspot',
     note: '换元 $t \\in [\\varphi, \\omega a + \\varphi]$ 锁左拉右，临界值必须单独代回检验开闭等号；熟记 $2\\sin x\\sin y = \\cos(x - y) - \\cos(x + y)$ 与中点角展开消元。'
+  },
+  {
+    id: 'chk-trig-11',
+    topicId: 'trig',
+    name: '11. 【实测补漏】三角图像几何构型（直角/钝角三角形）与倒数绝对值三角',
+    defaultStatus: 'blindspot',
+    note: '已融入实测卷 3 题：相邻峰谷/交点构型秒列高与半底比值，以及 $\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$ 最小值 $(a^{2/3}+b^{2/3})^{3/2}$ 与多根对称求和。'
   }
 ]
