@@ -6,6 +6,9 @@ import { DERIV_CATEGORIES, DERIV_FLASHCARDS, DERIV_CHECKLIST } from './derivativ
 import { COUNTING_CATEGORIES, COUNTING_FLASHCARDS, COUNTING_CHECKLIST } from './counting'
 import { LINECIRCLE_CATEGORIES, LINECIRCLE_FLASHCARDS, LINECIRCLE_CHECKLIST } from './lineCircle'
 import { CONIC_CATEGORIES, CONIC_FLASHCARDS, CONIC_CHECKLIST } from './conic'
+import { PROBSTAT_CATEGORIES, PROBSTAT_FLASHCARDS, PROBSTAT_CHECKLIST } from './probStat'
+import { INEQ_CATEGORIES, INEQ_FLASHCARDS, INEQ_CHECKLIST } from './inequality'
+import { COMPLEX_CATEGORIES, COMPLEX_FLASHCARDS, COMPLEX_CHECKLIST } from './complex'
 
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
@@ -23,9 +26,18 @@ export const ERROR_TAGS = [
   '排列组合重复计数/漏消均堆',
   '直线漏斜率不存在/圆心距漏算',
   '圆锥曲线焦半径方向/支数漏判',
+  '二项/超几何混淆或条件概率错分母',
+  '均值不等式取等条件漏验',
+  '复数虚部带i或实系数判别错',
 ]
 
 export const TOPICS = [
+  {
+    id: 'probstat',
+    name: '概率统计',
+    badge: '重点必拿 · 12大母题39题',
+    description: '全册 14 类精炼：统计量与直方图分位数、分层方差、回归残差、条件概率与全概率贝叶斯、正态二项超几何辨析、期望决策、马尔科夫链递推与压轴导数。',
+  },
   {
     id: 'binomial',
     name: '二项式定理',
@@ -79,6 +91,18 @@ export const TOPICS = [
     name: '圆锥曲线选填',
     badge: '选填提速 · 12大母题39题',
     description: '覆盖三大定义与焦点弦秒杀、焦点三角形与双曲线 c-b-a 特征三角形、代点法求离心率、点差法、10 大两曲线距离最值与阿基米德三角形。',
+  },
+  {
+    id: 'ineq',
+    name: '不等式',
+    badge: '选填压轴 · 9大母题27题',
+    description: '覆盖不等式三角恋与 1 的代换、二次型齐次与三角换元、画草图解抽象不等式、脱 f 汇总、建模应用以及心形线/卡西尼卵形线/丝带曲线隐曲线多选。',
+  },
+  {
+    id: 'complex',
+    name: '复数',
+    badge: '5分必稳 · 4大母题13题',
+    description: '覆盖设 z=a+bi 万能兜底、模与共轭免除法秒杀、三次单位根 z³=1 三周期体系、复数解方程与复平面圆最值。',
   },
   {
     id: 'vector',
@@ -716,6 +740,9 @@ export const INITIAL_CATEGORIES = [
   ...COUNTING_CATEGORIES,
   ...LINECIRCLE_CATEGORIES,
   ...CONIC_CATEGORIES,
+  ...PROBSTAT_CATEGORIES,
+  ...INEQ_CATEGORIES,
+  ...COMPLEX_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -815,6 +842,9 @@ export const INITIAL_FLASHCARDS = [
   ...COUNTING_FLASHCARDS,
   ...LINECIRCLE_FLASHCARDS,
   ...CONIC_FLASHCARDS,
+  ...PROBSTAT_FLASHCARDS,
+  ...INEQ_FLASHCARDS,
+  ...COMPLEX_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -841,4 +871,7 @@ export const INITIAL_TEACHER_CHECKLIST = [
   ...COUNTING_CHECKLIST,
   ...LINECIRCLE_CHECKLIST,
   ...CONIC_CHECKLIST,
+  ...PROBSTAT_CHECKLIST,
+  ...INEQ_CHECKLIST,
+  ...COMPLEX_CHECKLIST,
 ]
