@@ -3,6 +3,9 @@ import { SEQUENCE_CATEGORIES, SEQUENCE_FLASHCARDS, SEQUENCE_CHECKLIST } from './
 import { TRIG_CATEGORIES, TRIG_FLASHCARDS, TRIG_CHECKLIST } from './trigonometry'
 import { FUNC_CATEGORIES, FUNC_FLASHCARDS, FUNC_CHECKLIST } from './functions'
 import { DERIV_CATEGORIES, DERIV_FLASHCARDS, DERIV_CHECKLIST } from './derivative'
+import { COUNTING_CATEGORIES, COUNTING_FLASHCARDS, COUNTING_CHECKLIST } from './counting'
+import { LINECIRCLE_CATEGORIES, LINECIRCLE_FLASHCARDS, LINECIRCLE_CHECKLIST } from './lineCircle'
+import { CONIC_CATEGORIES, CONIC_FLASHCARDS, CONIC_CHECKLIST } from './conic'
 
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
@@ -17,6 +20,9 @@ export const ERROR_TAGS = [
   '三角象限符号/平移方向错',
   '定义域漏看/单调区间并集坑',
   '导数端点漏验/同构卡壳',
+  '排列组合重复计数/漏消均堆',
+  '直线漏斜率不存在/圆心距漏算',
+  '圆锥曲线焦半径方向/支数漏判',
 ]
 
 export const TOPICS = [
@@ -25,6 +31,12 @@ export const TOPICS = [
     name: '二项式定理',
     badge: '选填必拿 · 8类全覆盖',
     description: '已收录你提供的全部真题样本，并补齐考法清单高频盲区（系数最大项、整除余数）。',
+  },
+  {
+    id: 'counting',
+    name: '计数原理',
+    badge: '选填必拿 · 8大母题25题',
+    description: '覆盖分类分步与正难则反、先分堆消均匀再给人、捆绑插空与定序、数字排队、网格路径涂色、隔板法与全错位排列。',
   },
   {
     id: 'solid',
@@ -55,6 +67,18 @@ export const TOPICS = [
     name: '导数',
     badge: '实测补漏 · 14大母题45题',
     description: '已融合手写笔记与你实测卷：补齐三次斜切线韦达另交点、过拐点/凸曲线切线条数、双变量 ∀/∃ 量词巨坑与双曲函数新定义，共 14 大母题 45 题。',
+  },
+  {
+    id: 'linecircle',
+    name: '直线和圆',
+    badge: '解析基石 · 9大母题26题',
+    description: '覆盖倾斜角斜率与两直线位置、点线对称与动直线过定点、弦长切线切点弦、圆与圆位置、阿波罗尼斯圆与隐圆最值。',
+  },
+  {
+    id: 'conic',
+    name: '圆锥曲线选填',
+    badge: '选填提速 · 12大母题39题',
+    description: '覆盖三大定义与焦点弦秒杀、焦点三角形与双曲线 c-b-a 特征三角形、代点法求离心率、点差法、10 大两曲线距离最值与阿基米德三角形。',
   },
   {
     id: 'vector',
@@ -689,6 +713,9 @@ export const INITIAL_CATEGORIES = [
   ...TRIG_CATEGORIES,
   ...FUNC_CATEGORIES,
   ...DERIV_CATEGORIES,
+  ...COUNTING_CATEGORIES,
+  ...LINECIRCLE_CATEGORIES,
+  ...CONIC_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -785,6 +812,9 @@ export const INITIAL_FLASHCARDS = [
   ...TRIG_FLASHCARDS,
   ...FUNC_FLASHCARDS,
   ...DERIV_FLASHCARDS,
+  ...COUNTING_FLASHCARDS,
+  ...LINECIRCLE_FLASHCARDS,
+  ...CONIC_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -808,4 +838,7 @@ export const INITIAL_TEACHER_CHECKLIST = [
   ...TRIG_CHECKLIST,
   ...FUNC_CHECKLIST,
   ...DERIV_CHECKLIST,
+  ...COUNTING_CHECKLIST,
+  ...LINECIRCLE_CHECKLIST,
+  ...CONIC_CHECKLIST,
 ]
