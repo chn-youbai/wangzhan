@@ -1,5 +1,8 @@
 import { SOLID_CATEGORIES, SOLID_FLASHCARDS, SOLID_CHECKLIST } from './solidGeometry'
 import { SEQUENCE_CATEGORIES, SEQUENCE_FLASHCARDS, SEQUENCE_CHECKLIST } from './sequence'
+import { TRIG_CATEGORIES, TRIG_FLASHCARDS, TRIG_CHECKLIST } from './trigonometry'
+import { FUNC_CATEGORIES, FUNC_FLASHCARDS, FUNC_CHECKLIST } from './functions'
+import { DERIV_CATEGORIES, DERIV_FLASHCARDS, DERIV_CHECKLIST } from './derivative'
 
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
@@ -11,6 +14,9 @@ export const ERROR_TAGS = [
   '球心定位/模型选错',
   '空间截面/轨迹画偏',
   '首项a1漏验/递推越界',
+  '三角象限符号/平移方向错',
+  '定义域漏看/单调区间并集坑',
+  '导数端点漏验/同构卡壳',
 ]
 
 export const TOPICS = [
@@ -31,6 +37,24 @@ export const TOPICS = [
     name: '数列',
     badge: '16类全覆盖 · 11大母题43题',
     description: '已融合手写笔记 16 大核心题型与你实测卷 26 道真题：补齐等差乘积基本量、正负界、等比单调有界、公共项剔除及压轴嵌套/同构。',
+  },
+  {
+    id: 'trig',
+    name: '三角函数',
+    badge: '全册精炼 · 10大母题34题',
+    description: '覆盖弦切配对与直角三角形秒杀、两角和差凑角、齐次式、看图定式、平移伸缩、三角恋、齐次分式值域五大通法与左定右动卡参。',
+  },
+  {
+    id: 'func',
+    name: '函数',
+    badge: '18类全覆盖 · 11大母题36题',
+    description: '覆盖奇偶四大模型、识图四步法、比大小七大武器、交点多根、分式最值、同零点与自对称、曲线对称、双对称推周期、抽象原型与口算对称中心。',
+  },
+  {
+    id: 'deriv',
+    name: '导数',
+    badge: '压轴全贯通 · 13大母题41题',
+    description: '覆盖切线公切线、六大母函数穿轴、含参单调极值分类、恒成立参变分离与端点效应、隐零点、指对同构、极值点偏移与双变量放缩。',
   },
   {
     id: 'vector',
@@ -662,6 +686,9 @@ export const INITIAL_CATEGORIES = [
   },
   ...SOLID_CATEGORIES,
   ...SEQUENCE_CATEGORIES,
+  ...TRIG_CATEGORIES,
+  ...FUNC_CATEGORIES,
+  ...DERIV_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -755,6 +782,9 @@ export const INITIAL_FLASHCARDS = [
   },
   ...SOLID_FLASHCARDS,
   ...SEQUENCE_FLASHCARDS,
+  ...TRIG_FLASHCARDS,
+  ...FUNC_FLASHCARDS,
+  ...DERIV_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -775,4 +805,7 @@ export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-vec-6', topicId: 'vector', name: '向量最值与范围（几何圆轨迹/函数）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   ...SOLID_CHECKLIST,
   ...SEQUENCE_CHECKLIST,
+  ...TRIG_CHECKLIST,
+  ...FUNC_CHECKLIST,
+  ...DERIV_CHECKLIST,
 ]
