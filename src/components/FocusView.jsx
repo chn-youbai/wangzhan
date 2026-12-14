@@ -33,7 +33,8 @@ export default function FocusView({
     return categories
       .map((cat) => {
         const errCount = topicErrors.filter((e) => e.categoryId === cat.id).length
-        const stuckCount = cat.questions.filter(
+        const allQs = [...cat.questions, ...(userState.customQuestions?.[cat.id] || [])]
+        const stuckCount = allQs.filter(
           (q) => userState.questionNotes[q.id]?.status === 'stuck'
         ).length
         const isGap = cat.isGapFill ? 1 : 0
@@ -41,7 +42,7 @@ export default function FocusView({
         return { cat, errCount, stuckCount, score }
       })
       .sort((a, b) => b.score - a.score)
-  }, [categories, topicErrors, userState.questionNotes])
+  }, [categories, topicErrors, userState.questionNotes, userState.customQuestions])
 
   const checklistTodo = useMemo(() => {
     return INITIAL_TEACHER_CHECKLIST.filter((item) => {

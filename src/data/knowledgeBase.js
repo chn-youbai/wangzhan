@@ -9,6 +9,8 @@ import { CONIC_CATEGORIES, CONIC_FLASHCARDS, CONIC_CHECKLIST } from './conic'
 import { PROBSTAT_CATEGORIES, PROBSTAT_FLASHCARDS, PROBSTAT_CHECKLIST } from './probStat'
 import { INEQ_CATEGORIES, INEQ_FLASHCARDS, INEQ_CHECKLIST } from './inequality'
 import { COMPLEX_CATEGORIES, COMPLEX_FLASHCARDS, COMPLEX_CHECKLIST } from './complex'
+import { VECTOR_CATEGORIES, VECTOR_FLASHCARDS, VECTOR_CHECKLIST } from './vector'
+import { TRIANGLE_CATEGORIES, TRIANGLE_FLASHCARDS, TRIANGLE_CHECKLIST } from './triangle'
 
 export const ERROR_TAGS = [
   '概念混淆(系数vs二项式系数)',
@@ -21,6 +23,7 @@ export const ERROR_TAGS = [
   '空间截面/轨迹画偏',
   '首项a1漏验/递推越界',
   '三角象限符号/平移方向错',
+  '解三角形漏钝角/锐角范围漏卡',
   '定义域漏看/单调区间并集坑',
   '导数端点漏验/同构卡壳',
   '排列组合重复计数/漏消均堆',
@@ -29,6 +32,7 @@ export const ERROR_TAGS = [
   '二项/超几何混淆或条件概率错分母',
   '均值不等式取等条件漏验',
   '复数虚部带i或实系数判别错',
+  '向量锐钝角漏排共线/投影向量少平方',
 ]
 
 export const TOPICS = [
@@ -69,6 +73,12 @@ export const TOPICS = [
     description: '已融合手写笔记与你实测卷：补齐峰谷/交点直角钝角几何构型与倒数绝对值三角最值多根求和，共 11 大母题、37 道典题与 20 张抽认卡。',
   },
   {
+    id: 'triangle',
+    name: '解三角形选填',
+    badge: '千题册补全 · 10大母题29题',
+    description: '融合《高分必刷千题册（上）》全 15 大题型：正余弦边角互化、aA 模型与锐角双约束、角平分线/中线定理、A=2B 黄金公式、阿波罗尼斯圆、射影定理、正切恒等式与 SSA 解的个数。',
+  },
+  {
     id: 'func',
     name: '函数',
     badge: '实测补漏 · 13大母题43题',
@@ -107,8 +117,8 @@ export const TOPICS = [
   {
     id: 'vector',
     name: '平面向量',
-    badge: '选填高频 · 6大母题骨架',
-    description: '覆盖线性表示、数量积四大求法、建系硬解、等和线与最值范围，等你后续同步真题。',
+    badge: '千题册补全 · 10大母题33题',
+    description: '融合《高分必刷千题册（中）》全 16 大题型：线性运算与三点共线、坐标平行垂直与钝锐角排共线、双平方消元、外心半弦方与投影向量、建系与极化恒等式、三向量和为零、高线拆分与等和线四心。',
   },
 ]
 
@@ -600,141 +610,10 @@ export const INITIAL_CATEGORIES = [
     ],
   },
 
-  // ==================== 平面向量 ====================
-  {
-    id: 'vec-1',
-    topicId: 'vector',
-    title: '1. 线性表示与基底法（三点共线）',
-    triggerRule: '图形中给中点、三等分点、重心，或用 $\\vec{a}, \\vec{b}$ 表示 $\\vec{AP}$。',
-    coreMethod: '选定一对不共线向量作基底 → 沿三角形/平行四边形走回路；若 $P, A, B$ 三点共线且 $\\vec{OP} = \\lambda\\vec{OA} + \\mu\\vec{OB}$，直接用 **$\\lambda + \\mu = 1$**。',
-    redLines: [
-      '用 $\\lambda + \\mu = 1$ 时，起点 $O$ 必须统一！如果不是同一个起点，先用减法拆回同一起点。',
-    ],
-    questions: [
-      {
-        id: 'q-vec-1-1',
-        source: '平面向量母题 · 基底与共线',
-        stem: '在 $\\triangle ABC$ 中，$D$ 为 $BC$ 边上一点，且 $\\vec{BD} = 2\\vec{DC}$，若 $\\vec{AD} = \\lambda\\vec{AB} + \\mu\\vec{AC}$，则 $\\lambda - \\mu =$ ______。',
-        firstStepQuiz: {
-          prompt: '看到 $\\vec{BD}=2\\vec{DC}$，最快写出 $\\vec{AD}$ 的方式是？',
-          options: [
-            '定比分点权重交叉法：$\\vec{AD} = \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}$',
-            '先建立平面直角坐标系硬算',
-          ],
-          correctIndex: 0,
-          explain: '$D$ 靠近 $C$，所以 $\\vec{AC}$ 占权重 $\\frac{2}{3}$，$\\vec{AB}$ 占权重 $\\frac{1}{3}$（交叉记忆）。',
-        },
-        steps: [
-          '$\\vec{AD} = \\vec{AB} + \\vec{BD} = \\vec{AB} + \\frac{2}{3}(\\vec{AC} - \\vec{AB}) = \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}$',
-          '得 $\\lambda = \\frac{1}{3}, \\mu = \\frac{2}{3}$',
-          '$\\lambda - \\mu = -\\frac{1}{3}$',
-        ],
-        trap: '权重千万别写反！离谁近，谁的系数就大。',
-        answer: '$-\\frac{1}{3}$',
-      },
-    ],
-  },
-  {
-    id: 'vec-2',
-    topicId: 'vector',
-    title: '2. 数量积四大求法（定义/投影/坐标/极化）',
-    triggerRule: '求 $\\vec{a}\\cdot\\vec{b}$ 或 $\\vec{PA}\\cdot\\vec{PB}$。',
-    coreMethod: '① 有模长夹角用定义；② 有垂直/等腰用**投影**；③ 矩形/直角直接**建系**；④ 见 $\\vec{PA}\\cdot\\vec{PB}$ 且知中点 $M$，秒用**极化恒等式 $\\vec{PA}\\cdot\\vec{PB} = |\\vec{PM}|^2 - |\\vec{MA}|^2$**。',
-    redLines: [
-      '求夹角余弦时注意向量起点是否共点！$\\vec{AB}$ 与 $\\vec{BC}$ 的夹角是三角形内角 $B$ 的**补角**！',
-    ],
-    questions: [
-      {
-        id: 'q-vec-2-1',
-        source: '平面向量母题 · 极化恒等式',
-        stem: '已知边长为 $2$ 的等边 $\\triangle ABC$，点 $P$ 在以 $BC$ 为直径的半圆上（不含端点）运动，求 $\\vec{PB}\\cdot\\vec{PC}$ 的值。',
-        firstStepQuiz: {
-          prompt: '看到 $\\vec{PB}\\cdot\\vec{PC}$ 且 $P$ 在以 $BC$ 为直径的圆上，一眼秒杀用什么？',
-          options: [
-            '直径所对圆周角为直角 $\\Rightarrow \\vec{PB}\\perp\\vec{PC} \\Rightarrow$ 数量积为 $0$',
-            '建系设 $P(\\cos\\theta, \\sin\\theta)$ 慢慢算',
-          ],
-          correctIndex: 0,
-          explain: '即使不用直径直角，用极化恒等式 $|PM|^2 - |MB|^2 = 1^2 - 1^2 = 0$ 也是一秒出！',
-        },
-        steps: [
-          '取 $BC$ 中点 $M$，因为 $BC=2$，半圆半径为 $1$，故 $|PM| = |MB| = 1$',
-          '由极化恒等式 $\\vec{PB}\\cdot\\vec{PC} = |PM|^2 - |MB|^2 = 1 - 1 = 0$',
-        ],
-        trap: '选填题见到共起点的数量积 $\\vec{PA}\\cdot\\vec{PB}$，优先想“取中点用极化恒等式”。',
-        answer: '$0$',
-      },
-    ],
-  },
-  {
-    id: 'vec-3',
-    topicId: 'vector',
-    title: '3. 模长、夹角与垂直平行参数',
-    triggerRule: '给 $|\\vec{a}|, |\\vec{b}|$ 和某组合模长，求 $\\vec{a}\\cdot\\vec{b}$ 或夹角 $\\theta$；或给 $\\vec{a}\\perp\\vec{b}$、$\\vec{a}\\parallel\\vec{b}$ 求参数。',
-    coreMethod: '见到模长加减（如 $|\\vec{a}+2\\vec{b}|$），**两边平方**展开出 $\\vec{a}\\cdot\\vec{b}$；坐标下 $\\vec{a}\\perp\\vec{b} \\Leftrightarrow x_1x_2+y_1y_2=0$，$\\vec{a}\\parallel\\vec{b} \\Leftrightarrow x_1y_2 - x_2y_1 = 0$。',
-    redLines: [
-      '若题目说“夹角为锐角”，除了 $\\vec{a}\\cdot\\vec{b} > 0$，**必须排除同向共线**（$\\theta=0$）！',
-    ],
-    questions: [
-      {
-        id: 'q-vec-3-1',
-        source: '平面向量母题 · 平方转化',
-        stem: '已知 $|\\vec{a}|=1$，$|\\vec{b}|=2$，$|\\vec{a}-\\vec{b}|=\\sqrt{7}$，则 $\\vec{a}$ 与 $\\vec{b}$ 的夹角为 ______。',
-        firstStepQuiz: {
-          prompt: '已知三个模长求夹角，标准第一动作是？',
-          options: [
-            '把 $|\\vec{a}-\\vec{b}|=\\sqrt{7}$ 两边平方',
-            '先猜夹角为 $60^\\circ$ 验证',
-          ],
-          correctIndex: 0,
-          explain: '平方得 $|\\vec{a}|^2 - 2\\vec{a}\\cdot\\vec{b} + |\\vec{b}|^2 = 7 \\Rightarrow 1 - 2\\vec{a}\\cdot\\vec{b} + 4 = 7 \\Rightarrow \\vec{a}\\cdot\\vec{b} = -1$。',
-        },
-        steps: [
-          '平方：$|\\vec{a}-\\vec{b}|^2 = 1 - 2\\vec{a}\\cdot\\vec{b} + 4 = 7 \\Rightarrow \\vec{a}\\cdot\\vec{b} = -1$',
-          '$\\cos\\theta = \\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{a}||\\vec{b}|} = \\frac{-1}{1 \\times 2} = -\\frac{1}{2}$',
-          '又 $\\theta \\in [0, \\pi]$，故 $\\theta = \\frac{2\\pi}{3}$（$120^\\circ$）',
-        ],
-        trap: '注意向量夹角范围是 $[0, \\pi]$，别漏了负号对应的钝角。',
-        answer: '$\\frac{2\\pi}{3}$',
-      },
-    ],
-  },
-  {
-    id: 'vec-4',
-    topicId: 'vector',
-    title: '4. 建系大法（几何转坐标硬解）',
-    triggerRule: '正方形、矩形、直角梯形、等腰/直角三角形，且几何关系绕来绕去不想动脑。',
-    coreMethod: '以直角顶点为原点建系，写出各点坐标，所有向量问题直接降维成初中代数计算。',
-    redLines: [
-      '建系后千万别把终点减起点算反：$\\vec{AB} = B - A$！',
-    ],
-    questions: [],
-  },
-  {
-    id: 'vec-5',
-    topicId: 'vector',
-    title: '5. 等和线与三角形“四心”秒杀',
-    triggerRule: '出现 $\\vec{OP} = x\\vec{OA} + y\\vec{OB}$，求 $x+y$ 或 $2x+y$ 的最值/范围；或给重心/垂心/外心/内心向量等式。',
-    coreMethod: '① **等和线**：连接 $AB$ 为 $x+y=1$ 基准线，平行移动看截距比；若求 $2x+y$，改写为 $(2x)(\\frac{1}{2}\\vec{OA}) + y\\vec{OB}$ 换基准点。\n② **四心**：重心 $\\vec{PA}+\\vec{PB}+\\vec{PC}=\\vec{0}$；垂心 $\\vec{PA}\\cdot\\vec{PB}=\\vec{PB}\\cdot\\vec{PC}$。',
-    redLines: [
-      '换系数凑等和线时，向量要缩成原来的倒数倍，别把倍数乘反！',
-    ],
-    questions: [],
-  },
-  {
-    id: 'vec-6',
-    topicId: 'vector',
-    title: '6. 向量最值与范围（几何轨迹 vs 代数）',
-    triggerRule: '动点在圆/线段上运动，求向量模长或数量积的最大/最小值。',
-    coreMethod: '① 见 $|\\vec{a}-\\vec{b}|=r$ 立刻翻译成**圆（轨迹法）**，用圆心距 $\\pm r$；\n② 线段上动点设为参数 $t \\in [0, 1]$，写成二次函数求最值。',
-    redLines: [
-      '二次函数求最值一定要检查对称轴是否在 $t\\in[0,1]$ 内！',
-    ],
-    questions: [],
-  },
   ...SOLID_CATEGORIES,
   ...SEQUENCE_CATEGORIES,
   ...TRIG_CATEGORIES,
+  ...TRIANGLE_CATEGORIES,
   ...FUNC_CATEGORIES,
   ...DERIV_CATEGORIES,
   ...COUNTING_CATEGORIES,
@@ -743,6 +622,7 @@ export const INITIAL_CATEGORIES = [
   ...PROBSTAT_CATEGORIES,
   ...INEQ_CATEGORIES,
   ...COMPLEX_CATEGORIES,
+  ...VECTOR_CATEGORIES,
 ]
 
 export const INITIAL_FLASHCARDS = [
@@ -818,25 +698,10 @@ export const INITIAL_FLASHCARDS = [
     action: '拆成 **$(90 + 1)^{92}$**，前面含 $90^2$ 的项全被 $100$ 整除，只算最后两项 $C_{92}^{91}\\cdot 90 + 1$！',
     trap: '若最后算出负余数（如 $-9$），必须加除数 $100$ 变成正余数 $91$。',
   },
-  {
-    id: 'fc-vec-1',
-    topicId: 'vector',
-    categoryId: 'vec-2',
-    front: '在平面向量选填里见到共起点的数量积 $\\vec{PA}\\cdot\\vec{PB}$，且知道 $AB$ 中点 $M$，用什么公式秒杀？',
-    action: '**极化恒等式**：$\\vec{PA}\\cdot\\vec{PB} = |\\vec{PM}|^2 - |\\vec{MA}|^2$',
-    trap: '必须是**同起点 $P$** 的两个向量；如方向相反先加负号转成同起点。',
-  },
-  {
-    id: 'fc-vec-2',
-    topicId: 'vector',
-    categoryId: 'vec-3',
-    front: '已知 $|\\vec{a}|, |\\vec{b}|$ 和 $|\\vec{a}-\\vec{b}|$ 求夹角，第一步动作是什么？',
-    action: '把 $|\\vec{a}-\\vec{b}|$ **两边平方**，展开求出 $\\vec{a}\\cdot\\vec{b}$，再代 $\\cos\\theta$！',
-    trap: '向量夹角范围 $[0, \\pi]$；题干说“锐角”时，还必须排除同向共线！',
-  },
   ...SOLID_FLASHCARDS,
   ...SEQUENCE_FLASHCARDS,
   ...TRIG_FLASHCARDS,
+  ...TRIANGLE_FLASHCARDS,
   ...FUNC_FLASHCARDS,
   ...DERIV_FLASHCARDS,
   ...COUNTING_FLASHCARDS,
@@ -845,6 +710,7 @@ export const INITIAL_FLASHCARDS = [
   ...PROBSTAT_FLASHCARDS,
   ...INEQ_FLASHCARDS,
   ...COMPLEX_FLASHCARDS,
+  ...VECTOR_FLASHCARDS,
 ]
 
 export const INITIAL_TEACHER_CHECKLIST = [
@@ -856,16 +722,10 @@ export const INITIAL_TEACHER_CHECKLIST = [
   { id: 'chk-bin-6', topicId: 'binomial', name: '三项展开 & 换元平移展开', defaultStatus: 'mastered', note: '图1-32题、图1-题5已覆盖' },
   { id: 'chk-bin-7', topicId: 'binomial', name: '系数最大项 vs 二项式系数最大项', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },
   { id: 'chk-bin-8', topicId: 'binomial', name: '整除、余数与近似估算', defaultStatus: 'todo', note: '已为你补齐母题与抽认卡，待巩固' },
-
-  { id: 'chk-vec-1', topicId: 'vector', name: '线性表示、基底法与三点共线定理', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
-  { id: 'chk-vec-2', topicId: 'vector', name: '数量积四大求法（含极化恒等式）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
-  { id: 'chk-vec-3', topicId: 'vector', name: '模长平方转化与夹角锐/钝角坑', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
-  { id: 'chk-vec-4', topicId: 'vector', name: '建系大法（规则图形硬解）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
-  { id: 'chk-vec-5', topicId: 'vector', name: '等和线与三角形四心结论', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
-  { id: 'chk-vec-6', topicId: 'vector', name: '向量最值与范围（几何圆轨迹/函数）', defaultStatus: 'todo', note: '等你同步平面向量卷子题' },
   ...SOLID_CHECKLIST,
   ...SEQUENCE_CHECKLIST,
   ...TRIG_CHECKLIST,
+  ...TRIANGLE_CHECKLIST,
   ...FUNC_CHECKLIST,
   ...DERIV_CHECKLIST,
   ...COUNTING_CHECKLIST,
@@ -874,4 +734,5 @@ export const INITIAL_TEACHER_CHECKLIST = [
   ...PROBSTAT_CHECKLIST,
   ...INEQ_CHECKLIST,
   ...COMPLEX_CHECKLIST,
+  ...VECTOR_CHECKLIST,
 ]

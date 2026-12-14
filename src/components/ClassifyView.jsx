@@ -165,6 +165,10 @@ export default function ClassifyView({
   )
 
   const [openCatId, setOpenCatId] = useState(categories[0]?.id || null)
+
+  React.useEffect(() => {
+    setOpenCatId(categories[0]?.id || null)
+  }, [topicId, categories])
   const [addingToCatId, setAddingToCatId] = useState(null)
   const [newStem, setNewStem] = useState('')
   const [newSource, setNewSource] = useState('')

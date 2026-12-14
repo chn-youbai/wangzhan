@@ -39,9 +39,13 @@ export default function FlashcardView({
     return list
   }, [allCards, topicId, filterCategoryId])
 
-  const now = Date.now()
-  const dueCards = useMemo(() => {
-    return topicCards
+  React.useEffect(() => {
+    setFlipped(false)
+  }, [topicId, filterCategoryId])
+
+  const { dueCards, learnedCount } = useMemo(() => {
+    const now = Date.now()
+    const due = topicCards
       .filter((card) => {
         const p = userState.cardProgress[card.id]
         return !p || !p.nextReviewAt || p.nextReviewAt <= now
@@ -51,13 +55,14 @@ export default function FlashcardView({
         const pb = userState.cardProgress[b.id]?.nextReviewAt || 0
         return pa - pb
       })
-  }, [topicCards, userState.cardProgress, now])
+    const learned = topicCards.filter((c) => {
+      const p = userState.cardProgress[c.id]
+      return p && p.nextReviewAt > now
+    }).length
+    return { dueCards: due, learnedCount: learned }
+  }, [topicCards, userState.cardProgress])
 
   const currentCard = dueCards[0] || null
-  const learnedCount = topicCards.filter((c) => {
-    const p = userState.cardProgress[c.id]
-    return p && p.nextReviewAt > now
-  }).length
 
   const categoryTitle = useMemo(() => {
     if (!currentCard) return ''

@@ -3,19 +3,20 @@
 ## 1. 项目概览
 - **仓库**: `chn-youbai/wangzhan`
 - **默认分支**: `main`
-- **当前阶段**: 已完成前端工程初始化与国内可直连的自动部署打通，尚未开始具体业务页面内容开发（当前页面为最小化部署验证页）。
+- **当前阶段**: 已完成「理思 · 高考选填思维工作台」全部 **14 大核心知识板块**（概率统计、二项式定理、计数原理、立体几何、数列、三角函数、解三角形选填、函数、导数、直线和圆、圆锥曲线选填、不等式、复数、平面向量）开发，包含刷卡（SM-2）、归类脚手架、考法查漏、错因攻克与 JSON 导入导出备份。
 
 ## 2. 技术栈与目录结构
-- **框架**: React 19 + Vite 6（JavaScript / JSX，无额外 UI 库）
+- **框架**: React 19 + Vite 6 + KaTeX + lucide-react（纯前端静态应用，零后端依赖）
 - **包管理**: npm（`package-lock.json` 已锁定依赖）
 - **核心文件**:
   - `package.json`: 脚本包含 `dev` (`vite`)、`build` (`vite build`)、`preview` (`vite preview`)
   - `vite.config.js`: 已配置 `base: '/'`（适配根域名部署）
   - `index.html`: 入口 HTML（`<html lang="zh-CN">`）
-  - `src/main.jsx`: React 挂载入口
-  - `src/App.jsx`: 当前仅含最小测试页与计数器按钮（注意：文案中还遗留“GitHub Pages”字样，后续开发正式页面时直接替换即可）
-  - `src/index.css`: 最小基础样式
-  - `.gitignore`: 忽略 `node_modules`、`dist`、`*.local` 等
+  - `src/App.jsx`: 顶部 14 板块切换 + 底部四视图导航
+  - `src/components/`: `FlashcardView.jsx`、`ClassifyView.jsx`、`ChecklistView.jsx`、`FocusView.jsx`、`BackupModal.jsx`、`MathText.jsx`
+  - `src/data/`: `knowledgeBase.js` 汇总 13 个独立数据模块（含 `vector.js`、`triangle.js` 等）与 `binomial`
+  - `src/utils/storage.js`: `localStorage` 持久化、SM-2 间隔重复算法、JSON 导出
+  - `src/index.css`: 移动端优先暖灰纸质风格样式
 
 ## 3. 部署方案与流水线（关键约束）
 - **托管平台**: **腾讯云 EdgeOne Pages 国际版**（控制台已绑定 GitHub 仓库 `chn-youbai/wangzhan`）
