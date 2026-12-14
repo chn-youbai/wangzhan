@@ -997,6 +997,89 @@ export const SOLID_CATEGORIES = [
       },
     ],
   },
+  {
+    id: 'sol-10',
+    topicId: 'solid',
+    isGapFill: true,
+    title: '10. 【千题册补全】正方体体对角线三等分垂面 & 正四面体全套秒杀公式',
+    triggerRule: '正方体中出现体对角线 $BD_1$ 与平面 $A_1C_1D$、$ACB_1$ 或中垂面正六边形；或出现正四面体求高、体积、内外接球半径。',
+    coreMethod:
+      '① **正方体体对角线三等分垂面模型（棱长 $a$，体对角线 $\\sqrt{3}a$）**：\n' +
+      '   - 体对角线 $BD_1$ 垂直于两个平行正三角形面 **$ACB_1$** 与 **$A_1C_1D$**，且被这两个平面**严格三等分**（三段各长 $\\frac{\\sqrt{3}}{3}a$）！\n' +
+      '   - $BD_1$ 的**中垂面**与正方体 6 条棱的中点相交，截得一个**正六边形**（边长 $\\frac{\\sqrt{2}}{2}a$，周长 $3\\sqrt{2}a$）！\n' +
+      '② **正四面体（棱长 $a$）考场 5 秒背诵包**（由嵌在棱长 $\\frac{\\sqrt{2}}{2}a$ 正方体中秒推）：\n' +
+      '   - 高 $h = \\frac{\\sqrt{6}}{3}a$；体积 $V = \\frac{\\sqrt{2}}{12}a^3$；\n' +
+      '   - 外接球半径 $R = \\frac{3}{4}h = \\frac{\\sqrt{6}}{4}a$；内切球半径 $r = \\frac{1}{4}h = \\frac{\\sqrt{6}}{12}a$（**$R : r = 3 : 1$**！）。',
+    redLines: [
+      '正四面体球心把高按 **$3 : 1$** 分割（外接球半径 $R = \\frac{3}{4}h$，内切球半径 $r = \\frac{1}{4}h$），千万别记反成 $2 : 1$（那是正三角形重心！）！',
+      '在正方体中求体对角线 $BD_1$ 上动点 $P$ 到面对角线 $AC$ 的最小距离时，记住 $AC \\perp$ 平面 $BDD_1B_1$，故距离就是点 $P$ 到 $AC$ 中点 $O$ 的距离 $OP$！'
+    ],
+    questions: [
+      {
+        id: 'q-sol-10-1',
+        source: '2022长春三模 · 正方体体对角线三等分垂面综合',
+        stem: '在棱长为 $2$ 的正方体 $ABCD\\text{-}A_1B_1C_1D_1$ 中，点 $P$ 是体对角线 $BD_1$ 上的动点，给出下列四个结论：\n① $AC \\perp B_1P$；\n② $\\triangle APC$ 面积的最大值是 $2\\sqrt{3}$；\n③ $\\triangle APC$ 面积的最小值是 $\\sqrt{2}$；\n④ 当 $BP = \\frac{2\\sqrt{3}}{3}$ 时，平面 $ACP \\parallel$ 平面 $A_1C_1D$。\n其中所有正确结论的序号是 ______。',
+        firstStepQuiz: {
+          prompt: '为什么 ④ 当 $BP = \\frac{2\\sqrt{3}}{3}$ 时平面 $ACP \\parallel$ 平面 $A_1C_1D$ 立刻成立？',
+          options: [
+            '体对角线 $BD_1 = 2\\sqrt{3}$，$BP = \\frac{1}{3}BD_1$ 恰好是平面 $ACB_1$ 的三等分垂足，故平面 $ACP$ 即平面 $ACB_1 \\parallel$ 平面 $A_1C_1D$！',
+            '需要建系算两个平面的法向量才能判断'
+          ],
+          correctIndex: 0,
+          explain: '背熟“三等分垂面”模型 3 秒判 ④！而 ③ 中 $OP_{\\min} = \\frac{\\sqrt{6}}{3}$，最小面积为 $\\frac{1}{2}\\cdot 2\\sqrt{2}\\cdot\\frac{\\sqrt{6}}{3} = \\frac{2\\sqrt{3}}{3} \\ne \\sqrt{2}$！'
+        },
+        steps: [
+          '①：因 $AC \\perp BD$ 且 $AC \\perp DD_1$，故 $AC \\perp$ 平面 $BDD_1B_1$，又 $B_1P \\subset$ 该平面，故 $AC \\perp B_1P$（① 对）。',
+          '②③：设 $AC$ 中点为 $O$，则 $OP \\perp AC$，故 $S_{\\triangle APC} = \\frac{1}{2} \\cdot AC \\cdot OP = \\sqrt{2} OP$。在 $\\text{Rt}\\triangle BDD_1$ 中，$OD_1 = \\sqrt{2^2 + (\\sqrt{2})^2} = \\sqrt{6}$，故 $S_{\\max} = \\sqrt{2}\\cdot\\sqrt{6} = 2\\sqrt{3}$（② 对）；$O$ 到 $BD_1$ 的垂线段长 $OP_{\\min} = \\frac{OB\\cdot DD_1}{BD_1} = \\frac{\\sqrt{2}\\cdot 2}{2\\sqrt{3}} = \\frac{\\sqrt{6}}{3}$，故 $S_{\\min} = \\frac{2\\sqrt{3}}{3} \\ne \\sqrt{2}$（③ 错）。',
+          '④：$BD_1 = 2\\sqrt{3}$，由三等分垂面知 $BP = \\frac{1}{3}BD_1 = \\frac{2\\sqrt{3}}{3}$ 时 $P \\in$ 平面 $ACB_1$，从而平面 $ACP =$ 平面 $ACB_1 \\parallel$ 平面 $A_1C_1D$（④ 对）。'
+        ],
+        trap: '千万别把 $O$ 到 $BD_1$ 的最小距离误当成 $O$ 到 $BB_1$ 的距离！在 $\\text{Rt}\\triangle BDD_1$ 中用相似/等面积法算 $OP_{\\min}$ 最稳！',
+        answer: '①②④'
+      },
+      {
+        id: 'q-sol-10-2',
+        source: '2022江西质检 · 体对角线中垂面截正六边形',
+        stem: '已知点 $P$ 在棱长为 $2$ 的正方体 $ABCD\\text{-}A_1B_1C_1D_1$ 的表面上运动，且 $|PB| = |PD_1|$，则点 $P$ 所形成的轨迹为多边形，以下结论中正确命题的个数为（ ）\n（1）多边形是共面的正六边形； （2）$BD_1$ 垂直多边形所在的平面； （3）$AC$ 平行多边形所在的平面； （4）多边形的周长为 $6\\sqrt{2}$。\nA. $1$    B. $2$    C. $3$    D. $4$',
+        firstStepQuiz: {
+          prompt: '空间中满足 $|PB| = |PD_1|$ 的点 $P$ 的集合是什么？',
+          options: [
+            '线段 $BD_1$ 的中垂面！它与正方体 6 条棱中点相交成边长为 $\\sqrt{2}$ 的正六边形，4 条全对！',
+            '只是平面上的垂直平分线'
+          ],
+          correctIndex: 0,
+          explain: '空间到两定点等距的轨迹是**中垂面**！中垂面平行于 $ACB_1$ 与 $A_1C_1D$，过 6 条棱中点，每边长 $\\sqrt{2}$，周长 $6\\sqrt{2}$！'
+        },
+        steps: [
+          '到 $B, D_1$ 等距的点的轨迹是线段 $BD_1$ 的中垂面 $\\alpha$，故 $BD_1 \\perp \\alpha$（(2) 对）。',
+          '中垂面 $\\alpha$ 依次过 $AD, DC, CC_1, C_1B_1, B_1A_1, A_1A$ 六条棱的中点，构成边长为 $\\sqrt{1^2+1^2} = \\sqrt{2}$ 的正六边形，周长 $6\\sqrt{2}$（(1)(4) 对）。',
+          '因 $AD, DC$ 中点连线平行于 $AC$，故 $AC \\parallel \\alpha$（(3) 对）。全对选 D。'
+        ],
+        trap: '记住“正方体体对角线中垂面 = 过六棱中点的正六边形截面”，是立体几何轨迹压轴最常见模型！',
+        answer: 'D（$4$ 个全对）'
+      },
+      {
+        id: 'q-sol-10-3',
+        source: '千题册中册 题079 · 正四面体内切球反推体积',
+        stem: '已知正四面体内切球的半径是 $1$，则该正四面体的体积为 ______。',
+        firstStepQuiz: {
+          prompt: '已知正四面体内切球半径 $r = 1$，套用 $r = \\frac{\\sqrt{6}}{12}a$ 和 $V = \\frac{\\sqrt{2}}{12}a^3$，如何 10 秒算出体积？',
+          options: [
+            '由 $\\frac{\\sqrt{6}}{12}a = 1$ 得 $a = 2\\sqrt{6}$，代入 $V = \\frac{\\sqrt{2}}{12}(2\\sqrt{6})^3 = 8\\sqrt{3}$！',
+            '由 $r = \\frac{1}{3}h$ 算出 $h = 3$'
+          ],
+          correctIndex: 0,
+          explain: '正四面体内切球半径是高的 $\\frac{1}{4}$（不是 $\\frac{1}{3}$！），即 $r = \\frac{\\sqrt{6}}{12}a = 1 \\Rightarrow a = 2\\sqrt{6} \\Rightarrow V = 8\\sqrt{3}$！'
+        },
+        steps: [
+          '设正四面体棱长为 $a$，则高 $h = \\frac{\\sqrt{6}}{3}a$，内切球半径 $r = \\frac{1}{4}h = \\frac{\\sqrt{6}}{12}a$。',
+          '由 $r = 1$ 得 $a = \\frac{12}{\\sqrt{6}} = 2\\sqrt{6}$。',
+          '代入体积公式：$V = \\frac{\\sqrt{2}}{12}a^3 = \\frac{\\sqrt{2}}{12} \\cdot 8 \\cdot 6\\sqrt{6} = 8\\sqrt{3}$。'
+        ],
+        trap: '用“等体积法”1 秒验证 $r = \\frac{1}{4}h$：$V = 4 \\times \\frac{1}{3} S_{\\text{底}} r = \\frac{1}{3} S_{\\text{底}} h \\Rightarrow h = 4r$，永不记混！',
+        answer: '$8\\sqrt{3}$'
+      }
+    ]
+  }
 ]
 
 export const SOLID_FLASHCARDS = [
@@ -1160,6 +1243,22 @@ export const SOLID_FLASHCARDS = [
     action: '把 $x^2$ 拆成 $4\\cdot\\frac{x}{2}\\cdot\\frac{x}{2}$ 用**三元基本不等式**让三项和为定值！直接记死取等点 **$x = \\frac{2}{3}a$**！',
     trap: '内接正四棱柱高是总高的 $\\frac{1}{3}$，底边长是总底边长的 $\\frac{2}{3}$。',
   },
+  {
+    id: 'fc-sol-21',
+    topicId: 'solid',
+    categoryId: 'sol-10',
+    front: '【千题册】棱长为 $a$ 的正方体中，体对角线 $BD_1$ 被哪两个平面三等分？其中垂面截正方体是什么图形？',
+    action: '$BD_1$ 垂直于 **$ACB_1$ 和 $A_1C_1D$** 且被**三等分**（每段 $\\frac{\\sqrt{3}}{3}a$）；中垂面过 6 条棱中点，截得边长 $\\frac{\\sqrt{2}}{2}a$ 的**正六边形**！',
+    trap: '求 $BD_1$ 上动点 $P$ 到 $AC$ 的最小距离，转化为 $AC$ 中点 $O$ 到斜边 $BD_1$ 的垂线段长！',
+  },
+  {
+    id: 'fc-sol-22',
+    topicId: 'solid',
+    categoryId: 'sol-10',
+    front: '【千题册】棱长为 $a$ 的正四面体：高 $h$、体积 $V$、外接球 $R$、内切球 $r$ 一口气背全！',
+    action: '$h = \\frac{\\sqrt{6}}{3}a$，$V = \\frac{\\sqrt{2}}{12}a^3$，$R = \\frac{3}{4}h = \\frac{\\sqrt{6}}{4}a$，$r = \\frac{1}{4}h = \\frac{\\sqrt{6}}{12}a$（**$R : r = 3 : 1$**）！',
+    trap: '内切球半径是高的 **$\\frac{1}{4}$**（由等体积 $4 \\times \\frac{1}{3}Sr = \\frac{1}{3}Sh$ 秒证），绝不是 $\\frac{1}{3}$！',
+  },
 ]
 
 export const SOLID_CHECKLIST = [
@@ -1172,4 +1271,5 @@ export const SOLID_CHECKLIST = [
   { id: 'chk-sol-7', topicId: 'solid', name: '截面问题、顶点转化法 & 投影法判垂直（影子能垂一定垂）', defaultStatus: 'todo', note: '中点延拓五边形占大三角形 $\\frac{7}{9}$，投影秒判垂直' },
   { id: 'chk-sol-8', topicId: 'solid', name: '立体几何与函数最值（内接柱体三元均值）& 可弹全等拆棱法', defaultStatus: 'todo', note: '设高 $h$ 去根号求导 + 拆棱三步走 + 三元均值秒杀' },
   { id: 'chk-sol-9', topicId: 'solid', name: '空间点线面位置关系 & 充要条件判定（四大定理查漏/反例法）', defaultStatus: 'blindspot', note: '前 4 题必拿 5 分：查漏 $m\\not\\subset\\alpha$ / 两线相交 + 正方体反例' },
+  { id: 'chk-sol-10', topicId: 'solid', name: '【千题册补全】正方体体对角线三等分垂面、中垂面正六边形与正四面体公式', defaultStatus: 'blindspot', note: '已融入千题册 3 题：$BD_1$ 三等分垂面、中垂面正六边形周长 $3\\sqrt{2}a$ 与正四面体 $R:r=3:1$、$V=\\frac{\\sqrt{2}}{12}a^3$' },
 ]

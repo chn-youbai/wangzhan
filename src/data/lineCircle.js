@@ -731,6 +731,88 @@ export const LINECIRCLE_CATEGORIES = [
         answer: '$\\left(\\frac{5}{12}, \\frac{3}{4}\\right]$'
       }
     ]
+  },
+  {
+    id: 'lc-10',
+    topicId: 'linecircle',
+    isGapFill: true,
+    title: '10. 【千题册补全】含参直线过定点、倾斜角漏竖直/水平坑与双切线夹角模型',
+    triggerRule: '含参直线 $(m+2)x - (2m-1)y - (3m-4) = 0$ 求定点或与线段相交的倾斜角范围；或过定点/直线上一点向圆作两条切线求夹角正弦。',
+    coreMethod:
+      '① **含参直线过定点（合并参数法）**：把含参数 $m$ 的项打包成 $m(A_1 x + B_1 y + C_1) + (A_2 x + B_2 y + C_2) = 0$，令两个括号同时为 $0$ 联立秒出定点！\n' +
+      '② **动直线与线段相交的倾斜角防坑**：先求定点 $M$ 到线段两端点 $A, B$ 的斜率 $k_{MA}, k_{MB}$；若线段横跨过 $M$ 的竖直线则斜率向两侧取并集，否则夹在中间——**最后务必检查该含参直线能否取到水平线（$k = 0$）或竖直线（$\\alpha = \\frac{\\pi}{2}$）**！\n' +
+      '③ **圆外一点双切线夹角模型（2023新高考1卷）**：圆外点 $P$ 到圆心 $C$ 距离为 $d$，半径为 $r$，两切线夹角为 $\\alpha$，则半角满足 **$\\sin\\frac{\\alpha}{2} = \\frac{r}{d}$**，进而用二倍角公式 $\\sin\\alpha = 2\\sin\\frac{\\alpha}{2}\\cos\\frac{\\alpha}{2}$ 或 $\\cos\\alpha = 1 - 2\\sin^2\\frac{\\alpha}{2}$ 秒出！',
+    redLines: [
+      '对于直线 $2x - 2ay + 3 + a = 0$，$x$ 的系数恒为 $2 \\ne 0$，因此该直线**永远不能表示水平线（$k = 0$，即倾斜角 $\\alpha = 0$ 必须挖掉！）**！',
+      '双切线夹角 $\\alpha$ 可能是锐角也可能是钝角（当 $\\frac{r}{d} > \\frac{\\sqrt{2}}{2}$ 时 $\\alpha > 90^\\circ$），算 $\\sin\\alpha$ 恒为正，但算 $\\cos\\alpha$ 时务必用 $\\cos\\alpha = 1 - 2\\sin^2\\frac{\\alpha}{2}$ 自动带正负号！'
+    ],
+    questions: [
+      {
+        id: 'q-lc-10-1',
+        source: '千题册中册 题001 · 含参直线恒过定点',
+        stem: '不管 $m$ 怎样变化，直线 $(m + 2)x - (2m - 1)y - (3m - 4) = 0$ 恒过的定点是（ ）\nA. $(1, 2)$    B. $(-1, -2)$    C. $(2, 1)$    D. $(-2, -1)$',
+        firstStepQuiz: {
+          prompt: '把方程按参数 $m$ 分组整理，得到哪两条不含 $m$ 的直线联立？',
+          options: [
+            '$m(x - 2y - 3) + (2x + y + 4) = 0$，联立 $x - 2y - 3 = 0$ 与 $2x + y + 4 = 0$',
+            '直接令 $m = 0$ 就能看出定点'
+          ],
+          correctIndex: 0,
+          explain: '按 $m$ 分组拆成两式联立，解得 $x = -1, y = -2$！也可以分别令 $m = 0$ 和 $m = -2$ 联立验证！'
+        },
+        steps: [
+          '展开按 $m$ 合并：$m(x - 2y - 3) + (2x + y + 4) = 0$。',
+          '令 $\\begin{cases} x - 2y - 3 = 0 \\\\ 2x + y + 4 = 0 \\end{cases}$。',
+          '解得 $x = -1, y = -2$，故恒过定点 $(-1, -2)$，选 B。'
+        ],
+        trap: '展开 $-(3m - 4) = -3m + 4$ 别把 $+4$ 的符号抄成 $-4$！',
+        answer: 'B（$(-1, -2)$）'
+      },
+      {
+        id: 'q-lc-10-2',
+        source: '2021广州一模 · 线段轨迹+含参直线漏水平线巨坑',
+        stem: '已知 $A(-1, 0)$，$B(0, 2)$，直线 $l: 2x - 2ay + 3 + a = 0$ 上存在点 $P$，满足 $|PA| + |PB| = \\sqrt{5}$，则 $l$ 的倾斜角的取值范围是（ ）\nA. $[\\frac{\\pi}{3}, \\frac{2\\pi}{3}]$    B. $[0, \\frac{\\pi}{3}] \\cup [\\frac{2\\pi}{3}, \\pi)$    C. $[\\frac{\\pi}{4}, \\frac{3\\pi}{4}]$    D. $(0, \\frac{\\pi}{4}] \\cup [\\frac{3\\pi}{4}, \\pi)$',
+        firstStepQuiz: {
+          prompt: '算出 $|AB| = \\sqrt{5}$ 知点 $P$ 在线段 $AB$ 上，直线 $l$ 过定点 $M(-\\frac{3}{2}, \\frac{1}{2})$ 且 $k_{MA} = -1, k_{MB} = 1$，为什么倾斜角不能取 $0$？',
+          options: [
+            '因为直线 $2x - 2ay + 3 + a = 0$ 中 $x$ 的系数为 $2 \\ne 0$，斜率 $k = \\frac{1}{a}$ 永远不等于 $0$，所以 $0$ 必须是开区间！',
+            '因为水平线与线段 $AB$ 没有交点'
+          ],
+          correctIndex: 0,
+          explain: '水平线 $y = \\frac{1}{2}$ 明明与线段 $AB$ 相交，但直线方程 $2x - 2ay + 3 + a = 0$ 无论 $a$ 取何实数都消不掉 $2x$，故 $\\alpha = 0$ 取不到！选 D！'
+        },
+        steps: [
+          '计算 $|AB| = \\sqrt{(-1-0)^2 + (0-2)^2} = \\sqrt{5}$，故 $|PA| + |PB| = |AB|$ 等价于点 $P$ 在线段 $AB$ 上。',
+          '直线 $l$ 改写为 $a(1 - 2y) + (2x + 3) = 0$，恒过定点 $M(-\\frac{3}{2}, \\frac{1}{2})$。',
+          '求边界斜率：$k_{MA} = \\frac{0 - \\frac{1}{2}}{-1 + \\frac{3}{2}} = -1$，$k_{MB} = \\frac{2 - \\frac{1}{2}}{0 + \\frac{3}{2}} = 1$；因 $A, B$ 均在 $M$ 右侧，故交线段要求 $k \\in [-1, 1]$。',
+          '又 $l$ 中 $x$ 系数为 $2 \\ne 0$，故 $k \\ne 0$（倾斜角 $\\alpha \\ne 0$），因此 $\\alpha \\in (0, \\frac{\\pi}{4}] \\cup [\\frac{3\\pi}{4}, \\pi)$，选 D。'
+        ],
+        trap: '含参直线方程一定要检查参数是否藏在 $y$ 系数里——藏在 $y$ 系数里就取不到水平线（$k=0$），藏在 $x$ 系数里就取不到竖直线（$k$ 不存在）！',
+        answer: 'D（$(0, \\frac{\\pi}{4}] \\cup [\\frac{3\\pi}{4}, \\pi)$）'
+      },
+      {
+        id: 'q-lc-10-3',
+        source: '2023新高考1卷 · 过圆外一点双切线夹角模型',
+        stem: '过点 $(0, -2)$ 与圆 $x^2 + y^2 - 4x - 1 = 0$ 相切的两条直线的夹角为 $\\alpha$，则 $\\sin\\alpha = $（ ）\nA. $1$    B. $\\frac{\\sqrt{15}}{4}$    C. $\\frac{\\sqrt{10}}{4}$    D. $\\frac{\\sqrt{6}}{4}$',
+        firstStepQuiz: {
+          prompt: '配成标准圆 $(x - 2)^2 + y^2 = 5$ 后，求两切线夹角 $\\alpha$ 的正弦最快用什么？',
+          options: [
+            '算圆心距 $d = 2\\sqrt{2}$ 与半径 $r = \\sqrt{5}$，得 $\\sin\\frac{\\alpha}{2} = \\frac{r}{d} = \\frac{\\sqrt{10}}{4}$，再用二倍角公式 $\\sin\\alpha = 2\\sin\\frac{\\alpha}{2}\\cos\\frac{\\alpha}{2}$！',
+            '设切线方程 $y = kx - 2$ 联立求两个斜率再用夹角公式'
+          ],
+          correctIndex: 0,
+          explain: '几何半角直角三角形一步出 $\\sin\\frac{\\alpha}{2} = \\frac{\\sqrt{10}}{4}$、$\\cos\\frac{\\alpha}{2} = \\frac{\\sqrt{6}}{4}$，二倍角秒出 $\\sin\\alpha = \\frac{\\sqrt{15}}{4}$！'
+        },
+        steps: [
+          '配方得圆心 $C(2, 0)$，半径 $r = \\sqrt{5}$。',
+          '定点 $P(0, -2)$ 到圆心距离 $d = |PC| = \\sqrt{(0-2)^2 + (-2-0)^2} = 2\\sqrt{2}$。',
+          '设切线与 $PC$ 夹角为 $\\theta$，则 $\\sin\\theta = \\frac{r}{d} = \\frac{\\sqrt{5}}{2\\sqrt{2}} = \\frac{\\sqrt{10}}{4}$，$\\cos\\theta = \\frac{\\sqrt{6}}{4}$。',
+          '由对称性知两切线夹角（或其补角）为 $2\\theta$，故 $\\sin\\alpha = \\sin 2\\theta = 2\\cdot\\frac{\\sqrt{10}}{4}\\cdot\\frac{\\sqrt{6}}{4} = \\frac{\\sqrt{15}}{4}$，选 B。'
+        ],
+        trap: '注意本题 $2\\theta$ 是钝角（$\\sin\\theta > \\frac{\\sqrt{2}}{2} \\Rightarrow \\theta > 45^\\circ$），两直线夹角定义为锐角 $\\alpha = \\pi - 2\\theta$，但 $\\sin(\\pi - 2\\theta) = \\sin 2\\theta$ 恰好一致；若题目问 $\\cos\\alpha$ 则必须取正值 $|\\cos 2\\theta|$！',
+        answer: 'B（$\\frac{\\sqrt{15}}{4}$）'
+      }
+    ]
   }
 ]
 
@@ -878,6 +960,22 @@ export const LINECIRCLE_FLASHCARDS = [
     front: '过定点旋转直线 $y = k(x - x_0) + y_0$ 与半圆相切求 $k$ 时，解方程只算出一个 $k$ 怎么办？',
     action: '说明另一条切线是斜率不存在的竖直线 $x = x_0$！立刻画图确认该竖直线是否恰好与半圆端点相切！',
     trap: '遇到二次项 $k^2$ 恰好消去变成一次方程，99% 是因为存在一条竖直切线，绝不是算错了！'
+  },
+  {
+    id: 'fc-lc-19',
+    topicId: 'linecircle',
+    categoryId: 'lc-10',
+    front: '【千题册】含参直线 $2x - 2ay + 3 + a = 0$ 与线段相交求倾斜角范围，为什么 $\\alpha = 0$ 必须挖掉？',
+    action: '因为参数 $a$ 只在 $y$ 的系数里，$x$ 系数恒为 $2 \\ne 0$，该直线**永远无法表示水平线（$k = 0$）**，故倾斜角 $\\alpha = 0$ 必须开区间！',
+    trap: '同理：若参数只在 $x$ 系数里，则永远无法表示竖直线（$\\alpha = \\frac{\\pi}{2}$）！'
+  },
+  {
+    id: 'fc-lc-20',
+    topicId: 'linecircle',
+    categoryId: 'lc-10',
+    front: '【千题册】过圆外一点 $P$ 作圆的两条切线（圆心距 $d$，半径 $r$），怎么 5 秒算两切线夹角 $\\alpha$ 的正弦？',
+    action: '先算半角 **$\\sin\\theta = \\frac{r}{d}$** 与 $\\cos\\theta = \\frac{\\sqrt{d^2 - r^2}}{d}$，再直接二倍角 **$\\sin\\alpha = 2\\sin\\theta\\cos\\theta$**！',
+    trap: '若问 $\\cos\\alpha$（两直线夹角为锐角或直角），务必加绝对值 $|\\cos 2\\theta| = |1 - 2\\sin^2\\theta|$！'
   }
 ]
 
@@ -944,5 +1042,12 @@ export const LINECIRCLE_CHECKLIST = [
     name: '9. 半圆方程隐含范围与数形结合交点临界分析',
     defaultStatus: 'blindspot',
     note: '见到 $\\sqrt{r^2 - x^2}$ 立即标注 $y \\ge 0$ 半圆范围，画图逐一验证两端点开闭，绝不漏掉相切孤立解与竖直切线。'
+  },
+  {
+    id: 'chk-lc-10',
+    topicId: 'linecircle',
+    name: '10. 【千题册补全】含参直线过定点、倾斜角漏水平/竖直坑与双切线夹角',
+    defaultStatus: 'blindspot',
+    note: '已融入千题册 3 题（含 2023 新高考1卷、2021 广州一模）：按参数分组求定点、检查 $k=0$ 是否可取与 $\\sin\\frac{\\alpha}{2}=\\frac{r}{d}$。'
   }
 ]

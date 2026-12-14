@@ -1308,6 +1308,91 @@ export const DERIV_CATEGORIES = [
       },
     ],
   },
+  {
+    id: 'deriv-15',
+    topicId: 'deriv',
+    isGapFill: true,
+    title: '15. 【千题册补全】导数与三角综合 & 双变量比值换元法',
+    triggerRule: '函数同时含 $x$（或 $\\frac{1}{x}$、$e^x$）与 $\\sin x, \\cos x$ 判单调/零点/最值，或双变量条件含 $\\frac{x_1}{x_2}$、$\\ln x_1 - \\ln x_2$。',
+    coreMethod:
+      '① **导数与三角三板斧**：\n' +
+      '   - 牢记常用三角放缩：当 $x \\in (0, \\frac{\\pi}{2})$ 时，$\\sin x < x < \\tan x$，$\\cos x > 1 - \\frac{x^2}{2}$；\n' +
+      '   - 遇到 $f(x) = \\frac{1}{x} + \\cos x$ 在 $(0, \\pi)$ 上求导 $f\'(x) = -\\frac{1}{x^2} - \\sin x < 0$ 直接定单调，再用端点/特殊角 $\\frac{\\pi}{2}, \\pi, 2\\pi$ 零点存在定理卡零点个数！\n' +
+      '② **比值换元法（双变量降维）**：遇到 $f(x_1) = f(x_2)$ 且含 $x_1, x_2$ 齐次或对数差（如 $\\ln\\frac{x_2}{x_1}$），令 **$t = \\frac{x_2}{x_1} > 1$**，将 $x_1, x_2$ 全部用 $t$ 表示，瞬间化为单变量函数求导！',
+    redLines: [
+      '三角函数在 $(0, 2\\pi)$ 上有周期振荡，判断单调性前务必**分清区间是 $(0, \\frac{\\pi}{2})$、$(0, \\pi)$ 还是 $(0, 2\\pi)$**，别把 $(0, \\pi)$ 上的单减误当成全局单减！',
+      '比值换元令 $t = \\frac{x_2}{x_1}$ 时，必须写清假设 $0 < x_1 < x_2 \\implies t > 1$，并检验新函数在 $t = 1$ 处的端点极限值！'
+    ],
+    questions: [
+      {
+        id: 'q-deriv-15-1',
+        source: '千题册上册 题062 · 导数与三角零点单调综合',
+        stem: '已知函数 $f(x) = \\frac{1}{x} + \\cos x$，给出下列结论：\n① $f(x)$ 在 $(0, \\frac{\\pi}{2})$ 上是减函数；\n② $f(x)$ 在 $(0, \\pi)$ 上的最小值为 $\\frac{2}{\\pi}$；\n③ $f(x)$ 在 $(0, 2\\pi)$ 上至少有两个零点。\n其中正确的结论序号为 ______。',
+        firstStepQuiz: {
+          prompt: '求导 $f\'(x) = -\\frac{1}{x^2} - \\sin x$ 后，在 $(0, \\pi)$ 上 $f\'(x)$ 的符号是？',
+          options: [
+            '在 $(0, \\pi)$ 上 $\\sin x > 0$ 且 $-\\frac{1}{x^2} < 0$，故 $f\'(x) < 0$ 恒成立，② 错（没有最小值且 $f(\\pi) = \\frac{1}{\\pi}-1 < 0$）！',
+            '在 $(\\frac{\\pi}{2}, \\pi)$ 上 $f\'(x)$ 变正，所以 $x = \\frac{\\pi}{2}$ 是最小值点'
+          ],
+          correctIndex: 0,
+          explain: '在 $(0, \\pi)$ 上 $\\sin x > 0$ 恒成立，所以 $f\'(x) < 0$ 全程单减！又 $f(\\frac{\\pi}{2}) > 0, f(\\pi) < 0, f(2\\pi) > 0$，故在 $(\\frac{\\pi}{2}, \\pi)$ 和 $(\\pi, 2\\pi)$ 各至少有一零点！'
+        },
+        steps: [
+          '求导：$f\'(x) = -\\frac{1}{x^2} - \\sin x$。',
+          '当 $x \\in (0, \\pi)$ 时，$-\\frac{1}{x^2} < 0$ 且 $\\sin x > 0$，故 $f\'(x) < 0$，$f(x)$ 在 $(0, \\pi)$ 上单调递减，① 正确。',
+          '因 $f(x)$ 在开区间 $(0, \\pi)$ 单减，故无最小值（且 $f(\\pi) = \\frac{1}{\\pi} - 1 < 0 < \\frac{2}{\\pi}$），② 错误。',
+          '取特值：$f(\\frac{\\pi}{2}) = \\frac{2}{\\pi} > 0$，$f(\\pi) = \\frac{1}{\\pi} - 1 < 0$，$f(2\\pi) = \\frac{1}{2\\pi} + 1 > 0$，由零点存在定理在 $(\\frac{\\pi}{2}, \\pi)$ 与 $(\\pi, 2\\pi)$ 内各至少有一个零点，③ 正确。'
+        ],
+        trap: '千万别把 $\\cos x$ 的导数 $-\\sin x$ 的符号看错！$\\sin x$ 在整个 $(0, \\pi)$ 上都是正的！',
+        answer: '①③'
+      },
+      {
+        id: 'q-deriv-15-2',
+        source: '2025广州一模 · 导数极值与对称性综合多选',
+        stem: '（多选）已知函数 $f(x) = \\ln\\frac{4 - x}{x} + ax$ 在 $x = 3$ 处取得极大值，$f\'(x)$ 为 $f(x)$ 的导函数，则（ ）\nA. $a = \\frac{4}{3}$    B. 当 $0 < x < 1$ 时，$f(x) > f(x^2)$    C. $f\'(2 + x) = f\'(2 - x)$    D. 当 $1 \\le x_1 \\le x_2 \\le 3$ 且 $x_1 + x_2 < 4$ 时，$f(x_1) + f(x_2) < \\frac{16}{3}$',
+        firstStepQuiz: {
+          prompt: '看到 $\\ln\\frac{4 - x}{x}$ 的定义域 $(0, 4)$ 与对称结构，第一步除了求导算 $a$ 还能立刻看出什么？',
+          options: [
+            '$f(x) + f(4 - x) = 4a$（关于点 $(2, 2a)$ 中心对称），故其导函数 $f\'(x)$ 必关于直线 $x = 2$ 轴对称（C 立刻对！）',
+            '只能逐项求二阶导硬算'
+          ],
+          correctIndex: 0,
+          explain: '原函数关于 $(2, 2a)$ 中心对称 $\\implies$ 导函数关于 $x = 2$ 轴对称，且在 $[1, 3]$ 上单增，由 $x_1 < 4 - x_2$ 秒杀 D！'
+        },
+        steps: [
+          '定义域 $(0, 4)$，求导：$f\'(x) = \\frac{-4}{x(4-x)} + a$。由 $f\'(3) = -\\frac{4}{3} + a = 0 \\Rightarrow a = \\frac{4}{3}$（A 对）。',
+          '化简 $f\'(x) = \\frac{4(x - 1)(x - 3)}{3x(4 - x)}$：在 $(0, 1)$ 单增，$(1, 3)$ 单减，$(3, 4)$ 单增？注意符号：当 $x \\in (0, 1)$ 时 $x(4-x) < 3 \\Rightarrow \\frac{-4}{x(4-x)} < -\\frac{4}{3} \\Rightarrow f\'(x) < 0$（单减）！在 $(1, 3)$ 上 $f\'(x) > 0$（单增），在 $(3, 4)$ 上 $f\'(x) < 0$（单减），确在 $x = 3$ 取极大值！',
+          'B：当 $0 < x < 1$ 时，$0 < x^2 < x < 1$，因 $f$ 在 $(0, 1)$ 单减，故 $f(x) < f(x^2)$（B 错）。',
+          'C：$f(x) + f(4 - x) = 4a = \\frac{16}{3}$，两边求导得 $f\'(x) = f\'(4 - x)$，即 $f\'(2+x) = f\'(2-x)$（C 对）。',
+          'D：$1 \\le x_1 < 4 - x_2 \\le 3$，因 $f$ 在 $[1, 3]$ 单增，故 $f(x_1) < f(4 - x_2) = \\frac{16}{3} - f(x_2) \\Rightarrow f(x_1) + f(x_2) < \\frac{16}{3}$（D 对）。'
+        ],
+        trap: '求导通分时务必盯紧正负号！$f\'(x) = \\frac{4}{3} - \\frac{4}{x(4-x)} = \\frac{-4(x-1)(x-3)}{3x(4-x)}$，开口向下，所以 $(1, 3)$ 增、两侧减！',
+        answer: 'ACD'
+      },
+      {
+        id: 'q-deriv-15-3',
+        source: '千题册上册 导数大题题型八 · 比值换元法秒杀双变量',
+        stem: '已知函数 $f(x) = \\frac{\\ln x}{x}$，若 $f(x_1) = f(x_2)$（$0 < x_1 < x_2$），试利用比值换元法将 $x_1 + x_2$ 表示为关于 $t = \\frac{x_2}{x_1}$ 的单变量表达式，并判断 $x_1 + x_2$ 与 $2e$ 的大小。',
+        firstStepQuiz: {
+          prompt: '由 $\\frac{\\ln x_1}{x_1} = \\frac{\\ln x_2}{x_2}$ 且令 $t = \\frac{x_2}{x_1} > 1$，怎么解出 $x_1$ 和 $x_2$？',
+          options: [
+            '代入 $x_2 = t x_1$ 得 $t\\ln x_1 = \\ln x_1 + \\ln t \\Rightarrow \\ln x_1 = \\frac{\\ln t}{t - 1}$，从而 $x_1 = t^{\\frac{1}{t-1}}$，$x_2 = t^{\\frac{t}{t-1}}$',
+            '直接令 $x_1 = 1$ 代入估算'
+          ],
+          correctIndex: 0,
+          explain: '比值换元把双变量方程彻底显式解出，再用对数均值不等式（或换元求导）立证 $x_1 + x_2 > 2e$！'
+        },
+        steps: [
+          '设 $t = \\frac{x_2}{x_1} > 1$，则 $x_2 = t x_1$。由 $\\frac{\\ln x_1}{x_1} = \\frac{\\ln(t x_1)}{t x_1}$ 得 $t\\ln x_1 = \\ln x_1 + \\ln t$。',
+          '解得 $\\ln x_1 = \\frac{\\ln t}{t - 1}$，$\ln x_2 = \\frac{t\\ln t}{t - 1}$。',
+          '两式相加：$\\ln(x_1 x_2) = \\frac{t + 1}{t - 1}\\ln t > 2$（因为 $t > 1$ 时 $\\ln t > \\frac{2(t-1)}{t+1}$），故 $x_1 x_2 > e^2$。',
+          '由均值不等式：$x_1 + x_2 > 2\\sqrt{x_1 x_2} > 2e$。'
+        ],
+        trap: '记住常用比值换元不等式：当 $t > 1$ 时，$\\ln t > \\frac{2(t - 1)}{t + 1}$（即对数均值不等式 $\\frac{x_2 - x_1}{\\ln x_2 - \\ln x_1} > \\sqrt{x_1 x_2}$）！',
+        answer: '$x_1 + x_2 > 2e$'
+      }
+    ]
+  }
 ]
 
 export const DERIV_FLASHCARDS = [
@@ -1535,6 +1620,22 @@ export const DERIV_FLASHCARDS = [
     action: '① 平方和变平方差：**$\\cosh^2 x - \\sinh^2 x = 1$**；② 正切和角分母减变加：**$\\tanh(x+y)=\\frac{\\tanh x+\\tanh y}{1+\\tanh x\\tanh y}$**（且 $\\sinh, \\tanh$ 全增，$\\cosh$ 偶函数先减后增）！',
     trap: '别照搬普通 $\\tan(x+y)$ 分母的减号而误判！',
   },
+  {
+    id: 'fc-deriv-29',
+    topicId: 'deriv',
+    categoryId: 'deriv-15',
+    front: '【千题册】导数遇到三角函数（如 $f(x)=\\frac{1}{x}+\\cos x$）判单调与零点，最稳起手式是？',
+    action: '求导先看 $(0, \\pi)$ 上 $\\sin x > 0$ 的恒正区间定单调，再用特殊角 $\\frac{\\pi}{2}, \\pi, 2\\pi$ 代入零点存在定理卡根！',
+    trap: '熟记 $x \\in (0, \\frac{\\pi}{2})$ 时 $\\sin x < x < \\tan x$ 与 $\\cos x > 1 - \\frac{x^2}{2}$！',
+  },
+  {
+    id: 'fc-deriv-30',
+    topicId: 'deriv',
+    categoryId: 'deriv-15',
+    front: '【千题册】双变量方程含 $\\frac{\\ln x_1}{x_1} = \\frac{\\ln x_2}{x_2}$（$0 < x_1 < x_2$），如何用比值换元降成单变量？',
+    action: '令 **$t = \\frac{x_2}{x_1} > 1$**，代 $x_2 = t x_1$ 直接解出 $\\ln x_1 = \\frac{\\ln t}{t - 1}$、$\\ln x_2 = \\frac{t\\ln t}{t - 1}$，秒转单变量求导！',
+    trap: '牢记黄金不等式：当 $t > 1$ 时，$\\ln t > \\frac{2(t - 1)}{t + 1}$！',
+  },
 ]
 
 export const DERIV_CHECKLIST = [
@@ -1552,4 +1653,5 @@ export const DERIV_CHECKLIST = [
   { id: 'chk-deriv-12', topicId: 'deriv', name: '导数与数列求和不等式综合（$S_n-S_{n-1}$ 拆通项与取临界参数裂项）', defaultStatus: 'todo', note: '取第(1)问临界 $a=\\frac{1}{2}$ 证调和级数高精度不等式' },
   { id: 'chk-deriv-13', topicId: 'deriv', name: '双变量三大压轴模型（极值点偏移对称消参 / 韦达换元 / 任意双变量造单调）', defaultStatus: 'blindspot', note: '对数均值不等式大题先证再用；同下标移同侧构造辅助函数单调性' },
   { id: 'chk-deriv-14', topicId: 'deriv', name: '【实测补漏】三次斜切线另交点/拐点切数、双变量 ∀/∃ 量词巨坑与双曲新定义', defaultStatus: 'blindspot', note: '已融入实测卷 4 题：$2x_0+x_1=-\\frac{b}{a}$、$\\forall\\exists$ 防混 $\\forall\\forall$、$h\'(t)=tf\'\'(t)$ 与双曲变号口诀' },
+  { id: 'chk-deriv-15', topicId: 'deriv', name: '【千题册补全】导数与三角综合（零点/极值对称）与双变量比值换元法', defaultStatus: 'blindspot', note: '已融入千题册 3 题（含 2025 广州一模）：三角区间单调卡零点、原导对称互推与 $t=\\frac{x_2}{x_1}$ 比值换元' },
 ]

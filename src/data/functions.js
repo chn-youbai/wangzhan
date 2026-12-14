@@ -1137,6 +1137,91 @@ export const FUNC_CATEGORIES = [
       },
     ],
   },
+  {
+    id: 'func-14',
+    topicId: 'func',
+    isGapFill: true,
+    title: '14. 【千题册补全】定义域、解析式、狄利克雷函数与 $x^2$ vs $2^x$ 图像关系',
+    triggerRule: '求复合/分式对数定义域、求解析式（$2f(x)+f(\\frac{1}{x})=4x$）、狄利克雷/符号函数，或比较 $2^x$ 与 $x^2$ 在 $x \\ge 0$ 时的大小。',
+    coreMethod:
+      '① **定义域四大红线**：分母 $\\ne 0$、偶次根号内 $\\ge 0$、对数真数 $> 0$（且若对数在分母中则真数 $\\ne 1$）、零次幂底数 $\\ne 0$。\n' +
+      '② **方程组消元求解析式**：看到 $2f(x) + f(\\frac{1}{x}) = 4x$（或 $f(x)$ 与 $f(-x)$），令 $x \\to \\frac{1}{x}$ 构造第二条方程，消去 $f(\\frac{1}{x})$ 秒出 $f(x)$！\n' +
+      '③ **狄利克雷函数铁律**：$D(x) \\in \\{0, 1\\}$ 恒为**有理数**，故 $D(D(x)) \\equiv 1$！\n' +
+      '④ **$y = 2^x$ 与 $y = x^2$ 图像黄金交点（必背）**：在 $x \\ge 0$ 时恰好有两个交点 **$x = 2$** 和 **$x = 4$**（$x < 0$ 时还有一个负交点 $\\approx -0.77$）：\n' +
+      '   - $x \\in [0, 2]$：$x^2 \\le 2^x \\le 4$；\n' +
+      '   - $x \\in (2, 4]$：$4 < 2^x \\le x^2 \\le 16$；\n' +
+      '   - $x > 4$：$16 < x^2 < 2^x$！',
+    redLines: [
+      '对数在分母中（如 $\\frac{1}{\\log_2(x-1)}$）时，既要真数 $x - 1 > 0$，更要分母 $\\log_2(x-1) \\ne 0 \\implies x - 1 \\ne 1$，千万别漏挖 $x = 2$！',
+      '记住 $2^x$ 与 $x^2$ 在 $(2, 4)$ 区间内是 **$x^2 > 2^x$**（比如 $x = 3$ 时 $3^2 = 9 > 2^3 = 8$），绝不是 $2^x$ 永远大于 $x^2$！'
+    ],
+    questions: [
+      {
+        id: 'q-func-14-1',
+        source: '千题册上册 题002 · 对数分母定义域防漏坑',
+        stem: '函数 $f(x) = \\frac{\\sqrt{|x - 2| - 1}}{\\log_2(x - 1)}$ 的定义域为 ______。',
+        firstStepQuiz: {
+          prompt: '列定义域不等式组时，分母 $\\log_2(x - 1)$ 需要满足哪两个条件？',
+          options: [
+            '$x - 1 > 0$ 且 $x - 1 \\ne 1$（即 $x > 1$ 且 $x \\ne 2$），再联立 $|x - 2| - 1 \\ge 0$',
+            '只需要 $x - 1 > 0$'
+          ],
+          correctIndex: 0,
+          explain: '分子 $|x-2| \\ge 1 \\Rightarrow x \\le 1$ 或 $x \\ge 3$；分母 $x > 1$ 且 $x \\ne 2$；取交集得 $[3, +\\infty)$！'
+        },
+        steps: [
+          '分子偶次根式：$|x - 2| - 1 \\ge 0 \\Rightarrow |x - 2| \\ge 1 \\Rightarrow x \\le 1$ 或 $x \\ge 3$。',
+          '分母对数：$x - 1 > 0$ 且 $\\log_2(x - 1) \\ne 0 \\Rightarrow x > 1$ 且 $x \\ne 2$。',
+          '取交集得定义域为 $[3, +\\infty)$。'
+        ],
+        trap: '养成“分子分母分别列条件，最后画数轴取交集”的习惯，绝不漏端点开闭与分母为零！',
+        answer: '$[3, +\\infty)$'
+      },
+      {
+        id: 'q-func-14-2',
+        source: '千题册上册 题031 & 题049 · 狄利克雷函数与方程组求解析式',
+        stem: '（1）设 Dirichlet 函数 $D(x) = \\begin{cases} 1, & x \\text{ 为有理数} \\\\ 0, & x \\text{ 为无理数} \\end{cases}$，则 $D[D(x)] = $ ______；\n（2）已知 $2f(x) + f\\left(\\frac{1}{x}\\right) = 4x$（$x \\ne 0$），则 $f(x) = $ ______。',
+        firstStepQuiz: {
+          prompt: '（1）为什么 $D[D(x)]$ 是常数？（2）怎么消掉 $f(\\frac{1}{x})$？',
+          options: [
+            '（1）$D(x)$ 只能取 $0$ 或 $1$，全是有理数，故 $D[D(x)] \\equiv 1$；（2）用 $\\frac{1}{x}$ 换 $x$ 得 $2f(\\frac{1}{x})+f(x)=\\frac{4}{x}$ 联立消元',
+            '（1）$D[D(x)] = D(x)$；（2）设 $f(x) = ax + b$'
+          ],
+          correctIndex: 0,
+          explain: '$0$ 和 $1$ 都是有理数，所以外层 $D$ 永远输出 $1$！第（2）问两倍第一式减第二式得 $3f(x) = 8x - \\frac{4}{x}$！'
+        },
+        steps: [
+          '（1）对任意 $x \\in \\mathbb{R}$，$D(x) \\in \\{0, 1\\} \\subset \\mathbb{Q}$，故 $D[D(x)] = 1$。',
+          '（2）已知 $2f(x) + f(\\frac{1}{x}) = 4x$ ①；用 $\\frac{1}{x}$ 替换 $x$ 得 $2f(\\frac{1}{x}) + f(x) = \\frac{4}{x}$ ②。',
+          '① $\\times 2 -$ ② 得 $3f(x) = 8x - \\frac{4}{x} \\Rightarrow f(x) = \\frac{8}{3}x - \\frac{4}{3x}$（$x \\ne 0$）。'
+        ],
+        trap: '写解析式时别忘标注定义域 $x \\ne 0$！',
+        answer: '（1）$1$；（2）$f(x) = \\frac{8}{3}x - \\frac{4}{3x}$（$x \\ne 0$）'
+      },
+      {
+        id: 'q-func-14-3',
+        source: '2022惠州一模 · $x^2$ 与 $2^x$ 图像关系压轴',
+        stem: '已知函数 $f(x) = \\begin{cases} e^{x - 4}, & x \\le 4 \\\\ (x - 16)^2 - 143, & x > 4 \\end{cases}$，则当 $x \\ge 0$ 时，$f(2^x)$ 与 $f(x^2)$ 的大小关系是（ ）\nA. $f(2^x) \\ge f(x^2)$    B. $f(2^x) \\le f(x^2)$    C. $f(2^x) = f(x^2)$    D. 不确定',
+        firstStepQuiz: {
+          prompt: '看到分段断点 $4$ 和二次函数对称轴 $16$，正好对应 $2^x$ 与 $x^2$ 在 $x \\ge 0$ 时的哪两个交点值？',
+          options: [
+            '$x = 2$ 时 $2^2 = 2^2 = 4$；$x = 4$ 时 $2^4 = 4^2 = 16$！三段区间内 $f$ 的单调性恰好与 $2^x, x^2$ 大小完美同向反转！',
+            '随便代 $x = 0$ 就能判断所有区间'
+          ],
+          correctIndex: 0,
+          explain: '在 $[0,2]$ 上 $x^2 \\le 2^x \\le 4$ 且 $f$ 增；在 $(2,4]$ 上 $4 < 2^x \\le x^2 \\le 16$ 且 $f$ 减；在 $(4,+\\infty)$ 上 $16 < x^2 < 2^x$ 且 $f$ 增——三段全满足 $f(2^x) \\ge f(x^2)$！'
+        },
+        steps: [
+          '分析 $f(x)$ 单调性：$(-\\infty, 4]$ 上单增，$(4, 16]$ 上单减，$[16, +\\infty)$ 上单增。',
+          '当 $x \\in [0, 2]$ 时：$0 \\le x^2 \\le 2^x \\le 4$，由 $f$ 在 $[0, 4]$ 单增得 $f(2^x) \\ge f(x^2)$。',
+          '当 $x \\in (2, 4]$ 时：$4 < 2^x \\le x^2 \\le 16$，由 $f$ 在 $(4, 16]$ 单减得 $f(2^x) \\ge f(x^2)$。',
+          '当 $x > 4$ 时：$16 < x^2 < 2^x$，由 $f$ 在 $[16, +\\infty)$ 单增得 $f(2^x) \\ge f(x^2)$。综上恒有 $f(2^x) \\ge f(x^2)$，选 A。'
+        ],
+        trap: '牢记 $2^x$ 与 $x^2$ 在 $x \\ge 0$ 的交点是 $(2, 4)$ 和 $(4, 16)$，出题人把 $4$ 和 $16$ 放进 $f(x)$ 就是在明示这个模型！',
+        answer: 'A（$f(2^x) \\ge f(x^2)$）'
+      }
+    ]
+  }
 ]
 
 export const FUNC_FLASHCARDS = [
@@ -1340,6 +1425,22 @@ export const FUNC_FLASHCARDS = [
     action: '• 前者移项得 $f(x+2)=f(x+1)-f(x) \\Rightarrow f(x+3)=-f(x) \\Rightarrow$ **周期 $T=6$**；\n• 后者两边**同时加 $1$** 凑出 $[f(x)+1][f(y)+1]$，变指数原型 $f(x)=a^x-1$！',
     trap: '记住另一周期 $6$ 原型：$f(x+y)+f(x-y)=f(x)f(y)$ 且 $f(1)=1$ 对应 $2\\cos\\left(\\frac{\\pi}{3}x\\right)$！',
   },
+  {
+    id: 'fc-func-26',
+    topicId: 'func',
+    categoryId: 'func-14',
+    front: '【千题册】在 $x \\ge 0$ 时，$y = 2^x$ 与 $y = x^2$ 哪一段是 $x^2 > 2^x$？交点在哪？',
+    action: '在 $x \\ge 0$ 有两个交点 **$(2, 4)$ 和 $(4, 16)$**！仅在 **$x \\in (2, 4)$** 内满足 $x^2 > 2^x$（其余区域 $2^x \\ge x^2$）！',
+    trap: '遇到分段断点在 $4$、对称轴在 $16$ 的函数比较 $f(2^x)$ 与 $f(x^2)$，就是直考这两个交点！',
+  },
+  {
+    id: 'fc-func-27',
+    topicId: 'func',
+    categoryId: 'func-14',
+    front: '【千题册】遇到 $2f(x) + f(\\frac{1}{x}) = 4x$ 求解析式，以及分母含 $\\log_2(x-1)$ 求定义域，分别怎么防坑？',
+    action: '前者令 $x \\to \\frac{1}{x}$ 联立消去 $f(\\frac{1}{x})$；后者必列 **$x - 1 > 0$ 且 $x - 1 \\ne 1$**（防对数为 $0$）！',
+    trap: '狄利克雷函数 $D(x) \\in \\{0, 1\\}$ 恒为有理数，故 $D[D(x)] \\equiv 1$！',
+  },
 ]
 
 export const FUNC_CHECKLIST = [
@@ -1356,4 +1457,5 @@ export const FUNC_CHECKLIST = [
   { id: 'chk-func-11', topicId: 'func', name: '口算对称中心（极限法+断点中点法）与分式渐近线', defaultStatus: 'todo', note: '已收录3题：断点中点法、极限法脱外衣参变分离与单调区间防并集坑' },
   { id: 'chk-func-12', topicId: 'func', name: '【实测补漏】分段函数值域/最值拼接口卡参 & 复合对数真数恒正红线', defaultStatus: 'blindspot', note: '已融入实测卷 4 题（含八省联考）：值域无缝覆盖、开区间兜底陷阱与闭区间 $u(1)>0$' },
   { id: 'chk-func-13', topicId: 'func', name: '【实测补漏】乘积双对称指数换元、原导对称互推与三项递推周期 6', defaultStatus: 'blindspot', note: '已融入实测卷 3 题：令 $g(t)=f(2^t)$ 转加法、积分常数 $C$ 验伪与加 $1$ 同构' },
+  { id: 'chk-func-14', topicId: 'func', name: '【千题册补全】定义域、解析式消元、狄利克雷函数与 $x^2$ vs $2^x$', defaultStatus: 'blindspot', note: '已融入千题册 3 题：对数分母真数 $\\ne 1$、$x\\to\\frac{1}{x}$ 消元与 $(2,4),(4,16)$ 交点' },
 ]

@@ -1063,6 +1063,88 @@ export const CONIC_CATEGORIES = [
         answer: 'ACD'
       }
     ]
+  },
+  {
+    id: 'conic-13',
+    topicId: 'conic',
+    isGapFill: true,
+    title: '13. 【千题册补全】双曲线上点到两渐近线距离之积定值 & 通径直角焦点三角形',
+    triggerRule: '双曲线上一点 $P$ 向两条渐近线作垂线求距离之积或 $\\vec{PE}\\cdot\\vec{PF}$；或焦点三角形满足 $AF_2 \\perp x$ 轴（通径）结合内切圆半径求离心率。',
+    coreMethod:
+      '① **双曲线点到两渐近线距离之积定值（3 秒秒杀）**：设 $P(x_0, y_0)$ 在双曲线 $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ 上，到两渐近线 $bx \\pm ay = 0$ 的距离分别为 $d_1, d_2$，则\n' +
+      '$$d_1 \\cdot d_2 = \\frac{|b^2 x_0^2 - a^2 y_0^2|}{a^2 + b^2} = \\frac{a^2 b^2}{c^2}$$\n' +
+      '   - 进阶求 $\\vec{PE}\\cdot\\vec{PF}$：两渐近线夹角为 $2\\alpha$（$\\tan\\alpha = \\frac{b}{a}$），因 $PE \\perp l_1, PF \\perp l_2$，两垂向量夹角为 $\\pi - 2\\alpha$，故 **$\\vec{PE}\\cdot\\vec{PF} = -d_1 d_2 \\cos 2\\alpha = -\\frac{a^2 b^2(a^2 - b^2)}{c^4}$**（可当场用 $\\cos 2\\alpha = \\frac{a^2 - b^2}{a^2 + b^2}$ 5 秒推出）！\n' +
+      '② **通径直角焦点三角形内切圆半径秒杀**：双曲线（或椭圆）中若 $AF_2 \\perp x$ 轴，则 $AF_2 = \\frac{b^2}{a}$，$\\text{Rt}\\triangle AF_1F_2$ 内切圆半径 $r = \\frac{AF_2 + F_1F_2 - AF_1}{2}$——对双曲线直接化简为 **$r = c - a$**！',
+    redLines: [
+      '算 $\\vec{PE}\\cdot\\vec{PF}$ 时千万别漏掉**负号**！当 $P$ 在含实轴区域内向两渐近线作垂线时，两垂向量夹角与两渐近线夹角**互补**（若 $a > b$，渐近线夹角为锐角 $2\\alpha$，则垂向量夹角为钝角 $\\pi - 2\\alpha$，点乘为负！）。',
+      '记住通径全长是 $\\frac{2b^2}{a}$，半通径（点到 $x$ 轴距离）是 $\\frac{b^2}{a}$，别把 $2$ 漏掉或多写！'
+    ],
+    questions: [
+      {
+        id: 'q-conic-13-1',
+        source: '千题册下册 题196 · 双曲线上点到两渐近线距离之积',
+        stem: '已知点 $P$ 是双曲线 $\\frac{x^2}{3} - \\frac{y^2}{1} = 1$ 上的一点，则点 $P$ 到双曲线的两条渐近线的距离之积为（ ）\nA. $\\frac{1}{4}$    B. $\\frac{1}{3}$    C. $\\frac{2}{3}$    D. $\\frac{3}{4}$',
+        firstStepQuiz: {
+          prompt: '套用定值公式 $d_1 d_2 = \\frac{a^2 b^2}{c^2}$（或者直接取顶点 $P(\\sqrt{3}, 0)$ 特值），3 秒算出多少？',
+          options: [
+            '$a^2 = 3, b^2 = 1, c^2 = 4 \\implies d_1 d_2 = \\frac{3 \\times 1}{4} = \\frac{3}{4}$！',
+            '$\\frac{ab}{c} = \\frac{\\sqrt{3}}{2}$'
+          ],
+          correctIndex: 0,
+          explain: '定值题永远可以**取右顶点 $P(a, 0)$ 特值秒算**：$d_1 = d_2 = \\frac{ab}{c} \\Rightarrow d_1 d_2 = \\frac{a^2 b^2}{c^2} = \\frac{3}{4}$！'
+        },
+        steps: [
+          '由方程得 $a^2 = 3, b^2 = 1, c^2 = a^2 + b^2 = 4$。',
+          '由双曲线点到两渐近线距离之积为定值：$d_1 d_2 = \\frac{a^2 b^2}{c^2} = \\frac{3 \\times 1}{4} = \\frac{3}{4}$，选 D。'
+        ],
+        trap: '万一考场忘了公式，直接取顶点 $(\\sqrt{3}, 0)$ 算它到渐近线 $x - \\sqrt{3}y = 0$ 的距离再平方，5 秒复现！',
+        answer: 'D（$\\frac{3}{4}$）'
+      },
+      {
+        id: 'q-conic-13-2',
+        source: '2025呼和浩特一模 · 渐近线垂向量点乘定值',
+        stem: '已知 $P$ 为双曲线 $\\frac{x^2}{2} - y^2 = 1$ 上的一点，由 $P$ 向两渐近线作垂线，垂足分别为 $E, F$，则 $\\vec{PE} \\cdot \\vec{PF}$ 的值为（ ）\nA. $-\\frac{2}{9}$    B. $0$    C. $\\frac{1}{3}$    D. 不确定',
+        firstStepQuiz: {
+          prompt: '用“取右顶点 $P(\\sqrt{2}, 0)$ 特值法”秒算 $\\vec{PE}\\cdot\\vec{PF}$：距离积 $d_1 d_2 = \\frac{2}{3}$，两垂向量夹角余弦是？',
+          options: [
+            '渐近线斜率 $\\tan\\alpha = \\frac{1}{\\sqrt{2}}$，两渐近线夹角 $2\\alpha$ 满足 $\\cos 2\\alpha = \\frac{1 - 1/2}{1 + 1/2} = \\frac{1}{3}$，垂向量夹角为 $\\pi - 2\\alpha$，故点乘 $= \\frac{2}{3} \\times (-\\frac{1}{3}) = -\\frac{2}{9}$！',
+            '垂向量夹角也是 $2\\alpha$，点乘为 $+\\frac{2}{9}$'
+          ],
+          correctIndex: 0,
+          explain: '画个右顶点 $(\\sqrt{2}, 0)$ 向两条斜率 $\\pm\\frac{\\sqrt{2}}{2}$ 的直线作垂线，两垂向量一个向左上、一个向左下，夹角明显是钝角 $\\pi - 2\\alpha$，点乘必为负！'
+        },
+        steps: [
+          '由方程得 $a^2 = 2, b^2 = 1, c^2 = 3$，故 $|\\vec{PE}|\\cdot|\\vec{PF}| = \\frac{a^2 b^2}{c^2} = \\frac{2}{3}$。',
+          '设渐近线倾斜角为 $\\alpha$，则 $\\tan\\alpha = \\frac{b}{a} = \\frac{1}{\\sqrt{2}}$，由万能公式 $\\cos 2\\alpha = \\frac{1 - \\tan^2\\alpha}{1 + \\tan^2\\alpha} = \\frac{1}{3}$。',
+          '由四边形内角和知 $\\langle\\vec{PE}, \\vec{PF}\\rangle = \\pi - 2\\alpha$，故 $\\cos\\langle\\vec{PE}, \\vec{PF}\\rangle = -\\frac{1}{3}$。',
+          '因此 $\\vec{PE}\\cdot\\vec{PF} = \\frac{2}{3} \\times (-\\frac{1}{3}) = -\\frac{2}{9}$，选 A。'
+        ],
+        trap: '本题选项直接给出了唯一负值 A（$-\\frac{2}{9}$），只要画图一眼看出两垂向量成钝角就能 3 秒锁定 A！',
+        answer: 'A（$-\\frac{2}{9}$）'
+      },
+      {
+        id: 'q-conic-13-3',
+        source: '千题册下册 题194 · 通径直角焦点三角形内切圆求 $e$',
+        stem: '已知双曲线 $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$（$a > 0, b > 0$）的左、右焦点分别为 $F_1, F_2$，点 $A$ 在双曲线上，且 $AF_2 \\perp x$ 轴，若 $\\triangle AF_1F_2$ 的内切圆半径为 $(\\sqrt{3} - 1)a$，则其离心率为（ ）\nA. $\\sqrt{3}$    B. $2$    C. $\\sqrt{3} + 1$    D. $2\\sqrt{3}$',
+        firstStepQuiz: {
+          prompt: '在直角三角形 $\\text{Rt}\\triangle AF_1F_2$ 中，用“直角三角形内切圆半径 $r = \\frac{\\text{两直角边和} - \\text{斜边}}{2}$”结合双曲线定义 $|AF_1| - |AF_2| = 2a$，一秒化简出 $r = ?$',
+          options: [
+            '$r = \\frac{|AF_2| + |F_1F_2| - |AF_1|}{2} = \\frac{2c - 2a}{2} = c - a$！立得 $c - a = (\\sqrt{3} - 1)a \\Rightarrow e = \\sqrt{3}$！',
+            '必须先算出 $|AF_2| = \\frac{b^2}{a}$ 再用等面积法求 $r$'
+          ],
+          correctIndex: 0,
+          explain: '直角三角形内切圆半径公式遇上双曲线第一定义 $|AF_1| - |AF_2| = 2a$，半通径 $\\frac{b^2}{a}$ 根本不用算直接抵消，秒出 $r = c - a$！'
+        },
+        steps: [
+          '在 $\\text{Rt}\\triangle AF_1F_2$ 中，斜边为 $AF_1$，两直角边为 $AF_2$ 与 $F_1F_2 = 2c$。',
+          '由直角三角形内切圆半径公式：$r = \\frac{|AF_2| + |F_1F_2| - |AF_1|}{2}$。',
+          '代入双曲线定义 $|AF_1| - |AF_2| = 2a$，得 $r = \\frac{2c - 2a}{2} = c - a$。',
+          '由 $c - a = (\\sqrt{3} - 1)a$ 得 $c = \\sqrt{3}a \\Rightarrow e = \\sqrt{3}$，选 A。'
+        ],
+        trap: '记住双曲线通径直角焦点三角形的内切圆半径恒为 **$r = c - a$**，3 秒出离心率！',
+        answer: 'A（$\\sqrt{3}$）'
+      }
+    ]
   }
 ]
 
@@ -1258,6 +1340,22 @@ export const CONIC_FLASHCARDS = [
     front: '阿基米德三角形（过抛物线准线上点 $E$ 引两切线 $EA, EB$）中，$|AE| \\cdot |BE|$ 如何用倾斜角 $\\theta$ 秒表？',
     action: '由 $EA \\perp EB$、$EF \\perp AB$ 及 $|AB| = \\frac{2p}{\\sin^2\\theta}$、$|EF| = \\frac{p}{\\sin\\theta}$，等面积法立得 $|AE| \\cdot |BE| = |AB| \\cdot |EF| = \\frac{2p^2}{\\sin^3\\theta} \\ge 2p^2$！',
     trap: '牢记在 $\\text{Rt}\\triangle AEB$ 中焦点弦 $AB$ 是斜边，切线 $AE, BE$ 是直角边，故必有 $|AE| < |AB|$！'
+  },
+  {
+    id: 'fc-conic-25',
+    topicId: 'conic',
+    categoryId: 'conic-13',
+    front: '【千题册】双曲线 $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$ 上任意一点 $P$ 到两渐近线的距离之积 $d_1 d_2$ 与垂向量点乘 $\\vec{PE}\\cdot\\vec{PF}$ 分别是？',
+    action: '距离之积恒为定值 **$\\frac{a^2 b^2}{c^2}$**（取右顶点 $(a, 0)$ 3 秒现推）；$\\vec{PE}\\cdot\\vec{PF} = -d_1 d_2 \\cos 2\\alpha = -\\frac{a^2 b^2(a^2 - b^2)}{c^4}$！',
+    trap: '当 $a > b$ 时两渐近线夹角 $2\\alpha$ 为锐角，故两垂向量夹角 $\\pi - 2\\alpha$ 为钝角，点乘必带**负号**！'
+  },
+  {
+    id: 'fc-conic-26',
+    topicId: 'conic',
+    categoryId: 'conic-13',
+    front: '【千题册】双曲线中若 $AF_2 \\perp x$ 轴（半通径），$\\text{Rt}\\triangle AF_1F_2$ 的内切圆半径 $r$ 等于什么？',
+    action: '由 $r = \\frac{|AF_2| + 2c - |AF_1|}{2}$ 及双曲线定义 $|AF_1| - |AF_2| = 2a$，直接秒出 **$r = c - a$**！',
+    trap: '根本不用算半通径 $\\frac{b^2}{a}$，直接抵消出 $r = c - a$！'
   }
 ]
 
@@ -1345,5 +1443,12 @@ export const CONIC_CHECKLIST = [
     name: '12. 抛物线焦点弦相切圆与阿基米德三角形性质',
     defaultStatus: 'blindspot',
     note: '背熟焦点弦圆切准线、焦半径圆切 $y$ 轴的四项互推；掌握阿基米德直角三角形 $|AE|\\cdot|BE| = \\frac{2p^2}{\\sin^3\\theta} \\ge 2p^2$。'
+  },
+  {
+    id: 'chk-conic-13',
+    topicId: 'conic',
+    name: '13. 【千题册补全】双曲线点到两渐近线距离之积定值 & 通径直角焦点三角形',
+    defaultStatus: 'blindspot',
+    note: '已融入千题册 3 题（含 2025 呼和浩特一模）：$d_1 d_2 = \\frac{a^2b^2}{c^2}$、垂向量点乘带负号，以及双曲线通径焦点三角形 $r = c - a$。'
   }
 ]

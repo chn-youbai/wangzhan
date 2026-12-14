@@ -978,6 +978,91 @@ export const TRIG_CATEGORIES = [
         answer: 'ACD'
       }
     ]
+  },
+  {
+    id: 'trig-12',
+    topicId: 'trig',
+    isGapFill: true,
+    title: '12. 【千题册补全】扇形与弧度制 & 三角杂糅函数对称性判定',
+    triggerRule: '题干出现扇形周长/面积/弧长/圆心角弧度数，或出现非标准三角函数（如 $\\sin x + \\frac{1}{\\sin x}$、$\\cos x \\cdot \\sin 2x$）判断对称轴/对称中心/奇偶周期。',
+    coreMethod:
+      '① **扇形弧度制三大公式**：弧长 $l = |\\alpha| r$，周长 $C = 2r + l = (2 + |\\alpha|)r$，面积 $S = \\frac{1}{2} l r = \\frac{1}{2}|\\alpha| r^2$。\n' +
+      '   - **定周长求最大面积秒杀结论**：周长 $C$ 一定时，当 **$l = 2r$（即圆心角 $\\alpha = 2$ 弧度）** 时，面积最大为 $\\frac{C^2}{16}$！\n' +
+      '② **三角杂糅函数对称性验算法（100% 零失误）**：\n' +
+      '   - 验轴对称 $x = a$：直接算 **$f(2a - x) = f(x)$**（如 $x = \\frac{\\pi}{2}$ 即验 $f(\\pi - x) = f(x)$）；\n' +
+      '   - 验中心对称 $(a, 0)$：直接算 **$f(2a - x) = -f(x)$**（如 $(\\pi, 0)$ 即验 $f(2\\pi - x) = -f(x)$）；\n' +
+      '   - 求杂糅函数最值（如 $\\cos x \\cdot \\sin 2x = 2\\sin x\\cos^2 x = 2\\sin x(1 - \\sin^2 x)$）：立刻换元 $t = \\sin x \\in [-1, 1]$ 求导秒杀！',
+    redLines: [
+      '扇形周长公式是 **$C = 2r + l$**，千万别漏掉两条半径 $2r$！',
+      '遇到 $f(x) = \\sin x + \\frac{1}{\\sin x}$ 千万别盲用均值不等式说最小值是 $2$——因为 $\\sin x$ 可以取负数，当 $\\sin x < 0$ 时 $f(x) \\le -2$，函数**无最小值**！'
+    ],
+    questions: [
+      {
+        id: 'q-trig-12-1',
+        source: '千题册上册 题001 & 2026雅礼月考 · 扇形弧度制双题',
+        stem: '（1）已知扇形的周长是 $6\\text{ cm}$，面积是 $2\\text{ cm}^2$，则扇形的圆心角的弧度数是（ ）\nA. $1$    B. $4$    C. $1$ 或 $4$    D. $2$ 或 $4$\n（2）甲、乙两个扇形的半径相等，圆心角之和为 $3$ 弧度，面积比为 $\\frac{S_甲}{S_乙} = 2$，则周长比 $\\frac{C_甲}{C_乙} = $ ______。',
+        firstStepQuiz: {
+          prompt: '（1）由 $2r + l = 6$ 和 $\\frac{1}{2}lr = 2$ 解出 $(r, l)$ 有几组？（2）半径相等时，周长比怎么写？',
+          options: [
+            '（1）两组：$(r=1, l=4 \\Rightarrow \\alpha=4)$ 和 $(r=2, l=2 \\Rightarrow \\alpha=1)$，选 C；（2）$C = (2 + \\alpha)r$，由 $\\alpha_甲=2, \\alpha_乙=1$ 得 $\\frac{4}{3}$',
+            '（1）只能取 $\\alpha = 1$；（2）周长比等于圆心角比 $2$'
+          ],
+          correctIndex: 0,
+          explain: '两组解都满足 $0 < \\alpha < 2\\pi$ 均合法！第（2）问别忘了周长包含 $2r$，所以是 $\\frac{2+2}{2+1} = \\frac{4}{3}$！'
+        },
+        steps: [
+          '（1）列方程组 $\\begin{cases} 2r + l = 6 \\\\ \\frac{1}{2}lr = 2 \\end{cases} \\Rightarrow r(6 - 2r) = 4 \\Rightarrow r^2 - 3r + 2 = 0$，得 $r = 1, l = 4$（$\\alpha = 4$）或 $r = 2, l = 2$（$\\alpha = 1$），均在 $(0, 2\\pi)$ 内，选 C。',
+          '（2）半径相等时 $S = \\frac{1}{2}\\alpha r^2 \\propto \\alpha$，故 $\\frac{\\alpha_甲}{\\alpha_乙} = 2$，结合 $\\alpha_甲 + \\alpha_乙 = 3$ 得 $\\alpha_甲 = 2, \\alpha_乙 = 1$。',
+          '周长 $C = (2 + \\alpha)r$，故 $\\frac{C_甲}{C_乙} = \\frac{2 + 2}{2 + 1} = \\frac{4}{3}$。'
+        ],
+        trap: '扇形周长一定包含两条半径 $2r$，算周长比时千万别错当成弧长比！',
+        answer: '（1）C（$1$ 或 $4$）；（2）$\\frac{4}{3}$'
+      },
+      {
+        id: 'q-trig-12-2',
+        source: '千题册上册 题099 · 三角杂糅函数对称性与正负坑',
+        stem: '设函数 $f(x) = \\sin x + \\frac{1}{\\sin x}$，则（ ）\nA. $f(x)$ 的最小值为 $2$    B. $f(x)$ 的图像关于 $y$ 轴对称    C. $f(x)$ 的图像关于直线 $x = \\pi$ 对称    D. $f(x)$ 的图像关于直线 $x = \\frac{\\pi}{2}$ 对称',
+        firstStepQuiz: {
+          prompt: '为什么 A 选项“最小值为 $2$”是错的？如何 3 秒验出 D 正确？',
+          options: [
+            '$\\sin x$ 可取负数（如 $-1$ 时 $f(x) = -2$）故 A 错；验 D：$f(\\pi - x) = \\sin(\\pi-x) + \\frac{1}{\\sin(\\pi-x)} = f(x)$ 恒成立！',
+            '因为 $\\sin x = 1$ 不能取到，所以 A 错'
+          ],
+          correctIndex: 0,
+          explain: '$\\sin x$ 既正又负，均值不等式要求“一正”！而 $\\sin(\\pi - x) = \\sin x$，故任何只含 $\\sin x$ 的函数天然关于 $x = \\frac{\\pi}{2}$ 轴对称！'
+        },
+        steps: [
+          'A：当 $\\sin x = -1$ 时 $f(x) = -2 < 2$，且值域为 $(-\\infty, -2] \\cup [2, +\\infty)$，无最小值（A 错）。',
+          'B：$f(-x) = -f(x)$ 为奇函数，关于原点对称而非 $y$ 轴（B 错）。',
+          'C：$f(2\\pi - x) = -f(x)$，关于点 $(\\pi, 0)$ 中心对称（C 错）。',
+          'D：$f(\\pi - x) = \\sin(\\pi - x) + \\frac{1}{\\sin(\\pi - x)} = f(x)$，关于 $x = \\frac{\\pi}{2}$ 轴对称（D 对）。'
+        ],
+        trap: '速记：只含 $\\sin x$ 的复合函数天然继承 $\\sin x$ 的对称轴 $x = \\frac{\\pi}{2} + k\\pi$！',
+        answer: 'D'
+      },
+      {
+        id: 'q-trig-12-3',
+        source: '2013大纲卷 · 乘积型三角杂糅对称性与最值',
+        stem: '已知函数 $f(x) = \\cos x \\cdot \\sin 2x$，下列结论错误的是（ ）\nA. $y = f(x)$ 的图像关于 $(\\pi, 0)$ 中心对称    B. $y = f(x)$ 的图像关于 $x = \\frac{\\pi}{2}$ 对称    C. $f(x)$ 的最大值为 $\\frac{\\sqrt{3}}{2}$    D. $f(x)$ 既是奇函数，又是周期函数',
+        firstStepQuiz: {
+          prompt: '求 $f(x) = \\cos x \\cdot \\sin 2x = 2\\sin x(1 - \\sin^2 x)$ 的最大值，换元 $t = \\sin x \\in [-1, 1]$ 求导得极值点是？',
+          options: [
+            '$g(t) = 2t - 2t^3$，$g\'(t) = 2 - 6t^2 = 0 \\Rightarrow t = \\frac{\\sqrt{3}}{3}$，最大值为 $\\frac{4\\sqrt{3}}{9} \\ne \\frac{\\sqrt{3}}{2}$，故 C 错误！',
+            '最大值为 $1 \\times 1 = 1$'
+          ],
+          correctIndex: 0,
+          explain: '先用二倍角化成单函数 $2t - 2t^3$ 求导，算出真实最大值是 $\\frac{4\\sqrt{3}}{9}$！而 A、B、D 代入诱导公式全部成立！'
+        },
+        steps: [
+          'D：$f(-x) = \\cos(-x)\\sin(-2x) = -f(x)$（奇函数），且最小正周期为 $2\\pi$（D 对）。',
+          'A：$f(2\\pi - x) = \\cos(2\\pi - x)\\sin(4\\pi - 2x) = -f(x)$，关于 $(\\pi, 0)$ 中心对称（A 对）。',
+          'B：$f(\\pi - x) = (-\\cos x)(-\\sin 2x) = f(x)$，关于 $x = \\frac{\\pi}{2}$ 轴对称（B 对）。',
+          'C：$f(x) = 2\\sin x\\cos^2 x = 2\\sin x(1 - \\sin^2 x)$，令 $t = \\sin x \\in [-1, 1]$，$g(t) = 2t - 2t^3$，$g\'(t) = 2 - 6t^2 = 0 \\Rightarrow t = \\frac{\\sqrt{3}}{3}$，故 $f_{\\max} = g(\\frac{\\sqrt{3}}{3}) = \\frac{4\\sqrt{3}}{9} \\ne \\frac{\\sqrt{3}}{2}$（C 错）。'
+        ],
+        trap: '注意 $f(\\pi - x) = (-\\cos x)(-\\sin 2x) = +f(x)$，负负得正所以关于 $x = \\frac{\\pi}{2}$ 轴对称！',
+        answer: 'C'
+      }
+    ]
   }
 ]
 
@@ -1141,6 +1226,22 @@ export const TRIG_FLASHCARDS = [
     front: '遇到 $f(x)=\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$（$a,b>0$），为什么不能直接用均值不等式？真实最小值是多少？',
     action: '均值不等式取等条件冲突！求导得 $\\tan x = \\sqrt[3]{\\frac{a}{b}}$，直接背通式：最小值 $= \\left(a^{2/3}+b^{2/3}\\right)^{3/2}$（如 $a=1,b=8 \\Rightarrow 5\\sqrt{5}$）！',
     trap: '当 $a\\neq b$ 时图象**不再关于 $x=\\frac{\\pi}{4}$ 对称**，但仍关于 $x=\\frac{\\pi}{2}$ 和 $x=\\pi$ 轴对称！'
+  },
+  {
+    id: 'fc-trig-21',
+    topicId: 'trig',
+    categoryId: 'trig-12',
+    front: '【千题册】扇形周长 $C$ 一定时，圆心角 $\\alpha$ 取多少弧度面积最大？周长公式最易漏什么？',
+    action: '当 **$l = 2r$（即 $\\alpha = 2$ 弧度）** 时面积最大为 $\\frac{C^2}{16}$！周长 $C = 2r + l = (2 + |\\alpha|)r$，**绝不能漏 $2r$**！',
+    trap: '已知两扇形半径相等、面积比 $2:1$ 时，周长比是 $(2+\\alpha_1):(2+\\alpha_2)$ 而不是 $\\alpha_1:\\alpha_2$！'
+  },
+  {
+    id: 'fc-trig-22',
+    topicId: 'trig',
+    categoryId: 'trig-12',
+    front: '【千题册】如何 3 秒检验杂糅三角函数（如 $\\cos x\\sin 2x$）关于 $x = \\frac{\\pi}{2}$ 轴对称或 $(\\pi, 0)$ 中心对称？',
+    action: '直接代诱导公式验算：**轴对称验 $f(\\pi - x) = f(x)$**；**中心对称验 $f(2\\pi - x) = -f(x)$**！',
+    trap: '求 $\\cos x\\sin 2x = 2\\sin x(1-\\sin^2 x)$ 最值时，换元 $t = \\sin x \\in [-1, 1]$ 求导得最大值 $\\frac{4\\sqrt{3}}{9}$！'
   }
 ]
 
@@ -1221,5 +1322,12 @@ export const TRIG_CHECKLIST = [
     name: '11. 【实测补漏】三角图像几何构型（直角/钝角三角形）与倒数绝对值三角',
     defaultStatus: 'blindspot',
     note: '已融入实测卷 3 题：相邻峰谷/交点构型秒列高与半底比值，以及 $\\frac{a}{|\\sin x|}+\\frac{b}{|\\cos x|}$ 最小值 $(a^{2/3}+b^{2/3})^{3/2}$ 与多根对称求和。'
+  },
+  {
+    id: 'chk-trig-12',
+    topicId: 'trig',
+    name: '12. 【千题册补全】扇形与弧度制 & 三角杂糅函数对称性判定',
+    defaultStatus: 'blindspot',
+    note: '已融入千题册 3 题：扇形定周长最大面积 $\\alpha=2$、周长别漏 $2r$，以及 $f(\\pi-x)=f(x)$ 与 $f(2\\pi-x)=-f(x)$ 对称验算。'
   }
 ]
