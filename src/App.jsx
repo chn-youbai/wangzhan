@@ -140,7 +140,7 @@ export default function App() {
       <header className="top-bar">
         <div className="top-bar-inner">
           <div>
-            <h1 className="brand-title">理思 · 高考数学</h1>
+            <h1 className="brand-title">高考数学</h1>
             <div className="brand-subtitle">{activeTopic.badge}</div>
           </div>
           <button
