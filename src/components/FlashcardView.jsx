@@ -5,6 +5,7 @@ import { ERROR_TAGS, INITIAL_CATEGORIES } from '../data/knowledgeBase'
 import { formatIntervalHint } from '../utils/storage'
 
 export default function FlashcardView({
+  now,
   topicId,
   allCards,
   userState,
@@ -39,12 +40,9 @@ export default function FlashcardView({
     return list
   }, [allCards, topicId, filterCategoryId])
 
-  React.useEffect(() => {
-    setFlipped(false)
-  }, [topicId, filterCategoryId])
+  const [extra, setExtra] = useState(null)
 
   const { dueCards, learnedCount } = useMemo(() => {
-    const now = Date.now()
     const due = topicCards
       .filter((card) => {
         const p = userState.cardProgress[card.id]
@@ -57,12 +55,12 @@ export default function FlashcardView({
       })
     const learned = topicCards.filter((c) => {
       const p = userState.cardProgress[c.id]
-      return p && p.nextReviewAt > now
+      return p?.nextReviewAt > now && ['good', 'easy'].includes(p.lastResult)
     }).length
     return { dueCards: due, learnedCount: learned }
-  }, [topicCards, userState.cardProgress])
+  }, [topicCards, userState.cardProgress, now])
 
-  const currentCard = dueCards[0] || null
+  const currentCard = extra || dueCards[0] || null
 
   const categoryTitle = useMemo(() => {
     if (!currentCard) return ''
@@ -74,7 +72,7 @@ export default function FlashcardView({
     onRateCard(currentCard.id, rating)
     if (rating === 'forgot' || rating === 'fuzzy') {
       setPendingErrorCard(currentCard)
-      setSelectedErrorTag(ERROR_TAGS[0])
+      setSelectedErrorTag('没找准第一步切入点')
       setErrorNote('')
     }
     setFlipped(false)
@@ -117,7 +115,7 @@ export default function FlashcardView({
           <div>
             <h2 className="section-title">条件反射抽认卡</h2>
             <p className="section-desc">
-              今日待刷 <strong>{dueCards.length}</strong> 张 · 已稳固 {learnedCount}/{topicCards.length} 张
+              待刷 <strong>{dueCards.length}</strong> 张 · 回忆顺畅 {learnedCount}/{topicCards.length} 张
             </p>
           </div>
           <button className="btn btn-secondary btn-sm" onClick={() => setShowAddModal(true)}>
@@ -152,6 +150,7 @@ export default function FlashcardView({
               <span className="badge badge-neutral">
                 <MathText text={categoryTitle} />
               </span>
+              {extra && <span className="badge badge-accent">加练 · 不改排期</span>}
               {currentCard.isCustom && <span className="badge badge-accent">自建卡</span>}
             </div>
 
@@ -198,6 +197,11 @@ export default function FlashcardView({
                 </div>
               )}
 
+              {extra ? (
+                <button className="btn btn-primary" onClick={() => { setExtra(null); setFlipped(false) }}>
+                  完成加练 · 保留原排期
+                </button>
+              ) : <>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: 12 }}>
                 根据刚才的反应速度打分（系统自动排下次复习时间）：
               </div>
@@ -219,13 +223,14 @@ export default function FlashcardView({
                   <span>{formatIntervalHint(userState.cardProgress[currentCard.id], 'easy')}</span>
                 </button>
               </div>
+              </>}
             </div>
           )}
         </div>
       ) : (
         <div className="card" style={{ textAlign: 'center', padding: '36px 20px' }}>
           <CheckCircle2 size={40} color="var(--success)" style={{ marginBottom: 10 }} />
-          <h3 style={{ margin: '0 0 6px' }}>本板块今日待刷卡片已清空</h3>
+          <h3 style={{ margin: '0 0 6px' }}>本板块当前待刷卡片已清空</h3>
           <p style={{ margin: '0 0 18px', fontSize: '0.86rem', color: 'var(--text-muted)' }}>
             科学间隔重复已为你排好下次复习时间。你可以去“归类”里做新题思考，或者手动制新卡。
           </p>
@@ -241,7 +246,7 @@ export default function FlashcardView({
                   const earliest = [...topicCards].sort(
                     (a, b) => (userState.cardProgress[a.id]?.nextReviewAt || 0) - (userState.cardProgress[b.id]?.nextReviewAt || 0)
                   )[0]
-                  if (earliest) onRateCard(earliest.id, 'forgot')
+                  setExtra(earliest)
                 }}
               >
                 <Sparkles size={16} /> 提前加练一张

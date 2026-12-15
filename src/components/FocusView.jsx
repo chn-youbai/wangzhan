@@ -1,10 +1,14 @@
 import React, { useMemo } from 'react'
 import { Target, Flame, ArrowRight, Trash2 } from 'lucide-react'
+import { PRACTICE } from '../data/practice'
 import MathText from './MathText'
 import { INITIAL_CATEGORIES, INITIAL_TEACHER_CHECKLIST } from '../data/knowledgeBase'
 
 export default function FocusView({
   topicId,
+  now,
+  onPractice,
+  allCards,
   userState,
   onGoToCategoryCards,
   onClearErrorLogs,
@@ -28,21 +32,29 @@ export default function FocusView({
     return Object.entries(map).sort((a, b) => b[1] - a[1])
   }, [topicErrors])
 
-  // Aggregate weakest categories (combining errorLogs + stuck questions + forgot cards)
+  const retry = PRACTICE.filter(q => q.topicId === topicId && userState.practice[q.id]?.streak === 0)
+  const review = PRACTICE.filter(q => q.topicId === topicId && userState.practice[q.id]?.due <= now)
+  const suggested = retry[0] || review[0]
   const weakCategories = useMemo(() => {
     return categories
       .map((cat) => {
-        const errCount = topicErrors.filter((e) => e.categoryId === cat.id).length
+        const cards = allCards.filter(c => c.categoryId === cat.id)
+        const weakCards = cards.filter(c =>
+          ['forgot', 'fuzzy'].includes(userState.cardProgress[c.id]?.lastResult)
+        ).length
+        const recentErrors = topicErrors.filter(e =>
+          e.categoryId === cat.id && Date.parse(e.createdAt) > now - 7 * 86400000
+        ).length
         const allQs = [...cat.questions, ...(userState.customQuestions?.[cat.id] || [])]
         const stuckCount = allQs.filter(
           (q) => userState.questionNotes[q.id]?.status === 'stuck'
         ).length
-        const isGap = cat.isGapFill ? 1 : 0
-        const score = errCount * 3 + stuckCount * 2 + isGap
-        return { cat, errCount, stuckCount, score }
+        const score = weakCards * 2 + stuckCount * 2 + (weakCards ? recentErrors : 0)
+        return { cat, weakCards, stuckCount, score, cards }
       })
+      .filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score)
-  }, [categories, topicErrors, userState.questionNotes, userState.customQuestions])
+  }, [categories, topicErrors, userState, allCards, now])
 
   const checklistTodo = useMemo(() => {
     return INITIAL_TEACHER_CHECKLIST.filter((item) => {
@@ -56,11 +68,17 @@ export default function FocusView({
 
   return (
     <div>
-      {/* Top Priority Recommendation */}
+      {suggested && <section className="card">
+        <div className="section-header">
+          <h2 className="section-title">{retry.length ? '实练待重做 · ' + retry.length : '实练到期复习'}</h2>
+          <button className="btn btn-primary btn-sm" onClick={() => onPractice(suggested.id)}>去实练</button>
+        </div>
+        {suggested.skill} · {suggested.id.endsWith('base') ? '基础' : '变式'}
+      </section>}
       <div className="card" style={{ marginBottom: 12 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <Target size={18} color="var(--danger)" />
-          <h2 className="section-title">今日集中攻克建议</h2>
+          <h2 className="section-title">刷卡与归类建议</h2>
         </div>
 
         {topTarget ? (
@@ -71,15 +89,14 @@ export default function FocusView({
                 {' '}
                 <MathText text={topTarget.cat.title} />
               </strong>
-              {topTarget.errCount > 0 && `（已记录 ${topTarget.errCount} 次卡壳）`}
-              {topTarget.cat.isGapFill && topTarget.errCount === 0 && '（考纲高频补漏项）'}
+              （遗忘或模糊 {topTarget.weakCards} 张，卡壳 {topTarget.stuckCount} 题）
             </p>
-            <button
+            {topTarget.cards.length > 0 ? <button
               className="btn btn-primary btn-sm"
               onClick={() => onGoToCategoryCards(topTarget.cat.id)}
             >
               集中刷这类抽认卡 <ArrowRight size={14} />
-            </button>
+            </button> : <p className="section-desc">请在归类页重看该类卡壳题。</p>}
           </div>
         ) : (
           <p className="section-desc">当前板块暂无明显薄弱项，继续保持每日刷卡即可。</p>
@@ -104,7 +121,7 @@ export default function FocusView({
 
         {tagStats.length === 0 ? (
           <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', padding: '8px 0' }}>
-            暂无错因记录。去“刷卡”或“归类”里标记几道卡壳题，这里就会生成你的专属诊断图谱。
+            暂无错因记录。在刷卡时记录卡点后，这里会显示各类错因的占比。
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

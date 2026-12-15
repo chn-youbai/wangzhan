@@ -17,6 +17,11 @@ export default function BackupModal({ userState, onImportState, onClose }) {
           setMsg('文件格式不对，请选择本网站导出的 JSON 备份文件。')
           return
         }
+        if (parsed.practice !== undefined && (!parsed.practice || typeof parsed.practice !== 'object' || Array.isArray(parsed.practice))) {
+          setMsg('实练记录格式不正确，未导入。')
+          return
+        }
+        if (!window.confirm('导入会覆盖当前设备的学习记录，旧版备份不含实练记录。确认继续？')) return
         onImportState(parsed)
         setMsg('导入成功！所有历史刷卡进度、笔记和自建题目已恢复。')
       } catch {
@@ -32,7 +37,7 @@ export default function BackupModal({ userState, onImportState, onClose }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <ShieldCheck size={20} color="var(--success)" />
-            <h3 style={{ margin: 0, fontSize: '1.05rem' }}>数据同步与防丢备份</h3>
+            <h3 style={{ margin: 0, fontSize: '1.05rem' }}>本地学习记录备份</h3>
           </div>
           <button className="icon-btn" onClick={onClose}>
             <X size={16} />
@@ -40,10 +45,10 @@ export default function BackupModal({ userState, onImportState, onClose }) {
         </div>
 
         <div className="callout-box callout-note" style={{ marginBottom: 14 }}>
-          <strong>当前防清零机制：</strong>
+          <strong>换设备前请导出备份</strong>
           <ul style={{ margin: '6px 0 0', paddingLeft: 18, fontSize: '0.84rem' }}>
-            <li>系统内置的核心母题与真题已直接存入 GitHub 仓库，永不丢失。</li>
-            <li>你的刷卡排期、错因标签、自思笔记与自录题目实时保存在本地浏览器中。</li>
+            <li>内置题库随网站更新，个人进度不会自动同步到其他设备。</li>
+            <li>你的实练记录、刷卡排期、错因标签、自思笔记与自录题目实时保存在本地浏览器中。</li>
             <li>换手机或清缓存前，点下方“导出备份”存一个 JSON 文件即可无损迁移。</li>
           </ul>
         </div>

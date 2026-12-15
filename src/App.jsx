@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Layers, FolderKanban, ClipboardCheck, Target, DatabaseBackup } from 'lucide-react'
+import PracticeView from './components/PracticeView'
+import { PenLine, Layers, FolderKanban, ClipboardCheck, Target, DatabaseBackup } from 'lucide-react'
 import { TOPICS, INITIAL_FLASHCARDS } from './data/knowledgeBase'
 import { loadUserState, saveUserState, scheduleNextCard, getDefaultState } from './utils/storage'
 import FlashcardView from './components/FlashcardView'
@@ -9,6 +10,7 @@ import FocusView from './components/FocusView'
 import BackupModal from './components/BackupModal'
 
 const TABS = [
+  { id: 'practice', label: '实练', Icon: PenLine },
   { id: 'flashcards', label: '刷卡', Icon: Layers },
   { id: 'classify', label: '归类', Icon: FolderKanban },
   { id: 'checklist', label: '查漏', Icon: ClipboardCheck },
@@ -18,12 +20,30 @@ const TABS = [
 export default function App() {
   const [userState, setUserState] = useState(() => loadUserState())
   const [activeTopicId, setActiveTopicId] = useState(TOPICS[0].id)
-  const [activeTab, setActiveTab] = useState('flashcards')
+  const [activeTab, setActiveTab] = useState('practice')
+  const [initialId, setInitialId] = useState(null)
+  const [sessionKey, setSessionKey] = useState(0)
+  const [saveFailed, setSaveFailed] = useState(false)
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    const tick = () => setNow(Date.now())
+    const id = setInterval(tick, 10000)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(id)
+      document.removeEventListener('visibilitychange', tick)
+    }
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    document.querySelector('.topic-chip.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [activeTopicId, activeTab])
   const [cardFilterCatId, setCardFilterCatId] = useState(null)
   const [showBackupModal, setShowBackupModal] = useState(false)
 
   useEffect(() => {
-    saveUserState({ ...userState, updatedAt: new Date().toISOString() })
+    setSaveFailed(!saveUserState({ ...userState, updatedAt: new Date().toISOString() }))
   }, [userState])
 
   const activeTopic = useMemo(
@@ -129,6 +149,8 @@ export default function App() {
   }
 
   const handleImportState = (imported) => {
+    setInitialId(null)
+    setSessionKey(key => key + 1)
     setUserState({
       ...getDefaultState(),
       ...imported,
@@ -141,7 +163,7 @@ export default function App() {
         <div className="top-bar-inner">
           <div>
             <h1 className="brand-title">高考数学</h1>
-            <div className="brand-subtitle">{activeTopic.badge}</div>
+            <div className="brand-subtitle">{activeTab === 'practice' ? '双问训练 · ' + TOPICS.length + ' 个专题' : activeTopic.badge}</div>
           </div>
           <button
             className="icon-btn"
@@ -153,7 +175,7 @@ export default function App() {
           </button>
         </div>
 
-        <nav className="topic-bar" aria-label="知识板块切换">
+        {activeTab !== 'practice' && <nav className="topic-bar" aria-label="知识板块切换">
           {TOPICS.map((t) => (
             <button
               key={t.id}
@@ -166,12 +188,30 @@ export default function App() {
               {t.name}
             </button>
           ))}
-        </nav>
+        </nav>}
       </header>
 
       <main className="main-content">
+        {saveFailed && <p className="bad-input" role="alert">浏览器未能保存进度，请在离开前导出备份。</p>}
+        <div hidden={activeTab !== 'practice'}>
+          <PracticeView
+            key={sessionKey}
+            initialId={initialId}
+            now={now}
+            records={userState.practice}
+            onSave={(id, record) => setUserState(prev => ({
+              ...prev, practice: { ...prev.practice, [id]: record },
+            }))}
+            onCards={q => {
+              setActiveTopicId(q.topicId)
+              handlePracticeCategoryCards(q.categoryId)
+            }}
+          />
+        </div>
         {activeTab === 'flashcards' && (
           <FlashcardView
+            key={activeTopicId + ':' + cardFilterCatId}
+            now={now}
             topicId={activeTopicId}
             allCards={allCards}
             userState={userState}
@@ -204,6 +244,13 @@ export default function App() {
 
         {activeTab === 'focus' && (
           <FocusView
+            now={now}
+            allCards={allCards}
+            onPractice={id => {
+              setInitialId(id)
+              setSessionKey(key => key + 1)
+              setActiveTab('practice')
+            }}
             topicId={activeTopicId}
             userState={userState}
             onGoToCategoryCards={handlePracticeCategoryCards}
@@ -217,7 +264,11 @@ export default function App() {
           <button
             key={id}
             className={`nav-item ${activeTab === id ? 'active' : ''}`}
-            onClick={() => setActiveTab(id)}
+            onClick={() => {
+                if (id !== activeTab) {
+                  setActiveTab(id)
+                }
+              }}
           >
             <Icon size={20} strokeWidth={activeTab === id ? 2.4 : 1.9} />
             <span>{label}</span>

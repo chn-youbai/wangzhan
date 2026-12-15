@@ -1,0 +1,22 @@
+.practice-intro { background: linear-gradient(120deg, #edf4ff, white); border-color: #d5e3fa; }
+.practice-intro h2 { font-size: 1.2rem; }
+.practice-intro .btn { flex-shrink: 0; }
+.practice-intro .progress-track { margin: 16px 0 8px; background: #dfe7f4; }
+.review-row, .pair-buttons, .practice-actions { display: flex; align-items: center; gap: 8px; }
+.review-row { width: 100%; justify-content: space-between; text-align: left; font-size: .91rem; border-top: 1px solid var(--border); margin-top: 12px; padding-top: 12px; }
+.review-row .section-desc { margin-top: 1px; font-size: .78rem; }
+.review-row button { flex-shrink: 0; }
+.pair-buttons button { background: var(--bg-subtle); border-radius: 10px; padding: 6px 10px; font-size: .82rem; min-width: 57px; }
+.pair-buttons button:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.pair-buttons small { display: block; color: var(--text-secondary); }
+.pair-buttons [data-state="已答对"] { background: var(--success-soft); color: #047857; }
+.pair-buttons [data-state="待重做"], .pair-buttons [data-state="到期"] { background: var(--warning-soft); color: #92400e; }
+.problem-stem { font-weight: 600; font-size: 1.05rem; line-height: 1.85; }
+.sub-question, .problem-stem { overflow-x: auto; }
+.sub-question { padding: 16px 0; margin-top: 12px; border-top: 1px solid var(--border); }
+.sub-question input { display: block; margin-top: 10px; font-size: 16px; }
+.solution { padding: 10px 0 0; font-size: .94rem; line-height: 1.9; }
+.practice-actions { margin-top: 16px; flex-wrap: wrap; }
+.practice-actions button { flex: auto; padding-inline: 10px; }
+.bad-input { color: var(--danger); font-size: .86rem; }
+.practice .callout-box { line-height: 1.8; }

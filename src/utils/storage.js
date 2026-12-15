@@ -17,8 +17,10 @@ export function loadUserState() {
 export function saveUserState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    return true
   } catch (e) {
     console.error('Failed to save state:', e)
+    return false
   }
 }
 
@@ -27,6 +29,7 @@ export function getDefaultState() {
     version: 1,
     updatedAt: new Date().toISOString(),
     // cardId -> { intervalDays, easeFactor, reps, nextReviewAt, lastResult }
+    practice: {},
     cardProgress: {},
     // categoryId -> { reactionNote, methodNote }
     categoryNotes: {},

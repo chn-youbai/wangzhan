@@ -13,8 +13,10 @@
   - `package.json`: 脚本包含 `dev` (`vite`)、`build` (`vite build`)、`preview` (`vite preview`)
   - `vite.config.js`: 已配置 `base: '/'`（适配根域名部署）
   - `index.html`: 入口 HTML（`<html lang="zh-CN">`）
-  - `src/App.jsx`: 顶部 14 板块切换 + 底部四视图导航
-  - `src/components/`: `FlashcardView.jsx`、`ClassifyView.jsx`、`ChecklistView.jsx`、`FocusView.jsx`、`BackupModal.jsx`、`MathText.jsx`
+  - `src/App.jsx`: 顶部 14 板块切换 + 底部五视图导航，默认进入实练
+  - `src/data/practice.js` 和 `src/utils/practice.js` 提供原创双问练习、数值核对与独立复习排期。上、中册按 2027 版、下册按 2026 版《经典重点册》印刷页标注相关考法。练习题和推导为新编内容，未收录扫描件。
+  - 实练以稳定题目 ID 写入 `userState.practice`。两问独立答对后按 1、3、7、14 天复习，错误、提示后答对或推导卡住则 10 分钟后到期。只核对数值，证明由学生对照。用 `npm test` 检查题库与排期。
+  - `src/components/`: `PracticeView.jsx`、`FlashcardView.jsx`、`ClassifyView.jsx`、`ChecklistView.jsx`、`FocusView.jsx`、`BackupModal.jsx`、`MathText.jsx`
   - `src/data/`: `knowledgeBase.js` 汇总 13 个独立数据模块（含 `vector.js`、`triangle.js` 等）与 `binomial`
   - `src/utils/storage.js`: `localStorage` 持久化、SM-2 间隔重复算法、JSON 导出
   - `src/index.css`: 移动端优先暖灰纸质风格样式
