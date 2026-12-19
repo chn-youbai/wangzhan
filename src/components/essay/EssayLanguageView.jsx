@@ -1,14 +1,23 @@
-import React, { useState } from 'react'
-import { Copy, Check, Bookmark, Plus } from 'lucide-react'
+import React, { useMemo, useState } from 'react'
+import { Copy, Check, Bookmark, Plus, Search, Sparkles } from 'lucide-react'
 import { LANGUAGE_BANK } from '../../data/essaySystem'
 import './essay.css'
 
 export default function EssayLanguageView({ essayState, onUpdateEssayState }) {
   const [copiedKey, setCopiedKey] = useState('')
+  const [dictQuery, setDictQuery] = useState('')
   const [customNote, setCustomNote] = useState('')
 
   const mastered = essayState.masteredPatterns || []
   const personalPhrases = essayState.personalPhrases || []
+
+  const filteredDict = useMemo(() => {
+    const q = dictQuery.trim().toLowerCase()
+    if (!q) return LANGUAGE_BANK.plainToElevated
+    return LANGUAGE_BANK.plainToElevated.filter((row) =>
+      [row.plain, row.scene, ...row.elevated].join(' ').toLowerCase().includes(q)
+    )
+  }, [dictQuery])
 
   const copyText = async (key, text) => {
     try {
@@ -38,9 +47,9 @@ export default function EssayLanguageView({ essayState, onUpdateEssayState }) {
   return (
     <div className="essay-stack">
       <section className="card essay-hero">
-        <h2 className="section-title">典雅语言锤炼 · 中性高级质感库</h2>
+        <h2 className="section-title">防词穷表达库 · 中性高级质感锤炼</h2>
         <p className="section-desc" style={{ marginBottom: 10 }}>
-          考场快速抓分核心：不拼极致文采，但追求“一眼高级、思辨克制、文风统一”。
+          专治“道理懂但憋不出词”：先查大白话平替词典，再用逻辑过渡句把段落咬合起来。
         </p>
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
           {LANGUAGE_BANK.rules.map((r, i) => (
@@ -49,11 +58,59 @@ export default function EssayLanguageView({ essayState, onUpdateEssayState }) {
         </ul>
       </section>
 
+      {/* Plain-to-Elevated Dictionary */}
+      <section className="card">
+        <div className="section-header" style={{ marginBottom: 8 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Sparkles size={17} color="var(--accent)" />
+            <h3 className="section-title">大白话 → 50–55 分高质感平替词典</h3>
+          </div>
+        </div>
+        <div style={{ position: 'relative', marginBottom: 12 }}>
+          <Search
+            size={15}
+            style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}
+          />
+          <input
+            className="input"
+            style={{ paddingLeft: 32 }}
+            placeholder="搜你想说的大白话，如：极端、既要又要、功利、表面、没主见..."
+            value={dictQuery}
+            onChange={(e) => setDictQuery(e.target.value)}
+          />
+        </div>
+        <div className="essay-stack">
+          {filteredDict.map((row) => (
+            <div className="essay-subcard" key={row.plain}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                <span className="badge badge-danger">❌ 想说：{row.plain}</span>
+                <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>{row.scene}</span>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {row.elevated.map((expr) => (
+                  <div key={expr} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span style={{ fontSize: '0.87rem', fontWeight: 600, color: 'var(--text-primary)' }}>✅ {expr}</span>
+                    <button
+                      className="essay-copy-btn"
+                      onClick={() => copyText(expr, expr)}
+                      style={{ flexShrink: 0 }}
+                    >
+                      {copiedKey === expr ? <Check size={12} /> : <Copy size={12} />}
+                      {copiedKey === expr ? '已复制' : '复制'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* High-frequency Sentence Patterns */}
       <section className="card">
         <div className="section-header">
           <div>
-            <h3 className="section-title">7 大高频思辨句式公式</h3>
+            <h3 className="section-title">7 大高频逻辑与思辨句式</h3>
             <p className="section-desc">已内化 {mastered.length} / {LANGUAGE_BANK.sentencePatterns.length} 个句式</p>
           </div>
         </div>
@@ -117,7 +174,7 @@ export default function EssayLanguageView({ essayState, onUpdateEssayState }) {
 
       {/* Polished Phrases */}
       <section className="card">
-        <h3 className="section-title" style={{ marginBottom: 8 }}>高质感思辨词组速查（随手替换大白话）</h3>
+        <h3 className="section-title" style={{ marginBottom: 8 }}>高质感思辨词组速查（点击即复制）</h3>
         <div className="essay-stack">
           {LANGUAGE_BANK.polishedPhrases.map((g) => (
             <div key={g.group}>
@@ -143,9 +200,9 @@ export default function EssayLanguageView({ essayState, onUpdateEssayState }) {
 
       {/* Personal Phrase Notebook */}
       <section className="card">
-        <h3 className="section-title">我的个人高频句式本</h3>
+        <h3 className="section-title">我的个人高频表达本</h3>
         <p className="section-desc" style={{ marginBottom: 10 }}>
-          考后复盘或 AI 对话里碰到特别顺手的句子，顺手存进这里（自动保存到本地并支持 JSON 备份）。
+          在 AI 对话里碰到特别顺手的高级替换词，随时存进这里（自动保存到本地并支持 JSON 备份）。
         </p>
         <form onSubmit={handleAddPhrase} style={{ display: 'flex', gap: 8 }}>
           <input

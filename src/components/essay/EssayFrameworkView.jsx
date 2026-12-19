@@ -26,12 +26,12 @@ export default function EssayFrameworkView() {
         <div className="section-header" style={{ marginBottom: 6 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <Layers size={18} color="var(--accent)" />
-            <h2 className="section-title">全文大骨架：引 — 议 — 提 — 联 — 结</h2>
+            <h2 className="section-title">广东逻辑式大骨架：引 — 议 — 提 — 推 — 结</h2>
           </div>
-          <span className="badge badge-accent">90% 预打磨调用</span>
+          <span className="badge badge-accent">4 套灵活骨架</span>
         </div>
         <p className="section-desc" style={{ marginBottom: 10 }}>
-          考场不是文学创作比赛，而是带着镣铐的逻辑呈现。把结构定死，把 80% 脑力留给审题扣题与第 3 段思辨。
+          广东卷反感死板八股排比，最吃自然推进的逻辑链。按题型从 4 套逻辑骨架中选 1 套，用过渡衔接句把段落咬合起来，彻底告别行文混乱。
         </p>
         {FRAMEWORK_SYSTEM.macroSkeleton.map((row) => (
           <div className="essay-skeleton-row" key={row.code}>
@@ -47,9 +47,9 @@ export default function EssayFrameworkView() {
         ))}
       </section>
 
-      {/* Two Modes */}
+      {/* Flexible Logical Modes */}
       <section className="card">
-        <h3 className="section-title" style={{ marginBottom: 8 }}>两种行文范式（底层内核完全相通）</h3>
+        <h3 className="section-title" style={{ marginBottom: 8 }}>4 套灵活逻辑式骨架 + 1 套极速兜底</h3>
         <div className="essay-seg-tabs">
           {FRAMEWORK_SYSTEM.modes.map((m) => (
             <button

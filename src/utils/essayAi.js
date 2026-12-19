@@ -1,75 +1,63 @@
 import { buildEssaySystemPrompt } from '../data/essaySystem.js'
 
-const AI_CONFIG_KEY = 'lisi_essay_ai_config_v1'
+const AI_CONFIG_KEY = 'lisi_essay_ai_config_v2'
 
-export const AI_PRESETS = [
-  {
-    id: 'edgeone',
-    label: '云端默认（EdgeOne 环境变量）',
-    mode: 'proxy',
-    baseUrl: '/api/essay-chat',
-    model: '云端配置',
-    hint: '无需在浏览器填 Key。只需在 EdgeOne Pages 控制台配置 AI_API_KEY（可选 AI_BASE_URL / AI_MODEL）。',
-  },
-  {
-    id: 'deepseek',
-    label: 'DeepSeek 官方（国内直连推荐）',
-    mode: 'direct',
-    baseUrl: 'https://api.deepseek.com/chat/completions',
-    model: 'deepseek-chat',
-    hint: '在 platform.deepseek.com 获取 API Key，性价比高、中文思辨能力强。',
-  },
-  {
-    id: 'siliconflow',
-    label: '硅基流动 SiliconFlow（国内直连）',
-    mode: 'direct',
-    baseUrl: 'https://api.siliconflow.cn/v1/chat/completions',
-    model: 'deepseek-ai/DeepSeek-V3',
-    hint: '在 cloud.siliconflow.cn 获取 API Key，支持多种开源/闭源大模型。',
-  },
-  {
-    id: 'zhipu',
-    label: '智谱 GLM（国内直连）',
-    mode: 'direct',
-    baseUrl: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
-    model: 'glm-4-flash',
-    hint: '在 open.bigmodel.cn 获取 API Key，glm-4-flash 响应快且额度宽松。',
-  },
+export const AI_PROVIDERS = [
   {
     id: 'gemini',
-    label: 'Google Gemini（OpenAI 兼容接口）',
-    mode: 'direct',
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    model: 'gemini-2.5-flash',
-    hint: '在 Google AI Studio 获取 API Key（需能访问 Google API 的网络环境）。',
+    label: 'Google Gemini',
+    shortLabel: 'Gemini',
+    defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    defaultModel: 'gemini-2.5-flash',
+    envKeyName: 'GEMINI_API_KEY',
+    hint: '默认主力。云端在 EdgeOne 配置 GEMINI_API_KEY 即可免填；也可在此填 Google AI Studio API Key 本地直连。',
   },
   {
-    id: 'custom',
-    label: '自定义 OpenAI 兼容接口',
-    mode: 'direct',
-    baseUrl: '',
-    model: '',
-    hint: '填入任意兼容 /v1/chat/completions 格式的接口地址、模型名与 API Key。',
+    id: 'openai',
+    label: 'OpenAI GPT',
+    shortLabel: 'GPT',
+    defaultBaseUrl: 'https://api.openai.com/v1/chat/completions',
+    defaultModel: 'gpt-4o-mini',
+    envKeyName: 'OPENAI_API_KEY',
+    hint: '可随时切换到 GPT 对比立意与表达。支持官方 OpenAI 或任意兼容中转地址（Base URL）。',
   },
 ]
 
 export function getDefaultAiConfig() {
   return {
-    presetId: 'edgeone',
-    mode: 'proxy',
-    baseUrl: '/api/essay-chat',
-    model: 'deepseek-chat',
-    apiKey: '',
+    activeProvider: 'gemini',
+    providers: {
+      gemini: {
+        mode: 'proxy',
+        baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+        model: 'gemini-2.5-flash',
+        apiKey: '',
+      },
+      openai: {
+        mode: 'proxy',
+        baseUrl: 'https://api.openai.com/v1/chat/completions',
+        model: 'gpt-4o-mini',
+        apiKey: '',
+      },
+    },
   }
 }
 
 export function loadAiConfig() {
+  const defaults = getDefaultAiConfig()
   try {
     const raw = localStorage.getItem(AI_CONFIG_KEY)
-    if (!raw) return getDefaultAiConfig()
-    return { ...getDefaultAiConfig(), ...JSON.parse(raw) }
+    if (!raw) return defaults
+    const parsed = JSON.parse(raw)
+    return {
+      activeProvider: parsed?.activeProvider === 'openai' ? 'openai' : 'gemini',
+      providers: {
+        gemini: { ...defaults.providers.gemini, ...(parsed?.providers?.gemini || {}) },
+        openai: { ...defaults.providers.openai, ...(parsed?.providers?.openai || {}) },
+      },
+    }
   } catch {
-    return getDefaultAiConfig()
+    return defaults
   }
 }
 
@@ -85,11 +73,25 @@ export function saveAiConfig(config) {
 export async function checkEdgeProxyStatus() {
   try {
     const res = await fetch('/api/essay-chat', { method: 'GET' })
-    if (!res.ok) return { available: false, configured: false }
+    if (!res.ok) {
+      return {
+        available: false,
+        gemini: { configured: false, model: null },
+        openai: { configured: false, model: null },
+      }
+    }
     const data = await res.json()
-    return { available: true, configured: Boolean(data?.configured), model: data?.model || null }
+    return {
+      available: true,
+      gemini: data?.gemini || { configured: false, model: null },
+      openai: data?.openai || { configured: false, model: null },
+    }
   } catch {
-    return { available: false, configured: false }
+    return {
+      available: false,
+      gemini: { configured: false, model: null },
+      openai: { configured: false, model: null },
+    }
   }
 }
 
@@ -101,40 +103,46 @@ export function normalizeChatEndpoint(url) {
   return clean
 }
 
-export async function requestEssayAi({ config, history, signal }) {
+export async function requestEssayAi({ config, history, coachMode = 'plan', signal }) {
+  const providerId = config.activeProvider === 'openai' ? 'openai' : 'gemini'
+  const pCfg = config.providers?.[providerId] || getDefaultAiConfig().providers[providerId]
+
   const messages = [
-    { role: 'system', content: buildEssaySystemPrompt() },
+    { role: 'system', content: buildEssaySystemPrompt(coachMode) },
     ...history.map((m) => ({ role: m.role, content: m.content })),
   ]
 
-  if (config.mode === 'proxy') {
+  if (pCfg.mode === 'proxy') {
     const res = await fetch('/api/essay-chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages, temperature: 0.7 }),
+      body: JSON.stringify({ provider: providerId, messages, temperature: 0.7 }),
       signal,
     })
     const data = await res.json().catch(() => null)
     if (!res.ok) {
-      throw new Error(data?.error || `云端接口不可用（HTTP ${res.status}），可点右上角「AI 设置」填入你自己的 API Key。`)
+      throw new Error(
+        data?.error ||
+          `云端 ${providerId === 'openai' ? 'GPT' : 'Gemini'} 接口暂不可用（HTTP ${res.status}），可点右上角「AI 设置」填入你自己的 API Key。`
+      )
     }
     if (!data?.content) throw new Error('云端返回内容为空，请重试。')
-    return { content: data.content, model: data.model || '云端模型' }
+    return { content: data.content, model: data.model || (providerId === 'openai' ? 'GPT' : 'Gemini') }
   }
 
-  const endpoint = normalizeChatEndpoint(config.baseUrl)
+  const endpoint = normalizeChatEndpoint(pCfg.baseUrl)
   if (!endpoint) throw new Error('请先在「AI 设置」中填写接口地址（Base URL）。')
-  if (!config.apiKey?.trim()) throw new Error('请先在「AI 设置」中填入 API Key（仅保存在当前浏览器本地）。')
-  if (!config.model?.trim()) throw new Error('请先在「AI 设置」中填写模型名称（Model）。')
+  if (!pCfg.apiKey?.trim()) throw new Error('请先在「AI 设置」中填入 API Key（仅保存在当前浏览器本地）。')
+  if (!pCfg.model?.trim()) throw new Error('请先在「AI 设置」中填写模型名称（Model）。')
 
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${config.apiKey.trim()}`,
+      Authorization: `Bearer ${pCfg.apiKey.trim()}`,
     },
     body: JSON.stringify({
-      model: config.model.trim(),
+      model: pCfg.model.trim(),
       messages: messages.slice(-24),
       temperature: 0.7,
       stream: false,
@@ -157,5 +165,5 @@ export async function requestEssayAi({ config, history, signal }) {
 
   const content = parsed?.choices?.[0]?.message?.content
   if (!content) throw new Error('模型未返回有效文本，请检查模型名称或稍后重试。')
-  return { content, model: parsed?.model || config.model.trim() }
+  return { content, model: parsed?.model || pCfg.model.trim() }
 }

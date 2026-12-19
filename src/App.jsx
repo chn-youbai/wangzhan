@@ -39,7 +39,7 @@ const ESSAY_TABS = [
   { id: 'essay-ideation', label: '立意', Icon: Compass },
   { id: 'essay-framework', label: '框架', Icon: LayoutList },
   { id: 'essay-materials', label: '素材', Icon: BookOpen },
-  { id: 'essay-language', label: '句式', Icon: Feather },
+  { id: 'essay-language', label: '表达', Icon: Feather },
 ]
 
 export default function App() {

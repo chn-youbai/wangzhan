@@ -3,8 +3,11 @@ import { Search, Star, Plus, Copy, Check, X } from 'lucide-react'
 import { UNIVERSAL_MATERIALS } from '../../data/essaySystem'
 import './essay.css'
 
+const TIER_FILTERS = ['全部', '零背诵·日常现象', '压舱石·只需记25字']
+
 export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
   const [query, setQuery] = useState('')
+  const [tierFilter, setTierFilter] = useState('全部')
   const [onlyFav, setOnlyFav] = useState(false)
   const [copiedId, setCopiedId] = useState('')
   const [showAdd, setShowAdd] = useState(false)
@@ -18,11 +21,12 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
     const q = query.trim().toLowerCase()
     return allMaterials.filter((m) => {
       if (onlyFav && !favorites.includes(m.id)) return false
+      if (tierFilter !== '全部' && m.tier !== tierFilter) return false
       if (!q) return true
-      const hay = [m.name, m.domain, m.coreFact, ...(m.themes || []), m.integrationDemo].join(' ').toLowerCase()
+      const hay = [m.name, m.tier, m.domain, m.coreFact, ...(m.themes || []), m.integrationDemo].join(' ').toLowerCase()
       return hay.includes(q)
     })
-  }, [allMaterials, query, onlyFav, favorites])
+  }, [allMaterials, query, tierFilter, onlyFav, favorites])
 
   const toggleFav = (id) => {
     const next = favorites.includes(id) ? favorites.filter((x) => x !== id) : [...favorites, id]
@@ -44,6 +48,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
     if (!form.name.trim() || !form.coreFact.trim()) return
     const item = {
       id: `mat-custom-${Date.now()}`,
+      tier: '自建素材',
       name: form.name.trim(),
       domain: form.domain.trim() || '自建素材',
       coreFact: form.coreFact.trim(),
@@ -64,9 +69,9 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
       <section className="card essay-hero">
         <div className="section-header" style={{ marginBottom: 6 }}>
           <div>
-            <h2 className="section-title">一材多用 · 8 大通用万能素材库</h2>
+            <h2 className="section-title">零背诵焦虑 · 轻素材调用库</h2>
             <p className="section-desc">
-              拒绝海量死记！吃透这 8 个高复用母体素材，掌握“25 字极简具象化 + 紧扣关键词分析”，以不变应万变。
+              广东逻辑式议论文不靠堆人物小传！优先调用你每天就在经历的 4 类日常公共现象，再配 6 个 25 字压舱石素材，足够覆盖全部考题。
             </p>
           </div>
           <button className="btn btn-secondary btn-sm" onClick={() => setShowAdd(true)}>
@@ -74,7 +79,19 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+        <div className="essay-seg-tabs" style={{ marginTop: 10, marginBottom: 8 }}>
+          {TIER_FILTERS.map((t) => (
+            <button
+              key={t}
+              className={`essay-seg-btn ${tierFilter === t ? 'active' : ''}`}
+              onClick={() => setTierFilter(t)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flex: '1 1 200px' }}>
             <Search
               size={15}
@@ -83,7 +100,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
             <input
               className="input"
               style={{ paddingLeft: 32 }}
-              placeholder="搜主题或人物，如：创新、快与慢、AI、规则..."
+              placeholder="搜主题或现象，如：AI、短视频、规则、创新、快与慢..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -99,7 +116,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
 
       {filtered.length === 0 ? (
         <section className="card" style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
-          没有找到匹配的素材，试试换个主题词或取消“只看收藏”。
+          没有找到匹配的素材，试试换个主题词或切回“全部”。
         </section>
       ) : (
         filtered.map((m) => {
@@ -108,11 +125,15 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
             <section className="card" key={m.id}>
               <div className="section-header" style={{ marginBottom: 6 }}>
                 <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 3 }}>
+                    <span className={`badge ${m.tier === '零背诵·日常现象' ? 'badge-success' : 'badge-accent'}`}>
+                      {m.tier || '素材'}
+                    </span>
+                    <span className="section-desc" style={{ margin: 0 }}>{m.domain}</span>
+                  </div>
                   <h3 className="section-title" style={{ fontSize: '0.96rem' }}>
                     {m.name}
-                    {m.isCustom && <span className="badge badge-accent" style={{ marginLeft: 6 }}>自建</span>}
                   </h3>
-                  <div className="section-desc">{m.domain}</div>
                 </div>
                 <div style={{ display: 'flex', gap: 6 }}>
                   <button
@@ -171,7 +192,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
               <input
                 className="input"
                 required
-                placeholder="例如：南仁东与“中国天眼”"
+                placeholder="例如：开源社区协作 / 某次社会热点"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 style={{ marginBottom: 10 }}
@@ -198,7 +219,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
               <textarea
                 className="textarea"
                 rows={2}
-                placeholder="正因他们……所以才……"
+                placeholder="正因……所以才……"
                 value={form.integrationDemo}
                 onChange={(e) => setForm({ ...form, integrationDemo: e.target.value })}
                 style={{ marginBottom: 14 }}

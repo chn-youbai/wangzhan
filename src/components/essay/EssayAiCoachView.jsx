@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { QUICK_PRACTICE_PROMPTS } from '../../data/essaySystem'
 import {
-  AI_PRESETS,
+  AI_PROVIDERS,
   checkEdgeProxyStatus,
   loadAiConfig,
   requestEssayAi,
@@ -21,10 +21,10 @@ import {
 import './essay.css'
 
 const FOLLOWUP_CHIPS = [
-  '按这套方案直接展开成一篇 850 字完整考场示范文，并标注「引议提联结」',
-  '把框架改写成「逻辑式范式（诚然—但是—须知—主张）」',
+  '按这套方案展开成一篇 850 字完整广东逻辑式示范文',
+  '把段与段之间的过渡衔接再写顺一点，避免行文跳跃',
   '第 3 段思辨再挖深一层（加入过度分析或反面假设）',
-  '换一个更高级、更有张力的立意角度重新构思',
+  '我词穷了：把这篇里最关键的 5 个表达再升级得更有思辨质感',
 ]
 
 function renderInlineBold(text) {
@@ -90,14 +90,20 @@ function createEmptySession() {
 export default function EssayAiCoachView({ essayState, onUpdateEssayState, draftPrompt, onConsumeDraft }) {
   const sessions = essayState.sessions || []
   const [activeSessionId, setActiveSessionId] = useState(() => sessions[0]?.id || null)
+  const [coachMode, setCoachMode] = useState('plan') // 'plan' | 'coach'
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [copiedIdx, setCopiedIdx] = useState(-1)
   const [showSettings, setShowSettings] = useState(false)
+  const [settingsTab, setSettingsTab] = useState('gemini')
 
   const [aiConfig, setAiConfig] = useState(() => loadAiConfig())
-  const [proxyStatus, setProxyStatus] = useState({ checked: false, configured: false, model: null })
+  const [proxyStatus, setProxyStatus] = useState({
+    checked: false,
+    gemini: { configured: false, model: null },
+    openai: { configured: false, model: null },
+  })
   const abortRef = useRef(null)
   const bottomRef = useRef(null)
 
@@ -120,6 +126,15 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
 
   const activeSession = sessions.find((s) => s.id === activeSessionId) || null
   const messages = activeSession?.messages || []
+  const activeProviderId = aiConfig.activeProvider === 'openai' ? 'openai' : 'gemini'
+  const activeProviderCfg = aiConfig.providers[activeProviderId]
+
+  const switchProvider = (providerId) => {
+    const next = { ...aiConfig, activeProvider: providerId }
+    setAiConfig(next)
+    saveAiConfig(next)
+    setError('')
+  }
 
   const upsertSession = (session) => {
     const exists = sessions.some((s) => s.id === session.id)
@@ -168,6 +183,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
       const res = await requestEssayAi({
         config: aiConfig,
         history: nextMessages,
+        coachMode,
         signal: controller.signal,
       })
       const assistantMsg = {
@@ -202,15 +218,16 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
     }
   }
 
-  const handlePresetChange = (presetId) => {
-    const preset = AI_PRESETS.find((p) => p.id === presetId)
-    if (!preset) return
+  const updateProviderField = (providerId, patch) => {
     setAiConfig((prev) => ({
       ...prev,
-      presetId: preset.id,
-      mode: preset.mode,
-      baseUrl: preset.mode === 'proxy' ? '/api/essay-chat' : (preset.baseUrl || prev.baseUrl),
-      model: preset.mode === 'proxy' ? prev.model : (preset.model || prev.model),
+      providers: {
+        ...prev.providers,
+        [providerId]: {
+          ...prev.providers[providerId],
+          ...patch,
+        },
+      },
     }))
   }
 
@@ -221,17 +238,21 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
     setError('')
   }
 
+  const activeProxy = proxyStatus[activeProviderId] || { configured: false, model: null }
   const isReady =
-    aiConfig.mode === 'proxy'
-      ? proxyStatus.configured
-      : Boolean(aiConfig.apiKey?.trim() && aiConfig.baseUrl?.trim())
+    activeProviderCfg.mode === 'proxy'
+      ? activeProxy.configured
+      : Boolean(activeProviderCfg.apiKey?.trim() && activeProviderCfg.baseUrl?.trim())
 
   const statusLabel =
-    aiConfig.mode === 'proxy'
-      ? proxyStatus.configured
-        ? `云端默认已就绪 (${proxyStatus.model || 'EdgeOne'})`
-        : '云端未配置 Key（点右侧设置）'
-      : `本地直连 · ${aiConfig.model || '未填模型'}`
+    activeProviderCfg.mode === 'proxy'
+      ? activeProxy.configured
+        ? `云端已就绪 · ${activeProxy.model}`
+        : `云端未配 ${activeProviderId === 'openai' ? 'OPENAI_API_KEY' : 'GEMINI_API_KEY'}（可点设置填本地 Key）`
+      : `本地直连 · ${activeProviderCfg.model || '未填模型'}`
+
+  const settingsProviderMeta = AI_PROVIDERS.find((p) => p.id === settingsTab) || AI_PROVIDERS[0]
+  const settingsProviderCfg = aiConfig.providers[settingsTab]
 
   return (
     <div className="ai-chat-shell">
@@ -240,7 +261,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         <div className="ai-status-bar">
           <div>
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <Sparkles size={17} color="var(--accent)" /> AI 议论文实战教练
+              <Sparkles size={17} color="var(--accent)" /> AI 广东议论文实战
             </h2>
             <p className="section-desc" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span
@@ -250,14 +271,58 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
               <span>{statusLabel}</span>
             </p>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+            <div className="subject-switch" role="tablist" aria-label="选择 AI 模型">
+              {AI_PROVIDERS.map((p) => (
+                <button
+                  key={p.id}
+                  role="tab"
+                  aria-selected={activeProviderId === p.id}
+                  className={`subject-pill ${activeProviderId === p.id ? 'active' : ''}`}
+                  onClick={() => switchProvider(p.id)}
+                >
+                  {p.shortLabel}
+                </button>
+              ))}
+            </div>
             <button className="icon-btn" onClick={handleNewSession}>
-              <Plus size={14} /> 新题目
+              <Plus size={14} /> 新题
             </button>
-            <button className="icon-btn" onClick={() => setShowSettings(true)}>
-              <Settings size={14} /> AI 设置
+            <button
+              className="icon-btn"
+              onClick={() => {
+                setSettingsTab(activeProviderId)
+                setShowSettings(true)
+              }}
+            >
+              <Settings size={14} /> 设置
             </button>
           </div>
+        </div>
+
+        {/* Dual Interaction Mode Switch */}
+        <div className="essay-seg-tabs" style={{ marginTop: 10, marginBottom: 0 }}>
+          <button
+            className={`essay-seg-btn ${coachMode === 'plan' ? 'active' : ''}`}
+            onClick={() => setCoachMode('plan')}
+          >
+            直接出 50–55 分全套方案
+          </button>
+          <button
+            className={`essay-seg-btn ${coachMode === 'coach' ? 'active' : ''}`}
+            onClick={() => setCoachMode('coach')}
+          >
+            陪练引导 / 逐句改稿升格
+          </button>
+          <button
+            className="essay-seg-btn"
+            onClick={() => {
+              setCoachMode('coach')
+              setInput('我有点词穷，我想表达的意思是：【在这里写你的大白话】，请给我 3 种符合我体系的中性高级思辨表达并造句：')
+            }}
+          >
+            词穷急救 · 大白话升格
+          </button>
         </div>
 
         {sessions.length > 0 && (
@@ -292,9 +357,13 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
       {/* Empty Welcome / Quick Prompts */}
       {messages.length === 0 ? (
         <section className="card">
-          <h3 className="section-title" style={{ marginBottom: 4 }}>发一道作文题，立刻按你的 50–55 分体系拆解</h3>
+          <h3 className="section-title" style={{ marginBottom: 4 }}>
+            {coachMode === 'plan'
+              ? '发一道作文题，直接产出广东逻辑式 50–55 分方案 + 防词穷表达包'
+              : '陪练/改稿模式：发题目一起破题，或发你的段落我来捋顺逻辑并升格表达'}
+          </h3>
           <p className="section-desc" style={{ marginBottom: 12 }}>
-            AI 已内置你的「真问题张力 + 引议提联结 + 议联议结微引擎 + 8 大万能素材 + 典雅句式库」。你可以直接粘贴任何真题，也可以点下方模拟题马上试跑：
+            支持在 <strong>Gemini</strong> 与 <strong>GPT</strong> 间随时切换。可直接粘贴任意真题，或点下方广东/全国模拟题试跑：
           </p>
           <div className="essay-grid-2">
             {QUICK_PRACTICE_PROMPTS.map((q) => (
@@ -320,7 +389,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
             ) : (
               <div className="ai-bubble assistant" key={idx}>
                 <div className="ai-bubble-head">
-                  <span>实战教练 · {m.model || '体系输出'}</span>
+                  <span>实战教练 · {m.model || activeProviderId}</span>
                   <button className="essay-copy-btn" onClick={() => handleCopy(idx, m.content)}>
                     {copiedIdx === idx ? <Check size={12} /> : <Copy size={12} />}
                     {copiedIdx === idx ? '已复制' : '复制全文'}
@@ -345,7 +414,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
           )}
           {loading && (
             <div className="ai-bubble assistant" style={{ color: 'var(--text-muted)' }}>
-              正在结合你的「理性思辨框架机器」构思 50–55 分实战方案…
+              正在用 {activeProviderId === 'openai' ? 'GPT' : 'Gemini'} 结合你的广东逻辑式体系思考中…
             </div>
           )}
           <div ref={bottomRef} />
@@ -356,7 +425,13 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         <div className="callout-box callout-trap" role="alert">
           <strong>调用提示：</strong>{error}
           <div style={{ marginTop: 6 }}>
-            <button className="btn btn-secondary btn-sm" onClick={() => setShowSettings(true)}>
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setSettingsTab(activeProviderId)
+                setShowSettings(true)
+              }}
+            >
               打开 AI 设置
             </button>
           </div>
@@ -372,7 +447,11 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         }}
       >
         <textarea
-          placeholder="粘贴作文题材料，或发一段你写的开头/分论点让我按 50–55 分标准逐句修改…（Enter 发送，Shift+Enter 换行）"
+          placeholder={
+            coachMode === 'plan'
+              ? '粘贴作文题材料，立即生成 50–55 分逻辑式框架 + 轻素材切入 + 专属高质感词汇包…（Enter 发送）'
+              : '粘贴作文题开始陪练，或发一段你自己写的开头/议论段让我按 50–55 分标准捋顺逻辑、替换大白话…'
+          }
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => {
@@ -384,7 +463,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         />
         <div className="ai-composer-foot">
           <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-            支持多轮追问、换立意、写 850 字范文、批改草稿
+            当前：{activeProviderId === 'openai' ? 'GPT' : 'Gemini'} · {coachMode === 'plan' ? '直接出方案' : '陪练改稿'}
           </span>
           {loading ? (
             <button
@@ -407,44 +486,55 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         <div className="modal-backdrop" onClick={() => setShowSettings(false)}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
             <div className="section-header">
-              <h3 className="section-title">AI 实战接口设置</h3>
+              <h3 className="section-title">Gemini / GPT 接口设置</h3>
               <button className="icon-btn" onClick={() => setShowSettings(false)}><X size={15} /></button>
             </div>
+            <div className="essay-seg-tabs">
+              {AI_PROVIDERS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`essay-seg-btn ${settingsTab === p.id ? 'active' : ''}`}
+                  onClick={() => setSettingsTab(p.id)}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
             <form onSubmit={handleSaveSettings}>
-              <label className="field-label">接入方式 / 模型预设</label>
+              <div className="callout-box callout-note" style={{ marginBottom: 12, fontSize: '0.8rem' }}>
+                {settingsProviderMeta.hint}
+              </div>
+
+              <label className="field-label">连接方式</label>
               <select
                 className="input"
                 style={{ marginBottom: 10 }}
-                value={aiConfig.presetId}
-                onChange={(e) => handlePresetChange(e.target.value)}
+                value={settingsProviderCfg.mode}
+                onChange={(e) => updateProviderField(settingsTab, { mode: e.target.value })}
               >
-                {AI_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.label}</option>
-                ))}
+                <option value="proxy">云端默认（EdgeOne 环境变量 {settingsProviderMeta.envKeyName}）</option>
+                <option value="direct">浏览器本地直连（填自己的 API Key）</option>
               </select>
 
-              <div className="callout-box callout-note" style={{ marginBottom: 12, fontSize: '0.8rem' }}>
-                {AI_PRESETS.find((p) => p.id === aiConfig.presetId)?.hint}
-              </div>
-
-              {aiConfig.mode === 'direct' && (
+              {settingsProviderCfg.mode === 'direct' && (
                 <>
-                  <label className="field-label">接口地址（Base URL）</label>
+                  <label className="field-label">接口地址（Base URL，支持官方或兼容中转）</label>
                   <input
                     className="input"
                     required
-                    placeholder="https://api.deepseek.com/chat/completions"
-                    value={aiConfig.baseUrl}
-                    onChange={(e) => setAiConfig({ ...aiConfig, baseUrl: e.target.value })}
+                    placeholder={settingsProviderMeta.defaultBaseUrl}
+                    value={settingsProviderCfg.baseUrl}
+                    onChange={(e) => updateProviderField(settingsTab, { baseUrl: e.target.value })}
                     style={{ marginBottom: 10 }}
                   />
                   <label className="field-label">模型名称（Model）</label>
                   <input
                     className="input"
                     required
-                    placeholder="deepseek-chat"
-                    value={aiConfig.model}
-                    onChange={(e) => setAiConfig({ ...aiConfig, model: e.target.value })}
+                    placeholder={settingsProviderMeta.defaultModel}
+                    value={settingsProviderCfg.model}
+                    onChange={(e) => updateProviderField(settingsTab, { model: e.target.value })}
                     style={{ marginBottom: 10 }}
                   />
                   <label className="field-label">API Key（仅存在当前浏览器，不会随学习记录导出）</label>
@@ -452,9 +542,9 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
                     className="input"
                     type="password"
                     required
-                    placeholder="sk-..."
-                    value={aiConfig.apiKey}
-                    onChange={(e) => setAiConfig({ ...aiConfig, apiKey: e.target.value })}
+                    placeholder="填入对应平台的 API Key"
+                    value={settingsProviderCfg.apiKey}
+                    onChange={(e) => updateProviderField(settingsTab, { apiKey: e.target.value })}
                     style={{ marginBottom: 14 }}
                   />
                 </>
