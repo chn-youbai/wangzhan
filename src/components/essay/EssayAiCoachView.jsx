@@ -10,7 +10,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import { QUICK_PRACTICE_PROMPTS } from '../../data/essaySystem'
+import { QUICK_PRACTICE_PROMPTS, buildEssaySystemPrompt } from '../../data/essaySystem'
 import {
   AI_PROVIDERS,
   checkEdgeProxyStatus,
@@ -95,6 +95,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [copiedIdx, setCopiedIdx] = useState(-1)
+  const [promptCopied, setPromptCopied] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [settingsTab, setSettingsTab] = useState('gemini')
 
@@ -215,6 +216,20 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
       setTimeout(() => setCopiedIdx(-1), 1400)
     } catch {
       // ignore clipboard errors
+    }
+  }
+
+  const handleCopyFullPrompt = async () => {
+    const topicText = input.trim()
+    const full = `${buildEssaySystemPrompt(coachMode)}\n\n---\n\n【我的作文题目 / 练习内容】\n${
+      topicText || '（请在这里粘贴你的作文题材料或你写的段落）'
+    }`
+    try {
+      await navigator.clipboard.writeText(full)
+      setPromptCopied(true)
+      setTimeout(() => setPromptCopied(false), 2000)
+    } catch {
+      setError('浏览器限制了自动复制，请手动全选复制或换个浏览器重试。')
     }
   }
 
@@ -371,7 +386,14 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
                 key={q.title}
                 className="essay-subcard"
                 style={{ textAlign: 'left' }}
-                onClick={() => handleSend(q.prompt)}
+                onClick={() => {
+                  if (isReady) {
+                    handleSend(q.prompt)
+                  } else {
+                    setInput(q.prompt)
+                    setError('')
+                  }
+                }}
               >
                 <h4>{q.title}</h4>
                 <p>{q.prompt.slice(0, 68)}…</p>
@@ -438,6 +460,15 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         </div>
       )}
 
+      {!isReady && (
+        <div className="callout-box callout-action">
+          <strong>不会接 API？完全没关系，可以直接免配置使用：</strong>
+          <div style={{ marginTop: 4, fontSize: '0.84rem' }}>
+            在下方输入作文题（或点上面的模拟题），点击 <strong>「免配置：复制专属指令」</strong>，然后直接粘贴到你平时用的 <strong>Gemini / ChatGPT / 豆包 / DeepSeek / Kimi</strong> 聊天框里发送，就能按这套 50–55 分体系和它多轮实战。
+          </div>
+        </div>
+      )}
+
       {/* Composer */}
       <form
         className="ai-composer"
@@ -449,7 +480,7 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
         <textarea
           placeholder={
             coachMode === 'plan'
-              ? '粘贴作文题材料，立即生成 50–55 分逻辑式框架 + 轻素材切入 + 专属高质感词汇包…（Enter 发送）'
+              ? '粘贴作文题材料，可点「免配置：复制专属指令」去任何 AI 用，或配好 Key 后点「发送实战」…'
               : '粘贴作文题开始陪练，或发一段你自己写的开头/议论段让我按 50–55 分标准捋顺逻辑、替换大白话…'
           }
           value={input}
@@ -465,19 +496,29 @@ export default function EssayAiCoachView({ essayState, onUpdateEssayState, draft
           <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
             当前：{activeProviderId === 'openai' ? 'GPT' : 'Gemini'} · {coachMode === 'plan' ? '直接出方案' : '陪练改稿'}
           </span>
-          {loading ? (
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              onClick={() => abortRef.current?.abort()}
+              onClick={handleCopyFullPrompt}
             >
-              <Square size={13} /> 停止生成
+              {promptCopied ? <Check size={14} /> : <Copy size={14} />}
+              {promptCopied ? '已复制，去粘贴吧' : '免配置：复制专属指令'}
             </button>
-          ) : (
-            <button type="submit" className="btn btn-primary btn-sm" disabled={!input.trim()}>
-              <Send size={14} /> 发送实战
-            </button>
-          )}
+            {loading ? (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => abortRef.current?.abort()}
+              >
+                <Square size={13} /> 停止生成
+              </button>
+            ) : (
+              <button type="submit" className="btn btn-primary btn-sm" disabled={!input.trim()}>
+                <Send size={14} /> 发送实战
+              </button>
+            )}
+          </div>
         </div>
       </form>
 
