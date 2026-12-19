@@ -1,6 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import PracticeView from './components/PracticeView'
-import { PenLine, Layers, FolderKanban, ClipboardCheck, Target, DatabaseBackup } from 'lucide-react'
+import {
+  PenLine,
+  Layers,
+  FolderKanban,
+  ClipboardCheck,
+  Target,
+  DatabaseBackup,
+  Compass,
+  BookOpen,
+  Feather,
+  Sparkles,
+  LayoutList,
+} from 'lucide-react'
 import { TOPICS, INITIAL_FLASHCARDS } from './data/knowledgeBase'
 import { loadUserState, saveUserState, scheduleNextCard, getDefaultState } from './utils/storage'
 import FlashcardView from './components/FlashcardView'
@@ -8,8 +20,13 @@ import ClassifyView from './components/ClassifyView'
 import ChecklistView from './components/ChecklistView'
 import FocusView from './components/FocusView'
 import BackupModal from './components/BackupModal'
+import EssayIdeationView from './components/essay/EssayIdeationView'
+import EssayFrameworkView from './components/essay/EssayFrameworkView'
+import EssayMaterialsView from './components/essay/EssayMaterialsView'
+import EssayLanguageView from './components/essay/EssayLanguageView'
+import EssayAiCoachView from './components/essay/EssayAiCoachView'
 
-const TABS = [
+const MATH_TABS = [
   { id: 'practice', label: '实练', Icon: PenLine },
   { id: 'flashcards', label: '刷卡', Icon: Layers },
   { id: 'classify', label: '归类', Icon: FolderKanban },
@@ -17,10 +34,21 @@ const TABS = [
   { id: 'focus', label: '攻克', Icon: Target },
 ]
 
+const ESSAY_TABS = [
+  { id: 'essay-ai', label: 'AI实战', Icon: Sparkles },
+  { id: 'essay-ideation', label: '立意', Icon: Compass },
+  { id: 'essay-framework', label: '框架', Icon: LayoutList },
+  { id: 'essay-materials', label: '素材', Icon: BookOpen },
+  { id: 'essay-language', label: '句式', Icon: Feather },
+]
+
 export default function App() {
   const [userState, setUserState] = useState(() => loadUserState())
+  const [subject, setSubject] = useState('math')
   const [activeTopicId, setActiveTopicId] = useState(TOPICS[0].id)
   const [activeTab, setActiveTab] = useState('practice')
+  const [activeEssayTab, setActiveEssayTab] = useState('essay-ai')
+  const [essayDraftPrompt, setEssayDraftPrompt] = useState('')
   const [initialId, setInitialId] = useState(null)
   const [sessionKey, setSessionKey] = useState(0)
   const [saveFailed, setSaveFailed] = useState(false)
@@ -37,8 +65,10 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.querySelector('.topic-chip.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [activeTopicId, activeTab])
+    if (subject === 'math') {
+      document.querySelector('.topic-chip.active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  }, [subject, activeTopicId, activeTab, activeEssayTab])
   const [cardFilterCatId, setCardFilterCatId] = useState(null)
   const [showBackupModal, setShowBackupModal] = useState(false)
 
@@ -148,34 +178,77 @@ export default function App() {
     setActiveTab('flashcards')
   }
 
+  const handleUpdateEssayState = (patch) => {
+    setUserState((prev) => ({
+      ...prev,
+      essay: {
+        ...getDefaultState().essay,
+        ...(prev.essay || {}),
+        ...patch,
+      },
+    }))
+  }
+
   const handleImportState = (imported) => {
     setInitialId(null)
     setSessionKey(key => key + 1)
+    const defaults = getDefaultState()
     setUserState({
-      ...getDefaultState(),
+      ...defaults,
       ...imported,
+      essay: {
+        ...defaults.essay,
+        ...(imported?.essay && typeof imported.essay === 'object' ? imported.essay : {}),
+      },
     })
   }
+
+  const currentNavTabs = subject === 'math' ? MATH_TABS : ESSAY_TABS
+  const currentTabId = subject === 'math' ? activeTab : activeEssayTab
 
   return (
     <div className="app-shell">
       <header className="top-bar">
         <div className="top-bar-inner">
           <div>
-            <h1 className="brand-title">高考数学</h1>
-            <div className="brand-subtitle">{activeTab === 'practice' ? '双问训练 · ' + TOPICS.length + ' 个专题' : activeTopic.badge}</div>
+            <h1 className="brand-title">{subject === 'math' ? '高考数学' : '议论文体系'}</h1>
+            <div className="brand-subtitle">
+              {subject === 'math'
+                ? (activeTab === 'practice' ? '双问训练 · ' + TOPICS.length + ' 个专题' : activeTopic.badge)
+                : '理性思辨 · 50–55 分考场框架机器'}
+            </div>
           </div>
-          <button
-            className="icon-btn"
-            onClick={() => setShowBackupModal(true)}
-            title="数据备份与同步"
-          >
-            <DatabaseBackup size={16} />
-            <span>备份</span>
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div className="subject-switch" role="tablist" aria-label="学科切换">
+              <button
+                role="tab"
+                aria-selected={subject === 'math'}
+                className={`subject-pill ${subject === 'math' ? 'active' : ''}`}
+                onClick={() => setSubject('math')}
+              >
+                数学
+              </button>
+              <button
+                role="tab"
+                aria-selected={subject === 'essay'}
+                className={`subject-pill ${subject === 'essay' ? 'active' : ''}`}
+                onClick={() => setSubject('essay')}
+              >
+                作文
+              </button>
+            </div>
+            <button
+              className="icon-btn"
+              onClick={() => setShowBackupModal(true)}
+              title="数据备份与同步"
+            >
+              <DatabaseBackup size={16} />
+              <span>备份</span>
+            </button>
+          </div>
         </div>
 
-        {activeTab !== 'practice' && <nav className="topic-bar" aria-label="知识板块切换">
+        {subject === 'math' && activeTab !== 'practice' && <nav className="topic-bar" aria-label="知识板块切换">
           {TOPICS.map((t) => (
             <button
               key={t.id}
@@ -193,7 +266,9 @@ export default function App() {
 
       <main className="main-content">
         {saveFailed && <p className="bad-input" role="alert">浏览器未能保存进度，请在离开前导出备份。</p>}
-        <div hidden={activeTab !== 'practice'}>
+
+        {/* Math Views */}
+        <div hidden={subject !== 'math' || activeTab !== 'practice'}>
           <PracticeView
             key={sessionKey}
             initialId={initialId}
@@ -208,7 +283,7 @@ export default function App() {
             }}
           />
         </div>
-        {activeTab === 'flashcards' && (
+        {subject === 'math' && activeTab === 'flashcards' && (
           <FlashcardView
             key={activeTopicId + ':' + cardFilterCatId}
             now={now}
@@ -223,7 +298,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'classify' && (
+        {subject === 'math' && activeTab === 'classify' && (
           <ClassifyView
             topicId={activeTopicId}
             userState={userState}
@@ -234,7 +309,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'checklist' && (
+        {subject === 'math' && activeTab === 'checklist' && (
           <ChecklistView
             topicId={activeTopicId}
             userState={userState}
@@ -242,7 +317,7 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'focus' && (
+        {subject === 'math' && activeTab === 'focus' && (
           <FocusView
             now={now}
             allCards={allCards}
@@ -257,20 +332,59 @@ export default function App() {
             onClearErrorLogs={handleClearErrorLogs}
           />
         )}
+
+        {/* Essay Views */}
+        <div hidden={subject !== 'essay' || activeEssayTab !== 'essay-ai'}>
+          <EssayAiCoachView
+            essayState={userState.essay || getDefaultState().essay}
+            onUpdateEssayState={handleUpdateEssayState}
+            draftPrompt={essayDraftPrompt}
+            onConsumeDraft={() => setEssayDraftPrompt('')}
+          />
+        </div>
+
+        {subject === 'essay' && activeEssayTab === 'essay-ideation' && (
+          <EssayIdeationView
+            onSendToAi={(draft) => {
+              setEssayDraftPrompt(draft)
+              setActiveEssayTab('essay-ai')
+            }}
+          />
+        )}
+
+        {subject === 'essay' && activeEssayTab === 'essay-framework' && (
+          <EssayFrameworkView />
+        )}
+
+        {subject === 'essay' && activeEssayTab === 'essay-materials' && (
+          <EssayMaterialsView
+            essayState={userState.essay || getDefaultState().essay}
+            onUpdateEssayState={handleUpdateEssayState}
+          />
+        )}
+
+        {subject === 'essay' && activeEssayTab === 'essay-language' && (
+          <EssayLanguageView
+            essayState={userState.essay || getDefaultState().essay}
+            onUpdateEssayState={handleUpdateEssayState}
+          />
+        )}
       </main>
 
       <nav className="bottom-nav" aria-label="功能导航">
-        {TABS.map(({ id, label, Icon }) => (
+        {currentNavTabs.map(({ id, label, Icon }) => (
           <button
             key={id}
-            className={`nav-item ${activeTab === id ? 'active' : ''}`}
+            className={`nav-item ${currentTabId === id ? 'active' : ''}`}
             onClick={() => {
-                if (id !== activeTab) {
-                  setActiveTab(id)
-                }
-              }}
+              if (subject === 'math') {
+                if (id !== activeTab) setActiveTab(id)
+              } else {
+                if (id !== activeEssayTab) setActiveEssayTab(id)
+              }
+            }}
           >
-            <Icon size={20} strokeWidth={activeTab === id ? 2.4 : 1.9} />
+            <Icon size={20} strokeWidth={currentTabId === id ? 2.4 : 1.9} />
             <span>{label}</span>
           </button>
         ))}

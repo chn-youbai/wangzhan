@@ -5,9 +5,14 @@ export function loadUserState() {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return getDefaultState()
     const parsed = JSON.parse(raw)
+    const defaults = getDefaultState()
     return {
-      ...getDefaultState(),
+      ...defaults,
       ...parsed,
+      essay: {
+        ...defaults.essay,
+        ...(parsed?.essay && typeof parsed.essay === 'object' ? parsed.essay : {}),
+      },
     }
   } catch {
     return getDefaultState()
@@ -43,6 +48,14 @@ export function getDefaultState() {
     checklistStatus: {},
     // error log entries: [{ id, topicId, categoryId, tag, note, createdAt }]
     errorLogs: [],
+    // argumentative essay system state
+    essay: {
+      favoriteMaterials: [],
+      customMaterials: [],
+      masteredPatterns: [],
+      personalPhrases: [],
+      sessions: [],
+    },
   }
 }
 
