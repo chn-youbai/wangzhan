@@ -3,7 +3,8 @@ import { Search, Star, Plus, Copy, Check, X } from 'lucide-react'
 import { UNIVERSAL_MATERIALS } from '../../data/essaySystem'
 import './essay.css'
 
-const TIER_FILTERS = ['全部', '零背诵·日常现象', '压舱石·只需记25字']
+const CORE = new Set('paoding miao zhu cao zou you zhong shi lu du exam news'.split(' ').map(id => 'mat-' + id))
+const TIER_FILTERS = ['全部', '优先掌握', '经典文本', '情境推演', '零背诵·日常现象', '压舱石·只需记25字']
 
 export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
   const [query, setQuery] = useState('')
@@ -21,10 +22,10 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
     const q = query.trim().toLowerCase()
     return allMaterials.filter((m) => {
       if (onlyFav && !favorites.includes(m.id)) return false
-      if (tierFilter !== '全部' && m.tier !== tierFilter) return false
+      if (tierFilter === '优先掌握' ? !CORE.has(m.id) : tierFilter !== '全部' && m.tier !== tierFilter) return false
       if (!q) return true
-      const hay = [m.name, m.tier, m.domain, m.coreFact, ...(m.themes || []), m.integrationDemo].join(' ').toLowerCase()
-      return hay.includes(q)
+      const hay = [m.name, m.tier, m.domain, m.coreFact, m.transfer, m.limit, ...(m.themes || []), m.integrationDemo].join(' ').toLowerCase()
+      return q.split(/[，、。\s,]+/).filter(Boolean).every(word => hay.includes(word))
     })
   }, [allMaterials, query, tierFilter, onlyFav, favorites])
 
@@ -71,7 +72,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
           <div>
             <h2 className="section-title">零背诵焦虑 · 轻素材调用库</h2>
             <p className="section-desc">
-              广东逻辑式议论文不靠堆人物小传！优先调用你每天就在经历的 4 类日常公共现象，再配 6 个 25 字压舱石素材，足够覆盖全部考题。
+              内置 {UNIVERSAL_MATERIALS.length} 条素材。先练「优先掌握」的 12 条，再按题目补例。多个关键词可用空格分开。
             </p>
           </div>
           <button className="btn btn-secondary btn-sm" onClick={() => setShowAdd(true)}>
@@ -79,7 +80,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
           </button>
         </div>
 
-        <div className="essay-seg-tabs" style={{ marginTop: 10, marginBottom: 8 }}>
+        <div className="essay-seg-tabs" style={{ marginTop: 10, marginBottom: 8, flexWrap: "wrap" }}>
           {TIER_FILTERS.map((t) => (
             <button
               key={t}
@@ -114,6 +115,33 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
         </div>
       </section>
 
+      <section className="card">
+        <div className="essay-tag-list">
+          {['静中有争','越急越要稳','成长','责任','判断','关怀','创新','全部'].map(t =>
+            <button type="button" key={t} className="badge badge-neutral" onClick={()=>{setOnlyFav(false);setTierFilter('全部');setQuery(t==='全部'?'':t)}}>{t}</button>)}
+        </div>
+        <p className="section-desc" aria-live="polite">匹配 {filtered.length} 条</p>
+        <details style={{lineHeight:1.85}}>
+          <summary style={{cursor:'pointer'}}>从一句事例写到一段论证</summary>
+          <p>先写判断，再选具体动作。例后任选下列一条接着推，最后写出这一步对题目意味着什么。</p>
+          <p><strong>追因</strong>　烛之武为何替秦国打算？秦伯能决定撤军，郑国的困境却未必是秦伯的顾虑。立场决定了哪句话能打动人。</p>
+          <p><strong>推果</strong>　拔高禾苗损伤根系，根系受损又使后续生长失去支撑。急于证明进步，反倒透支了继续进步的条件。</p>
+          <p><strong>比较</strong>　郭橐驼栽树时细致，栽后克制。前者帮助扎根，后者避免伤根。两种相反的动作，依据的是同一个标准。</p>
+          <p><strong>拓展</strong>　邹忌先问家人为何赞美自己，再想到君王身边的人也有所顾忌。由个人推到治理，中间靠的是相似的利害关系。</p>
+          <p>用 6 分钟写出真问题和三段首句，32 分钟完成正文，最后 2 分钟核对材料限定、字数和结尾。只看三段首句时，应能读出判断如何推进。</p>
+        </details>
+        <details style={{lineHeight:1.85}}>
+          <summary style={{cursor:'pointer'}}>实战拆解 · 静中有争，越急越要稳</summary>
+          <p>按回忆片段练习。“静”里藏着怎样的进取？时间越紧，审慎为何越值得？</p>
+          <h3>所争愈切，所守愈稳</h3>
+          <p>【开头】一个人急于赶路，旁人教他走快些，原是常情。可越到紧要关头，我们听到的叮嘱往往是一个“稳”字。乍看，静似乎少了争的锐气，稳似乎负了急的催促。细想却会发现，正因所争之事不容有失，人才格外需要守住判断的从容。</p>
+          <p>【追因】仓促行动有一种诱惑。事情未必已有进展，忙碌起来的人却先获得了一点安心。于是，本该用来辨认方向的心力，反倒用来证明自己没有停步。静下来的第一件事，是分清眼下哪一步能改变结果，哪一步仅能宽慰自己。</p>
+          <p>【比较】同样是走了十分钟弯路，离交卷尚有一小时，犹可回头。若这十分钟恰是考试的最后十分钟，代价便是放弃了其他所有可能。时间越紧，错误越难补救。此时值得稳住的，恰是决定把最后几分钟交给哪一道题的判断。</p>
+          <p>【反驳】可是，机会稍纵即逝，等到万无一失，岂不也会误事？郑国被围，烛之武当夜出城，行动何其迅疾。他见秦伯，却从秦国的利害从容说起。郑国的危急足以催他连夜赶路，却不能成为秦伯退兵的理由。该赶的是路，该想透的是打动对方的那句话。</p>
+          <p>【收束】衡量一个人有没有尽力去争，不能只看他把脚步催得多快。局面越急，越须辨清何处容不得错，何处又等不得。静中有争，争的是事情真正的转机。急中求稳，稳的是把握转机的判断。</p>
+          <p className="section-desc">扩写练习　用曹刿替换烛之武。写清他等的信号是什么、何时停止等待。再把这段发给 AI 陪练，请它只检查推理。</p>
+        </details>
+      </section>
       {filtered.length === 0 ? (
         <section className="card" style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
           没有找到匹配的素材，试试换个主题词或切回“全部”。
@@ -138,7 +166,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
                 <div style={{ display: 'flex', gap: 6 }}>
                   <button
                     className="essay-copy-btn"
-                    onClick={() => copyText(m.id, `${m.coreFact}\n${m.integrationDemo}`)}
+                    onClick={() => copyText(m.id, [m.coreFact, m.integrationDemo, m.transfer, m.limit].filter(Boolean).join('\n'))}
                   >
                     {copiedId === m.id ? <Check size={12} /> : <Copy size={12} />}
                     {copiedId === m.id ? '已复制' : '复制'}
@@ -159,10 +187,14 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
               </div>
 
               <div className="callout-box callout-action" style={{ marginBottom: 8 }}>
-                <strong>「联 + 议」自然融入示范：</strong>
+                <strong>{m.transfer ? '例后分析' : '自然融入示范'}</strong>
                 <div style={{ marginTop: 4 }}>{m.integrationDemo}</div>
               </div>
 
+              {m.transfer && <details style={{marginBottom:12,lineHeight:1.8}}>
+                <summary style={{cursor:'pointer'}}>换题用法与论证边界</summary>
+                <p>{m.transfer}</p><p><strong>注意　</strong>{m.limit}</p>
+              </details>}
               <div className="essay-tag-list">
                 {(m.themes || []).map((t) => (
                   <button

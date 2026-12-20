@@ -109,7 +109,7 @@ export async function requestEssayAi({ config, history, coachMode = 'plan', sign
 
   const messages = [
     { role: 'system', content: buildEssaySystemPrompt(coachMode) },
-    ...history.map((m) => ({ role: m.role, content: m.content })),
+    ...(history.length <= 23 ? history : [history[0], ...history.slice(-22)]).map((m) => ({ role: m.role, content: m.content })),
   ]
 
   if (pCfg.mode === 'proxy') {

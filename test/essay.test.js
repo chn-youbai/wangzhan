@@ -18,8 +18,11 @@ test('essay system data is complete for Guangdong logical-flow system', () => {
   assert.equal(FRAMEWORK_SYSTEM.macroSkeleton.length, 5)
   assert.equal(FRAMEWORK_SYSTEM.modes.length, 5)
   assert.equal(FRAMEWORK_SYSTEM.noExampleExpansion.methods.length, 4)
-  assert.equal(UNIVERSAL_MATERIALS.length, 10)
-  assert.equal(new Set(UNIVERSAL_MATERIALS.map((m) => m.id)).size, 10)
+  assert.ok(UNIVERSAL_MATERIALS.length >= 60)
+  assert.equal(new Set(UNIVERSAL_MATERIALS.map((m) => m.id)).size, UNIVERSAL_MATERIALS.length)
+  const additions = UNIVERSAL_MATERIALS.filter(m => ['情境推演','经典文本'].includes(m.tier))
+  assert.ok(additions.length >= 50 && additions.every(m => m.transfer && m.limit))
+  assert.ok(additions.filter(m => m.themes.includes('越急越要稳')).length >= 5)
   for (const m of UNIVERSAL_MATERIALS) {
     assert.ok(m.tier && m.coreFact.length > 10 && m.themes.length >= 4 && m.integrationDemo.length > 20, m.id)
   }
