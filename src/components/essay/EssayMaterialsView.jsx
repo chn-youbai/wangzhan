@@ -3,7 +3,8 @@ import { Search, Star, Plus, Copy, Check, X } from 'lucide-react'
 import { UNIVERSAL_MATERIALS } from '../../data/essaySystem'
 import './essay.css'
 
-const TIER_FILTERS = ['全部', '经典文本', '情境推演', '零背诵·日常现象', '压舱石·只需记25字']
+const CORE = new Set('paoding miao zhu cao zou you zhong shi lu du exam news'.split(' ').map(id => 'mat-' + id))
+const TIER_FILTERS = ['全部', '优先掌握', '经典文本', '情境推演', '零背诵·日常现象', '压舱石·只需记25字']
 
 export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
   const [query, setQuery] = useState('')
@@ -21,7 +22,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
     const q = query.trim().toLowerCase()
     return allMaterials.filter((m) => {
       if (onlyFav && !favorites.includes(m.id)) return false
-      if (tierFilter !== '全部' && m.tier !== tierFilter) return false
+      if (tierFilter === '优先掌握' ? !CORE.has(m.id) : tierFilter !== '全部' && m.tier !== tierFilter) return false
       if (!q) return true
       const hay = [m.name, m.tier, m.domain, m.coreFact, m.transfer, m.limit, ...(m.themes || []), m.integrationDemo].join(' ').toLowerCase()
       return q.split(/[，、。\s,]+/).filter(Boolean).every(word => hay.includes(word))
@@ -71,7 +72,7 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
           <div>
             <h2 className="section-title">零背诵焦虑 · 轻素材调用库</h2>
             <p className="section-desc">
-              内置 {UNIVERSAL_MATERIALS.length} 条素材。先找要证明的判断，再看例后分析。多个关键词可用空格分开。
+              内置 {UNIVERSAL_MATERIALS.length} 条素材。先练「优先掌握」的 12 条，再按题目补例。多个关键词可用空格分开。
             </p>
           </div>
           <button className="btn btn-secondary btn-sm" onClick={() => setShowAdd(true)}>
@@ -120,6 +121,15 @@ export default function EssayMaterialsView({ essayState, onUpdateEssayState }) {
             <button type="button" key={t} className="badge badge-neutral" onClick={()=>{setOnlyFav(false);setTierFilter('全部');setQuery(t==='全部'?'':t)}}>{t}</button>)}
         </div>
         <p className="section-desc" aria-live="polite">匹配 {filtered.length} 条</p>
+        <details style={{lineHeight:1.85}}>
+          <summary style={{cursor:'pointer'}}>从一句事例写到一段论证</summary>
+          <p>先写判断，再选具体动作。例后任选下列一条接着推，最后写出这一步对题目意味着什么。</p>
+          <p><strong>追因</strong>　烛之武为何替秦国打算？秦伯能决定撤军，郑国的困境却未必是秦伯的顾虑。立场决定了哪句话能打动人。</p>
+          <p><strong>推果</strong>　拔高禾苗损伤根系，根系受损又使后续生长失去支撑。急于证明进步，反倒透支了继续进步的条件。</p>
+          <p><strong>比较</strong>　郭橐驼栽树时细致，栽后克制。前者帮助扎根，后者避免伤根。两种相反的动作，依据的是同一个标准。</p>
+          <p><strong>拓展</strong>　邹忌先问家人为何赞美自己，再想到君王身边的人也有所顾忌。由个人推到治理，中间靠的是相似的利害关系。</p>
+          <p>用 6 分钟写出真问题和三段首句，32 分钟完成正文，最后 2 分钟核对材料限定、字数和结尾。只看三段首句时，应能读出判断如何推进。</p>
+        </details>
         <details style={{lineHeight:1.85}}>
           <summary style={{cursor:'pointer'}}>实战拆解 · 静中有争，越急越要稳</summary>
           <p>按回忆片段练习。“静”里藏着怎样的进取？时间越紧，审慎为何越值得？</p>
